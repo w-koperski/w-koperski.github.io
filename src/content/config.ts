@@ -61,4 +61,14 @@ export type ProjectDetailContent = {
   highlights?: z.infer<typeof projectSchema>['highlights'];
 };
 
-export const collections = { projects };
+const blog = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string().trim().min(1),
+    description: z.string().trim().min(1),
+    date: z.coerce.date(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, blog };

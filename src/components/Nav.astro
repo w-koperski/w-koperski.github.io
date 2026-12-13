@@ -4,6 +4,7 @@ import { t, useTranslatedPath } from '../i18n/utils';
 interface Props {
   lang: 'pl' | 'en';
   currentPath: string;
+  alternate?: string;
 }
 
 const { lang, currentPath } = Astro.props;
@@ -12,6 +13,7 @@ const translatePath = useTranslatedPath(lang);
 const navLinks = [
   { key: 'nav.projects' as const, href: '/projects' },
   { key: 'nav.skills' as const, href: '/skills' },
+  { key: 'nav.blog' as const, href: '/blog' },
   { key: 'nav.about' as const, href: '/about' },
   { key: 'nav.contact' as const, href: '/contact' },
 ];
@@ -28,8 +30,8 @@ function isActive(linkHref: string): boolean {
 // re-appends the *current* URL search + hash, because filters mutate
 // the URL after the page was rendered (e.g. /projects?tech=React#list).
 const targetLang = lang === 'pl' ? 'en' : 'pl';
-const langSwitchHref =
-  lang === 'pl' ? `/en${currentPath}` : currentPath.replace(/^\/en/, '') || '/';
+const langSwitchHref = Astro.props.alternate ??
+  (lang === 'pl' ? `/en${currentPath}` : currentPath.replace(/^\/en/, '') || '/');
 const langSwitchLabel = lang === 'pl' ? 'English' : 'Polski';
 const menuLabels = {
   open: lang === 'pl' ? 'Otwórz menu' : 'Open menu',

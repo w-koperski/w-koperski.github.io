@@ -1,11 +1,15 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { categories } from '../i18n/categories';
 interface Props {lang:'pl'|'en';root:string;project:CollectionEntry<'projects'>}
 const {lang,root,project}=Astro.props;
 const pl=lang==='pl';
 const {data}=project;
 const category=categories.find(c=>c.slug===data.category)!;
+const siblings=(await getCollection('projects'))
+  .filter(p=>p.id!==project.id&&p.data.category===data.category)
+  .sort((a,b)=>Number(b.data.featured)-Number(a.data.featured)||a.data.title.localeCompare(b.data.title))
+  .slice(0,2);
 const images=data.previewData?.screenshots ?? [];
 const full=images.at(-1);
 const srcset=images.map(src=>{const m=src.match(/-(\d+)(?=\.[^/]+$)/);return m?`${src} ${m[1]}w`:null}).filter(Boolean).join(', ');
@@ -52,10 +56,26 @@ const categoryHref=`${root}projects/?category=${category.slug}`;
       <p class="filed">{pl?'Kategoria':'Category'}: <a href={categoryHref}>{category.name[lang]}</a><br />{pl?'Rok':'Year'}: {data.year}</p>
     </aside>
   </div>
+  {siblings.length ? <nav class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">{pl?'Powiązane projekty':'Related projects'}</h2>
+    <ul>
+      {siblings.map(s=>(
+        <li><a class="sib" href={`${root}projects/${s.id}/`} aria-label={`${pl?'Przejdź do projektu':'Go to project'}: ${s.data.title}`}>
+          <span class="sib-ear" aria-hidden="true"></span>
+          <span class="sib-body">
+            <strong>{s.data.title}</strong>
+            <span class="sib-desc">{s.data.description[lang]}</span>
+            <span class="sib-meta muted"><span>{category.name[lang]}</span><span>{s.data.year}</span></span>
+          </span>
+        </a></li>
+      ))}
+    </ul>
+  </nav> : null}
 </article>
 <script>
   const back=document.querySelector<HTMLAnchorElement>('#back');
   if(back) back.search=location.search;
+  document.querySelectorAll<HTMLAnchorElement>('.sib').forEach(link=>{link.search=location.search});
 </script>
 <style>
   .back{margin-bottom:2rem}
@@ -95,7 +115,28 @@ const categoryHref=`${root}projects/?category=${category.slug}`;
   .side{position:sticky;top:2rem;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:1.5rem;box-shadow:5px 5px 0 var(--butter)}
   .side h2{font-size:1.5rem}
   .filed{margin-top:1.4rem;line-height:1.7}
+  .related{margin-top:4rem;padding-top:2.2rem;border-top:2px solid var(--ink)}
+  .related h2{margin:0 0 1.7rem}
+  .related ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem 1.4rem}
+  .related li{display:flex}
+  .sib{flex:1;display:flex;flex-direction:column;position:relative;padding-top:2rem;color:var(--ink);text-decoration:none}
+  .sib-ear{position:absolute;top:0;left:1.2rem;width:52%;height:2rem;background:var(--butter);border:1.5px solid var(--ink);border-bottom:0;border-radius:10px 14px 0 0}
+  .sib-ear::after{content:'';position:absolute;right:.85rem;top:50%;width:9px;height:9px;transform:translateY(-50%);background:var(--paper);border:1.5px solid var(--ink);border-radius:50%}
+  .sib-body{flex:1;display:flex;flex-direction:column;gap:.55rem;background:#fff;border:1.5px solid var(--ink);border-radius:4px 14px 14px 14px;padding:1.15rem 1.2rem;box-shadow:5px 5px 0 var(--mint);transition:transform .18s,box-shadow .18s}
+  .sib strong{font-family:var(--display);font-size:1.35rem;line-height:1.15;letter-spacing:-.02em}
+  .sib-desc{line-height:1.55}
+  .sib-meta{margin-top:auto;padding-top:.5rem;display:flex;justify-content:space-between;gap:1rem;font-family:var(--mono);font-size:.85rem}
+  .related li:nth-child(2) .sib-ear{left:auto;right:1.2rem;width:46%;background:var(--mint)}
+  .related li:nth-child(2) .sib-body{box-shadow:5px 5px 0 var(--butter)}
+  .sib:hover .sib-body{transform:translate(-1px,-1px);box-shadow:7px 7px 0 var(--mint)}
+  .related li:nth-child(2) .sib:hover .sib-body{box-shadow:7px 7px 0 var(--butter)}
+  .sib:focus-visible{border-radius:12px 14px 14px 14px}
   @media(max-width:880px){
+    .related ul{grid-template-columns:minmax(0,1fr);gap:2rem}
+    .sib-body{box-shadow:4px 4px 0 var(--mint)}
+    .related li:nth-child(2) .sib-body{box-shadow:4px 4px 0 var(--butter)}
+    .sib:hover .sib-body{box-shadow:5px 5px 0 var(--mint)}
+    .related li:nth-child(2) .sib:hover .sib-body{box-shadow:5px 5px 0 var(--butter)}
     .body{grid-template-columns:minmax(0,1fr)}
     .side{position:static}
     .shot{box-shadow:4px 4px 0 var(--mint)}

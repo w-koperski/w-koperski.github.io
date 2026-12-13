@@ -9,6 +9,7 @@ interface Props {
   lang?: 'pl' | 'en';
   image?: string;
   article?: boolean;
+  translated?: boolean;
   noindex?: boolean;
 }
 
@@ -43,7 +44,7 @@ const ogImage = image ? new URL(image, Astro.url).href : undefined;
     {noindex && <meta name="robots" content="noindex, follow" />}
 
     <!-- i18n hreflang tags -->
-    {!noindex && <>
+    {!noindex && Astro.props.translated !== false && <>
     <link rel="alternate" hreflang="pl" href={`${siteUrl}${plPath}`} />
     <link rel="alternate" hreflang="en" href={`${siteUrl}${enPath}`} />
     <link rel="alternate" hreflang="x-default" href={`${siteUrl}${plPath}`} />
@@ -57,7 +58,7 @@ const ogImage = image ? new URL(image, Astro.url).href : undefined;
     {!noindex && <meta property="og:url" content={canonical} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta property="og:locale" content={lang === 'pl' ? 'pl_PL' : 'en_US'} />
-    <meta property="og:locale:alternate" content={lang === 'pl' ? 'en_US' : 'pl_PL'} />
+    {Astro.props.translated !== false && <meta property="og:locale:alternate" content={lang === 'pl' ? 'en_US' : 'pl_PL'} />}
 
     <!-- Google Site Verification (only on main page) -->
     {(Astro.url.pathname === '/' || Astro.url.pathname === '/en' || Astro.url.pathname === '/en/') && <meta name="google-site-verification" content="nnkaC3ABL8eIvd0b6rT7L5DWihC28vwyFO9npuSoDrM" />}
@@ -88,7 +89,8 @@ const ogImage = image ? new URL(image, Astro.url).href : undefined;
   </head>
   <body>
     <a href="#main-content" class="skip-link">{lang === 'pl' ? 'Przejdź do treści' : 'Skip to content'}</a>
-    <Nav lang={lang} currentPath={noindex ? '/' : Astro.url.pathname} />
+    <Nav lang={lang} currentPath={noindex ? '/' : Astro.url.pathname}
+      alternate={Astro.props.translated === false ? (lang==='pl'?'/en/blog/':'/blog/') : undefined} />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>

@@ -29,10 +29,16 @@ const apps=[
     <div id="sample" hidden>
       <button class="close" aria-label={pl?'Wróć na pulpit':'Back to desktop'}>×</button>
       <div id="price-watcher" hidden>
+        <svg class="chart" viewBox="0 0 120 30" aria-hidden="true">
+          <path d="M0 5H23V11H46V8H69V14H88V20H117" fill="none" stroke="white" stroke-width="2"/>
+          <path id="threshold" d="M0 16H120" stroke="#ffe286" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="117" cy="20" r="3" fill="#ffe286"/>
+        </svg>
         <label>{pl?'Próg':'Target'}: <output>50</output> zł<input type="range" min="20" max="80" value="50"/></label>
         <p aria-live="polite" data-alert={pl?'Alert!':'Alert!'} data-idle={pl?'Czekam':'Waiting'}>42 zł · Alert!</p>
       </div>
       <div id="kanban-board" hidden>
+        <span class="lanes" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>{pl?'Nowa funkcja':'New feature'}</span>
         <button id="move" data-steps={pl?'Do zrobienia|W toku|Gotowe ✓':'To do|In progress|Done ✓'}>{pl?'Do zrobienia':'To do'} →</button>
       </div>
@@ -45,13 +51,42 @@ const apps=[
   <span class="hint" aria-hidden="true">{pl?'Kliknij ikonę':'Try an icon'}
     <svg viewBox="0 0 80 50" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M70 5C70 43 23 32 41 16S69 50 6 39m10-9L5 39l11 8"/></svg>
   </span>
+  <button class="expand" hidden aria-haspopup="dialog">
+    <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 7V2H7M11 2H16V7M16 11V16H11M7 16H2V11"/></svg>
+    {pl?'Powiększ ekran':'Enlarge screen'}
+  </button>
 </div>
+<dialog aria-labelledby="monitor-title">
+  <header><strong id="monitor-title">{pl?'Interaktywne przykłady':'Interactive samples'}</strong>
+    <form method="dialog"><button aria-label={pl?'Zamknij':'Close'}>×</button></form>
+  </header>
+  <div class="monitor"></div>
+  <p>{pl?'Przykładowe dane. Wybierz ikonę, aby wypróbować projekt.':'Sample data. Choose an icon to try a project.'}</p>
+</dialog>
 <script>
   const screen=document.querySelector<HTMLElement>('.screen')!;
   const desktop=screen.querySelector<HTMLElement>('#desktop')!;
   const sample=screen.querySelector<HTMLElement>('#sample')!;
-  const close=screen.querySelector('button')!;
+  const close=screen.querySelector<HTMLButtonElement>('.close')!;
   const project=screen.querySelector<HTMLAnchorElement>('#project-link')!;
+  const expand=document.querySelector<HTMLButtonElement>('.expand')!;
+  const dialog=document.querySelector<HTMLDialogElement>('dialog[aria-labelledby="monitor-title"]')!;
+  const monitor=dialog.querySelector('.monitor')!;
+  const frame=screen.parentElement!;
+  function focusApp(){
+    const root=desktop.hidden?sample:desktop;
+    root.querySelector<HTMLElement>(':scope > div:not([hidden]) :is(input,button,a)')?.focus();
+  }
+  if(typeof dialog.showModal==='function') expand.hidden=false;
+  expand.onclick=()=>{
+    monitor.append(screen);
+    dialog.showModal();
+    focusApp();
+  };
+  dialog.addEventListener('close',()=>{
+    frame.insertBefore(screen,frame.querySelector('.hint'));
+    expand.focus({preventScroll:true});
+  });
   let origin:HTMLAnchorElement;
   desktop.querySelectorAll('a').forEach(icon=>icon.addEventListener('click',event=>{
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
@@ -62,21 +97,30 @@ const apps=[
     sample.querySelectorAll('div').forEach(app=>app.hidden=app.id!==icon.dataset.app);
     project.href=icon.href;
     project.textContent=icon.title+' ↗';
-    sample.querySelector<HTMLElement>(':scope > div:not([hidden]) :is(input,button)')?.focus();
+    focusApp();
   }));
   function exit(){sample.hidden=true;desktop.hidden=false;origin.focus()}
   close.addEventListener('click',exit);
-  screen.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sample.hidden) exit()});
+  screen.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!sample.hidden){e.preventDefault();exit()}
+  });
   const target=screen.querySelector('input')!;
   const status=screen.querySelector('p')!;
   target.addEventListener('input',()=>{
+    // At 42 zł the threshold meets the last data point (y = 20).
+    const y=20+(42-target.valueAsNumber)*0.4;
+    screen.querySelector('#threshold')!.setAttribute('d',`M0 ${y}H120`);
     screen.querySelector('output')!.value=target.value;
     status.textContent=`42 zł · ${target.valueAsNumber>42?status.dataset.alert:status.dataset.idle}`;
   });
   const move=screen.querySelector<HTMLButtonElement>('#move')!;
   const steps=move.dataset.steps!.split('|');
   let stage=0;
-  move.onclick=()=>{stage=(stage+1)%steps.length;move.textContent=steps[stage]+(stage===2?' ↺':' →')};
+  move.onclick=()=>{
+    stage=(stage+1)%steps.length;
+    screen.style.setProperty('--stage',String(stage));
+    move.textContent=steps[stage]+(stage===2?' ↺':' →');
+  };
   const request=screen.querySelector<HTMLButtonElement>('#request')!;
   request.onclick=()=>{
     const missing=request.textContent==='GET /';
@@ -86,6 +130,23 @@ const apps=[
 </script>
 <style>
   .computer{position:relative;container-type:inline-size;width:116%;margin:-5% -8%;justify-self:center;max-width:720px}
+  .expand:not([hidden]){position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:.45rem;background:var(--paper);border:1px solid #acada7;border-radius:20px;min-height:38px;padding:.4rem 1rem;font-size:.88rem;font-weight:600}
+  .expand:hover{background:white;border-color:var(--blue);color:var(--blue)}
+  dialog{width:min(92vw,64dvh,520px);border:2px solid;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:6px 6px var(--ink);padding:.7rem 1rem 1rem}
+  dialog::backdrop{background:#12172999;backdrop-filter:blur(4px)}
+  dialog header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+  dialog header button{font-size:1.55rem;line-height:1;width:42px;min-height:40px;border:1px solid}
+  dialog>p{font-size:.92rem;margin-top:1rem}
+  .monitor{container-type:inline-size;position:relative;aspect-ratio:1.25}
+  .monitor .screen{inset:0;font-size:5.2cqw;border:3px solid #24262d}
+  .monitor .smile{width:15cqw;margin-bottom:3cqw}.monitor .screen strong{font-size:9cqw}
+  .monitor .icons{gap:1cqw;margin-top:6cqw}.monitor .icons a{width:29cqw;font-size:5cqw;gap:2cqw;padding-block:2cqw}.monitor .icons svg{width:17cqw}
+  .monitor .close{font-size:8cqw;min-height:42px;width:max(12cqw,42px);right:2cqw;top:2cqw}
+  .monitor input{width:65cqw;min-height:34px}.monitor #sample button:not(.close){min-height:44px;padding-inline:4cqw}
+  .monitor #sample div:not([hidden]){margin-bottom:5cqw;gap:2cqw}
+  .monitor .chart{width:58cqw}.monitor .lanes{width:53cqw;height:13cqw}
+  .chart{width:17cqw}.lanes{position:relative;display:flex;width:16cqw;height:4cqw;gap:4%}.lanes i{background:#ffffff55;width:31%;border-radius:2px}
+  .lanes:after{content:'';position:absolute;left:calc(3% + var(--stage,0) * 34.66%);top:20%;width:25%;height:50%;background:#ffe286;border-radius:2px;transition:left .2s}
   img{width:100%;pointer-events:none}
   .screen{position:absolute;inset:17.2% 32.05% 48.8%;border-radius:8% 8% 9% 9% / 10% 10% 11% 11%;display:grid;place-items:center;background:radial-gradient(ellipse at 42% 42%,#5075f6,#284bda 67%,#172b85);box-shadow:inset 0 0 2cqw #07082799;color:white;text-align:center;font:600 2.15cqw/1.25 var(--mono)}
   .screen:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#fff1 0 1px,transparent 1px 3px);border-radius:inherit}
@@ -101,6 +162,7 @@ const apps=[
   .hint{position:absolute;top:9%;right:6%;color:var(--blue);font:italic 600 3.1cqw var(--display);transform:rotate(8deg)}.hint svg{width:11cqw;margin:.7cqw 0 0 -3cqw}
   @media(max-width:850px){.computer{width:100%;max-width:590px;margin:-4% 0}}
   @media(max-width:570px){
+    .expand:not([hidden]){top:-1.55rem;left:0;transform:none;font-size:.8rem;padding:.35rem .7rem}
     .computer{width:100%;margin:-5% 0 -7%}
     .computer img{aspect-ratio:1000/1320}
     .screen{inset-inline:21.3%;font-size:3.5cqw}
