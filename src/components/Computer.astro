@@ -1,0 +1,112 @@
+---
+interface Props { lang:'en'|'pl'; root:string }
+const {lang,root}=Astro.props;
+const pl=lang==='pl';
+const apps=[
+  {id:'price-watcher',name:pl?'Ceny':'Prices',title:'Price Watcher'},
+  {id:'kanban-board',name:pl?'Tablica':'Board',title:'Kanban Board'},
+  {id:'http-server',name:'HTTP',title:'HTTP Server'},
+];
+---
+<div class="computer">
+  <picture>
+    <source media="(max-width:570px)" srcset="/desk-mobile.webp"/>
+    <img src="/desk.webp" width="1600" height="1320" fetchpriority="high" alt=""/>
+  </picture>
+  <div class="screen" role="group" aria-label={pl?'Próbki projektów':'Project samples'}>
+    <div id="desktop">
+      <svg class="smile" viewBox="0 0 26 16" fill="currentColor" aria-hidden="true"><path d="M6 0h3v7H6zm11 0h3v7h-3zM2 9h3v3H2zm3 3h16v3H5zm16-3h3v3h-3z"/></svg>
+      <strong>{pl?'Cześć!':'Hello!'}</strong>
+      <div class="icons">
+        {apps.map(({id,name,title},i)=><a href={`${root}projects/${id}/`} data-app={id} title={title}>
+          <svg viewBox="0 0 32 28" aria-hidden="true" stroke="#161d34" stroke-width="1.6" stroke-linejoin="round">
+            {i===0?<><path fill="#ffe286" d="M2 3h10l4 4h14v18H2z"/><path fill="none" d="m7 13 6 5 5-4 6 6m-5 0h5v-5"/></>:
+             i===1?<><rect x="2" y="3" width="28" height="22" fill="#bde5ca"/><path d="M2 9h28M11 9v16M21 9v16M5 13h4m5 5h4m6-4h4"/></>:
+             <><rect x="2" y="3" width="28" height="22" fill="#20231f"/><path stroke="white" fill="none" d="M3 8h26M7 12l5 4-5 4m8 0h8"/></>}
+          </svg>{name}</a>)}
+      </div>
+    </div>
+    <div id="sample" hidden>
+      <button class="close" aria-label={pl?'Wróć na pulpit':'Back to desktop'}>×</button>
+      <div id="price-watcher" hidden>
+        <label>{pl?'Próg':'Target'}: <output>50</output> zł<input type="range" min="20" max="80" value="50"/></label>
+        <p aria-live="polite" data-alert={pl?'Alert!':'Alert!'} data-idle={pl?'Czekam':'Waiting'}>42 zł · Alert!</p>
+      </div>
+      <div id="kanban-board" hidden>
+        <span>{pl?'Nowa funkcja':'New feature'}</span>
+        <button id="move" data-steps={pl?'Do zrobienia|W toku|Gotowe ✓':'To do|In progress|Done ✓'}>{pl?'Do zrobienia':'To do'} →</button>
+      </div>
+      <div id="http-server" hidden>
+        <button id="request">GET /</button><output aria-live="polite">HTTP 200 OK</output>
+      </div>
+      <a id="project-link"></a>
+    </div>
+  </div>
+  <span class="hint" aria-hidden="true">{pl?'Kliknij ikonę':'Try an icon'}
+    <svg viewBox="0 0 80 50" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M70 5C70 43 23 32 41 16S69 50 6 39m10-9L5 39l11 8"/></svg>
+  </span>
+</div>
+<script>
+  const screen=document.querySelector<HTMLElement>('.screen')!;
+  const desktop=screen.querySelector<HTMLElement>('#desktop')!;
+  const sample=screen.querySelector<HTMLElement>('#sample')!;
+  const close=screen.querySelector('button')!;
+  const project=screen.querySelector<HTMLAnchorElement>('#project-link')!;
+  let origin:HTMLAnchorElement;
+  desktop.querySelectorAll('a').forEach(icon=>icon.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+    event.preventDefault();
+    origin=icon;
+    desktop.hidden=true;
+    sample.hidden=false;
+    sample.querySelectorAll('div').forEach(app=>app.hidden=app.id!==icon.dataset.app);
+    project.href=icon.href;
+    project.textContent=icon.title+' ↗';
+    sample.querySelector<HTMLElement>(':scope > div:not([hidden]) :is(input,button)')?.focus();
+  }));
+  function exit(){sample.hidden=true;desktop.hidden=false;origin.focus()}
+  close.addEventListener('click',exit);
+  screen.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sample.hidden) exit()});
+  const target=screen.querySelector('input')!;
+  const status=screen.querySelector('p')!;
+  target.addEventListener('input',()=>{
+    screen.querySelector('output')!.value=target.value;
+    status.textContent=`42 zł · ${target.valueAsNumber>42?status.dataset.alert:status.dataset.idle}`;
+  });
+  const move=screen.querySelector<HTMLButtonElement>('#move')!;
+  const steps=move.dataset.steps!.split('|');
+  let stage=0;
+  move.onclick=()=>{stage=(stage+1)%steps.length;move.textContent=steps[stage]+(stage===2?' ↺':' →')};
+  const request=screen.querySelector<HTMLButtonElement>('#request')!;
+  request.onclick=()=>{
+    const missing=request.textContent==='GET /';
+    request.textContent=missing?'GET /oops':'GET /';
+    screen.querySelector<HTMLOutputElement>('#http-server output')!.value=missing?'HTTP 404':'HTTP 200 OK';
+  };
+</script>
+<style>
+  .computer{position:relative;container-type:inline-size;width:116%;margin:-5% -8%;justify-self:center;max-width:720px}
+  img{width:100%;pointer-events:none}
+  .screen{position:absolute;inset:17.2% 32.05% 48.8%;border-radius:8% 8% 9% 9% / 10% 10% 11% 11%;display:grid;place-items:center;background:radial-gradient(ellipse at 42% 42%,#5075f6,#284bda 67%,#172b85);box-shadow:inset 0 0 2cqw #07082799;color:white;text-align:center;font:600 2.15cqw/1.25 var(--mono)}
+  .screen:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#fff1 0 1px,transparent 1px 3px);border-radius:inherit}
+  .screen :focus-visible{outline:2px solid white;outline-offset:1px}
+  .smile{width:6cqw;margin:0 auto 1cqw}.screen strong{font-size:3.3cqw;letter-spacing:-.05em}
+  .icons{display:flex;justify-content:center;gap:.45cqw;margin-top:1.75cqw}
+  .screen a{color:white}.icons a{width:10cqw;display:grid;place-items:center;gap:.4cqw;padding:.5cqw 0;text-decoration:none;font-size:1.98cqw;border-radius:.6cqw}
+  .icons a:hover,.close:hover{background:#ffffff38}.icons svg{width:6.4cqw}
+  #sample{width:100%;padding-top:2cqw}#sample div:not([hidden]){display:grid;gap:1cqw;justify-items:center;margin-bottom:1.6cqw}
+  button{border:0;background:#ffe286;color:#171c2f;padding:.5cqw 1cqw;border-radius:.4cqw;min-height:4.7cqw}
+  .close{position:absolute;top:1cqw;right:1.4cqw;color:white;background:none;font-size:3.8cqw;line-height:1;width:5cqw}
+  input{display:block;width:24cqw;accent-color:var(--butter);cursor:pointer;margin:1cqw auto 0}
+  .hint{position:absolute;top:9%;right:6%;color:var(--blue);font:italic 600 3.1cqw var(--display);transform:rotate(8deg)}.hint svg{width:11cqw;margin:.7cqw 0 0 -3cqw}
+  @media(max-width:850px){.computer{width:100%;max-width:590px;margin:-4% 0}}
+  @media(max-width:570px){
+    .computer{width:100%;margin:-5% 0 -7%}
+    .computer img{aspect-ratio:1000/1320}
+    .screen{inset-inline:21.3%;font-size:3.5cqw}
+    .hint{right:0;font-size:4cqw;top:-3%}.hint svg{margin-left:3cqw}
+    .icons a{width:16cqw;font-size:3.2cqw;min-height:44px}.icons svg{width:10cqw}
+    .screen strong{font-size:5cqw}.smile{width:10cqw}.close{font-size:6cqw;width:9cqw}
+    button{min-height:8cqw}input{width:36cqw}
+  }
+</style>

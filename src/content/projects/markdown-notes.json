@@ -13,35 +13,29 @@
     "Docker"
   ],
   "githubUrl": "https://github.com/w-koperski/markdown-notes",
-  "liveUrl": "https://koperski.is-a.dev/markdown-notes/",
   "year": 2023,
   "featured": false,
-  "screenshot": "/screenshots/markdown-notes-1280.webp",
   "previewData": {
     "type": "browser",
-    "liveUrl": "https://koperski.is-a.dev/markdown-notes/",
     "screenshots": [
       "/screenshots/markdown-notes-1280.webp",
       "/screenshots/markdown-notes-1920.webp"
     ]
   },
-  "longDescription": {
-    "pl": "Notatnik w formacie Markdown z podglądem na żywo. Edytor ze wsparciem Markdown, automatyczne zapisywanie w localStorage, zarządzanie notatkami.",
-    "en": "A live-preview Markdown notebook. Editor with Markdown support, auto-save to localStorage, note management."
-  },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "Edytor Markdown z podglądem HTML na żywo (split pane)",
+      "Autozapis notatek w localStorage",
+      "Dodawanie i usuwanie notatek",
+      "Sidebar z listą notatek",
+      "Brak synchronizacji — dane tylko w przeglądarce"
     ],
     "en": [
-      "📝 Text editor with Markdown support",
-      "👀 Live HTML preview",
-      "💾 Auto-save to localStorage",
-      "📋 Note management (add, delete)",
-      "🎨 Clean split-pane interface (split pane layout)"
+      "Markdown editor with live HTML preview (split pane)",
+      "Notes auto-saved to localStorage",
+      "Add and delete notes",
+      "Sidebar with the note list",
+      "No sync — data stays in the browser"
     ]
   },
   "demoUrl": "https://koperski.is-a.dev/markdown-notes/"

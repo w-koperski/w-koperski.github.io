@@ -15,32 +15,30 @@
   "githubUrl": "https://github.com/w-koperski/task-scheduler-api",
   "year": 2024,
   "featured": false,
-  "screenshot": "/mockups/task-scheduler-api.svg",
   "previewData": {
-    "type": "api",
-    "liveUrl": "https://github.com/w-koperski/task-scheduler-api",
-    "screenshots": [
-      "/mockups/task-scheduler-api.svg"
-    ]
-  },
-  "longDescription": {
-    "pl": "API planera zadań w ASP.NET Core 8. Pełny CRUD dla zadań, Swagger UI.",
-    "en": "A task scheduler API in ASP.NET Core 8. Full CRUD for tasks, Swagger UI."
+    "type": "api"
   },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "GET /api/tasks — lista zadań",
+      "GET /api/tasks/{id} — szczegóły zadania",
+      "POST /api/tasks — tworzenie zadania",
+      "PUT /api/tasks/{id} / DELETE /api/tasks/{id} — edycja i usuwanie",
+      "Swagger UI dostępny tylko w środowisku Development"
     ],
     "en": [
-      "GET /api/tasks — list all tasks",
-      "GET /api/tasks/{id} — get a task",
+      "GET /api/tasks — list tasks",
+      "GET /api/tasks/{id} — task details",
       "POST /api/tasks — create a task",
-      "PUT /api/tasks/{id} — update a task",
-      "DELETE /api/tasks/{id} — delete a task"
+      "PUT /api/tasks/{id} / DELETE /api/tasks/{id} — update and delete",
+      "Swagger UI available in Development environment only"
     ]
   },
-  "demoUrl": "https://github.com/w-koperski/task-scheduler-api"
+  "codeSnippets": [
+    {
+      "title": "Program.cs — Swagger (Development)",
+      "language": "csharp",
+      "code": "var builder = WebApplication.CreateBuilder(args);\n\nbuilder.Services.AddControllers();\nbuilder.Services.AddEndpointsApiExplorer();\nbuilder.Services.AddSwaggerGen();\n\nvar app = builder.Build();\n\nif (app.Environment.IsDevelopment())\n{\n    app.UseSwagger();\n    app.UseSwaggerUI();\n}\n\napp.MapControllers();\n\napp.Run();"
+    }
+  ]
 }

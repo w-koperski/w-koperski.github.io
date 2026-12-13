@@ -16,31 +16,32 @@
   "githubUrl": "https://github.com/w-koperski/image-classifier",
   "year": 2024,
   "featured": false,
-  "screenshot": "/mockups/image-classifier-cnn.svg",
   "previewData": {
-    "type": "ml",
-    "liveUrl": "https://github.com/w-koperski/image-classifier",
-    "screenshots": [
-      "/mockups/image-classifier-cnn.svg"
-    ]
+    "type": "ml"
   },
   "longDescription": {
     "pl": "Prosta sieć konwolucyjna (CNN) trenowana na zbiorze CIFAR-10, która klasyfikuje obrazy do 10 różnych kategorii. Architektura składa się z warstw: Conv2D(32) → Conv2D(64) → Flatten → Dense(64) → Dense(10). Model demonstruje podstawy rozpoznawania obrazów i uczenia głębokiego przy użyciu nowoczesnych frameworków uczenia maszynowego.",
-    "en": "A CNN image classifier in TensorFlow. Simple convolutional network trained on CIFAR-10, classifies images into 10 categories."
+    "en": "A simple convolutional network (CNN) trained on CIFAR-10, classifying images into 10 categories: airplane, car, bird, cat, deer, dog, frog, horse, ship, truck. Architecture: Conv2D(32) → Conv2D(64) → Flatten → Dense(64) → Dense(10). predict.py draws a random test sample and prints the predicted class with its confidence."
   },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "CNN na CIFAR-10: Conv2D(32) → Conv2D(64) → Flatten → Dense(64) → Dense(10)",
+      "10 klas: samolot, samochód, ptak, kot, jeleń, pies, żaba, koń, statek, ciężarówka",
+      "predict.py losuje próbkę testową i pokazuje pewność predykcji",
+      "Zbiór CIFAR-10 pobierany przy pierwszym uruchomieniu"
     ],
     "en": [
-      "Python 3.11+",
-      "TensorFlow 2.15.0",
-      "numpy 1.26.0",
-      "matplotlib 3.8.0"
+      "CNN on CIFAR-10: Conv2D(32) → Conv2D(64) → Flatten → Dense(64) → Dense(10)",
+      "10 classes: airplane, car, bird, cat, deer, dog, frog, horse, ship, truck",
+      "predict.py draws a test sample and prints prediction confidence",
+      "CIFAR-10 dataset downloaded on first run"
     ]
   },
-  "demoUrl": "https://github.com/w-koperski/image-classifier"
+  "codeSnippets": [
+    {
+      "title": "predict.py — predykcja CIFAR-10",
+      "language": "python",
+      "code": "prediction = model.predict(np.expand_dims(image, axis=0), verbose=0)\npredicted_class = np.argmax(prediction[0])\nconfidence = prediction[0][predicted_class]\n\nprint(f\"Prawdziwa klasa: {CLASS_NAMES[true_label]}\")\nprint(f\"Przewidziana klasa: {CLASS_NAMES[predicted_class]}\")\nprint(f\"Pewność: {confidence:.2%}\")"
+    }
+  ]
 }

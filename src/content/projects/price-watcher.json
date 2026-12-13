@@ -3,8 +3,8 @@
   "category": "python-cli",
   "categoryEmoji": "🐍",
   "description": {
-    "pl": "Zaawansowany skrypt monitorujący ceny produktów ze stron internetowych. Zapisuje historię cen do CSV, pokazuje statystyki (min/max/średnia), wykrywa zmiany cen z procentami, obsługuje konfigurację wielu produktów i wysyła alerty progowe.",
-    "en": "Advanced product price monitoring script. Saves price history to CSV, shows statistics (min/max/average), detects price changes with percentages, supports multi-product configuration, and sends threshold alerts."
+    "pl": "Zamiast codziennie otwierać te same sklepy, można ustawić cenę docelową. Price Watcher sprawdza ceny wielu produktów i sygnalizuje spadki.",
+    "en": "Instead of checking the same shops every day, set a target price. Price Watcher tracks multiple products and flags price drops."
   },
   "techStack": [
     "Python",
@@ -17,30 +17,34 @@
   "githubUrl": "https://github.com/w-koperski/price-watcher",
   "year": 2024,
   "featured": true,
-  "screenshot": "/mockups/price-watcher.svg",
   "previewData": {
-    "type": "cli",
-    "liveUrl": "https://github.com/w-koperski/price-watcher",
-    "screenshots": [
-      "/mockups/price-watcher.svg"
-    ]
+    "type": "cli"
   },
   "longDescription": {
-    "pl": "Zaawansowany skrypt monitorujący ceny produktów ze stron internetowych. Zapisuje historię cen do CSV, pokazuje statystyki (min/max/średnia), wykrywa zmiany cen z procentami, obsługuje konfigurację wielu produktów i wysyła alerty progowe.",
-    "en": "Advanced product price monitoring script. Saves price history to CSV, shows statistics (min/max/average), detects price changes with percentages, supports multi-product configuration, and sends threshold alerts."
+    "pl": "Skrypt odczytuje cenę bezpośrednio z HTML i zapisuje ją z datą do pliku CSV. Nie wymaga bazy danych ani przeglądarki. Jeśli sklep zmieni układ strony, trzeba zaktualizować selektor CSS. Ceny ładowane dopiero przez JavaScript nie są widoczne dla skryptu.",
+    "en": "The script reads a price directly from HTML and appends it to a CSV file with a timestamp. It needs no database or browser. The tradeoff: a shop redesign can break the CSS selector, and prices loaded only by JavaScript are invisible to the script."
   },
   "highlights": {
     "pl": [
-      "Monitorowanie cen z dowolnej strony (CSS selector)",
+      "python watcher.py --demo: sprawdzenie ceny przykładowej książki",
       "Historia cen w formacie CSV",
       "Wykrywanie zmian cen (wzrost/spadek z procentami)",
       "Statystyki (min/max/średnia cena)",
       "Alerty progowe"
     ],
     "en": [
-      "Python 3.12+",
-      "libxml2-dev, libxslt1-dev (for lxml library)"
+      "python watcher.py --demo: check the price of a sample book",
+      "Price history saved to prices.csv",
+      "Change detection with % (vs last run)",
+      "Stats: min/avg/max and current price",
+      "Threshold alerts; demo mode on books.toscrape.com"
     ]
   },
-  "demoUrl": "https://github.com/w-koperski/price-watcher"
+  "codeSnippets": [
+    {
+      "title": "watcher.py — pobierz_cene",
+      "language": "python",
+      "code": "def pobierz_cene(url: str, selector: str) -> float:\n    \"\"\"Pobiera cene z podanego URL uzywajac selektora CSS\"\"\"\n    headers = {\"User-Agent\": USER_AGENT}\n    res = requests.get(url, headers=headers, timeout=10)\n    res.raise_for_status()\n\n    soup = BeautifulSoup(res.text, \"lxml\")\n    element = soup.select_one(selector)\n    if not element:\n        print(f\"Nie znaleziono elementu dla selektora: {selector}\")\n        sys.exit(1)\n\n    raw = element.get_text(strip=True)\n    # usun znak waluty i spacje\n    price_str = \"\"\n    for ch in raw:\n        if ch.isdigit() or ch in \".,\":\n            price_str += ch\n\n    price_str = price_str.replace(\",\", \".\")\n    return float(price_str)"
+    }
+  ]
 }

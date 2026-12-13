@@ -20,7 +20,6 @@ const projectSchema = z.object({
   techStack: z.array(z.string()),
   githubUrl: z.string().url(),
   demoUrl: z.string().url().optional(),
-  screenshot: z.string().optional(),
   year: z.number(),
   featured: z.boolean().default(false),
   slug: z.string().optional(),
@@ -40,12 +39,10 @@ const projectSchema = z.object({
   previewData: z.discriminatedUnion('type', [
     z.object({
       type: z.literal('browser'),
-      liveUrl: z.string().url().optional(),
       screenshots: z.array(z.string()).min(1),
     }),
     z.object({
       type: z.enum(['cli', 'api', 'ml']),
-      liveUrl: z.string().url().optional(),
       screenshots: z.array(z.string()).min(1).optional(),
     })
   ]).optional(),

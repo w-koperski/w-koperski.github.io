@@ -13,34 +13,27 @@
     "Docker"
   ],
   "githubUrl": "https://github.com/w-koperski/github-stats",
-  "liveUrl": "https://koperski.is-a.dev/github-stats/",
   "year": 2023,
   "featured": false,
-  "screenshot": "/screenshots/github-stats-1280.webp",
   "previewData": {
     "type": "browser",
-    "liveUrl": "https://koperski.is-a.dev/github-stats/",
     "screenshots": [
       "/screenshots/github-stats-1280.webp",
       "/screenshots/github-stats-1920.webp"
     ]
   },
-  "longDescription": {
-    "pl": "Wyświetla statystyki użytkownika GitHub: repozytoria, języki, obserwujących.",
-    "en": "Displays GitHub user statistics: repositories, languages, followers."
-  },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "Statystyki konta GitHub: repozytoria, języki, obserwujący",
+      "Wykres języków i lista repozytoriów",
+      "Karty statystyk użytkownika",
+      "Dane pobierane na żywo z publicznego API GitHub"
     ],
     "en": [
-      "Modern architecture",
-      "High performance execution",
-      "Scalable source code",
-      "Optimized UI/UX"
+      "GitHub user stats: repositories, languages, followers",
+      "Language chart and repository list",
+      "User statistics cards",
+      "Live data from the public GitHub API"
     ]
   },
   "demoUrl": "https://koperski.is-a.dev/github-stats/"

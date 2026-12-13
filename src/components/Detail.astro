@@ -1,0 +1,103 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { categories } from '../i18n/categories';
+interface Props {lang:'pl'|'en';root:string;project:CollectionEntry<'projects'>}
+const {lang,root,project}=Astro.props;
+const pl=lang==='pl';
+const {data}=project;
+const category=categories.find(c=>c.slug===data.category)!;
+const images=data.previewData?.screenshots ?? [];
+const full=images.at(-1);
+const srcset=images.map(src=>{const m=src.match(/-(\d+)(?=\.[^/]+$)/);return m?`${src} ${m[1]}w`:null}).filter(Boolean).join(', ');
+const highlights=data.highlights?.[lang];
+const categoryHref=`${root}projects/?category=${category.slug}`;
+---
+<a id="back" class="button secondary back" href={`${root}projects/`}>← {pl?'Wszystkie projekty':'All projects'}</a>
+<article>
+  <header class="head">
+    <p class="meta">
+      <a class="tab" href={categoryHref}>{category.name[lang]}</a>
+      <span class="muted year">{pl?'Rok':'Year'} {data.year}</span>
+    </p>
+    <h1>{data.title}</h1>
+    <p class="intro">{data.description[lang]}</p>
+    <div class="links">
+      {data.demoUrl && <a class="button" href={data.demoUrl} target="_blank" rel="noopener noreferrer">{pl?'Otwórz aplikację':'Open app'} <span aria-hidden="true">↗</span></a>}
+      <a class="button secondary" href={data.githubUrl} target="_blank" rel="noopener noreferrer">{pl?'Kod na GitHubie':'Source on GitHub'} <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  {images[0] && <figure class="shot">
+    <div class="shot-bar" aria-hidden="true"><span class="dot butter"></span><span class="dot mint"></span><span class="dot"></span><em>{data.title}</em></div>
+    <a href={full}><img src={images[0]} srcset={srcset || undefined} sizes="(max-width: 880px) 100vw, 1040px" alt={`${data.title}: ${pl?'widok aplikacji, otwórz pełny rozmiar':'app preview, open full size'}`} width="1280" height="720" /></a>
+    <figcaption><a href={full}>{pl?'Otwórz pełny rozmiar':'Open full size'} <span aria-hidden="true">↗</span></a></figcaption>
+  </figure>}
+  <div class="body">
+    <div class="notes">
+      {data.longDescription?.[lang] && <section><h2>{pl?'Jak to działa':'How it works'}</h2><p class="lede">{data.longDescription[lang]}</p></section>}
+      {highlights?.length ? <section><h2>{pl?'Funkcje':'Features'}</h2><ul class="checks">{highlights.map(item=><li><span class="tick" aria-hidden="true">✓</span><span>{item}</span></li>)}</ul></section> : null}
+      {data.codeSnippets?.length ? <section>
+        <h2>{pl?'Fragmenty kodu':'Code excerpts'}</h2>
+        {data.codeSnippets.map((s,i)=>{
+          const file=s.title.split(' — ')[0];
+          return <details class="excerpt" open={i===0}>
+            <summary><span class="file">{file}</span><span class="lang">{s.language}</span></summary>
+            <pre tabindex="0" aria-label={`${file}: ${s.language}`}><code>{s.code}</code></pre>
+          </details>
+        })}
+      </section> : null}
+    </div>
+    <aside class="side">
+      <h2>{pl?'Technologie':'Technologies'}</h2>
+      <div class="stack">{data.techStack.map(t=><span>{t}</span>)}</div>
+      <p class="filed">{pl?'Kategoria':'Category'}: <a href={categoryHref}>{category.name[lang]}</a><br />{pl?'Rok':'Year'}: {data.year}</p>
+    </aside>
+  </div>
+</article>
+<script>
+  const back=document.querySelector<HTMLAnchorElement>('#back');
+  if(back) back.search=location.search;
+</script>
+<style>
+  .back{margin-bottom:2rem}
+  article{overflow-wrap:anywhere}
+  .head{padding-bottom:2rem;border-bottom:2px solid var(--ink)}
+  .meta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem}
+  .tab{display:inline-flex;align-items:center;min-height:44px;padding:.45rem 1rem;background:var(--mint);color:var(--ink);border:1.5px solid var(--ink);border-radius:8px 8px 8px 2px;font-weight:700;text-decoration:none;transform:rotate(-1deg)}
+  .tab:hover{background:var(--butter)}
+  .year{font-family:var(--mono);font-size:.92rem}
+  h1{margin:0 0 1rem}
+  .intro{font-size:clamp(1.2rem,2vw,1.55rem);max-width:60ch;margin:0 0 1.6rem;line-height:1.5}
+  .links{display:flex;gap:1rem;flex-wrap:wrap}
+  .shot{margin:2.5rem 0 0;background:#fff;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:6px 6px 0 var(--mint)}
+  .shot-bar{display:flex;align-items:center;gap:.5rem;background:var(--blue);padding:.65rem 1rem}
+  .dot{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);background:#fff}
+  .dot.butter{background:var(--butter)}.dot.mint{background:var(--mint)}
+  .shot-bar em{font-family:var(--mono);font-style:normal;font-size:.9rem;color:#fff;margin-left:.6rem}
+  .shot img{width:100%}
+  .shot figcaption{padding:.7rem 1.1rem;text-align:right}
+  .shot figcaption a{font-weight:700;color:var(--ink)}
+  .body{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);margin-top:3rem;align-items:start}
+  .notes section+section{margin-top:2.8rem}
+  h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 1.1rem}
+  .lede{font-size:1.14rem;line-height:1.75;max-width:66ch}
+  .lede::first-letter{font-family:var(--display);font-weight:600;font-size:3.1em;float:left;line-height:.85;padding:.06em .14em 0 0;color:var(--blue)}
+  .checks{list-style:none;padding:0;display:grid;gap:.7rem}
+  .checks li{display:flex;gap:.8rem;align-items:flex-start;font-size:1.08rem;line-height:1.6}
+  .tick{flex:none;display:grid;place-items:center;width:26px;height:26px;margin-top:.1rem;background:var(--butter);border:1.5px solid var(--ink);border-radius:6px;font-weight:800;font-size:.95rem}
+  .excerpt{border:1.5px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden;margin-bottom:1rem}
+  .excerpt summary{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;min-height:52px;padding:.8rem 1.1rem;cursor:pointer;font-weight:700;list-style:none}
+  .excerpt summary::-webkit-details-marker{display:none}
+  .excerpt summary::before{content:'▸';font-family:var(--mono);font-size:1.15rem;color:var(--blue)}
+  .excerpt[open] summary::before{content:'▾'}
+  .excerpt .file{font-family:var(--mono);font-size:.98rem}
+  .excerpt .lang{margin-left:auto;font-family:var(--mono);font-size:.8rem;font-weight:400;background:var(--mint);border:1px solid var(--ink);border-radius:100px;padding:.12rem .6rem}
+  .excerpt pre{margin:0;padding:1.15rem;overflow:auto;background:var(--ink);color:var(--mint);border-top:1.5px solid var(--ink);font-size:.9rem;line-height:1.65}
+  .side{position:sticky;top:2rem;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:1.5rem;box-shadow:5px 5px 0 var(--butter)}
+  .side h2{font-size:1.5rem}
+  .filed{margin-top:1.4rem;line-height:1.7}
+  @media(max-width:880px){
+    .body{grid-template-columns:minmax(0,1fr)}
+    .side{position:static}
+    .shot{box-shadow:4px 4px 0 var(--mint)}
+  }
+</style>

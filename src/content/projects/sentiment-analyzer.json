@@ -15,30 +15,32 @@
   "githubUrl": "https://github.com/w-koperski/sentiment-analyzer",
   "year": 2023,
   "featured": false,
-  "screenshot": "/mockups/sentiment-analyzer.svg",
   "previewData": {
-    "type": "ml",
-    "liveUrl": "https://github.com/w-koperski/sentiment-analyzer",
-    "screenshots": [
-      "/mockups/sentiment-analyzer.svg"
-    ]
+    "type": "ml"
   },
   "longDescription": {
     "pl": "Klasyfikator analizy sentymentu (pozytywny/negatywny) oparty na pipeline'ie CountVectorizer i Naive Bayes. Model został wytrenowany na dwujęzycznym korpusie tekstów (zdania w języku polskim oraz angielskim), dzięki czemu potrafi skutecznie ocenić wydźwięk emocjonalny opinii niezależnie od języka.",
-    "en": "A text sentiment analyzer. CountVectorizer + Naive Bayes model classifies text as positive or negative."
+    "en": "A sentiment classifier (positive/negative) built on a CountVectorizer + Naive Bayes pipeline. It was trained on a bilingual corpus (Polish and English sentences), so it can judge the emotional tone of a text in either language. predict.py prints the label and prediction confidence."
   },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "Pipeline CountVectorizer + Naive Bayes (scikit-learn)",
+      "Klasyfikacja pozytywny/negatywny dla tekstów PL i EN",
+      "Pokazuje etykietę i pewność predykcji w %",
+      "Tylko dwie klasy — bez kategorii neutralnej"
     ],
     "en": [
-      "Python 3.11+",
-      "scikit-learn 1.3.0",
-      "numpy 1.26.0"
+      "CountVectorizer + Naive Bayes pipeline (scikit-learn)",
+      "Positive/negative classification for PL and EN texts",
+      "Prints the label and prediction confidence (%)",
+      "Two classes only — no neutral category"
     ]
   },
-  "demoUrl": "https://github.com/w-koperski/sentiment-analyzer"
+  "codeSnippets": [
+    {
+      "title": "predict.py — predykcja sentymentu",
+      "language": "python",
+      "code": "def predict(text):\n    \"\"\"Przewiduj sentyment tekstu.\"\"\"\n    model = joblib.load('sentiment_model.pkl')\n\n    prediction = model.predict([text])[0]\n    probabilities = model.predict_proba([text])[0]\n\n    # Indeks klasy\n    classes = model.classes_\n    confidence = max(probabilities)\n\n    if prediction == 'positive':\n        label = \"Pozytywny\"\n    else:\n        label = \"Negatywny\"\n\n    print(f\"Tekst: {text}\")\n    print(f\"Sentyment: {label}\")\n    print(f\"Pewność: {confidence:.2%}\")"
+    }
+  ]
 }

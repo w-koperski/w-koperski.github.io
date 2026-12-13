@@ -13,34 +13,25 @@
     "Docker"
   ],
   "githubUrl": "https://github.com/w-koperski/weather-dashboard",
-  "liveUrl": "https://koperski.is-a.dev/weather-dashboard/",
   "year": 2023,
   "featured": false,
-  "screenshot": "/screenshots/weather-dashboard-1280.webp",
   "previewData": {
     "type": "browser",
-    "liveUrl": "https://koperski.is-a.dev/weather-dashboard/",
     "screenshots": [
       "/screenshots/weather-dashboard-1280.webp",
       "/screenshots/weather-dashboard-1920.webp"
     ]
   },
-  "longDescription": {
-    "pl": "Panel pogodowy z wykresami temperatury. Używa API wttr.in bez klucza API.",
-    "en": "A weather dashboard with temperature charts. Uses wttr.in API with no API key required."
-  },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "Panel pogodowy z wykresami temperatury (Chart.js)",
+      "Dane z wttr.in — bez wymaganego klucza API",
+      "Aktualne warunki dla wybranego miasta"
     ],
     "en": [
-      "Modern architecture",
-      "High performance execution",
-      "Scalable source code",
-      "Optimized UI/UX"
+      "Weather panel with temperature charts (Chart.js)",
+      "Data from wttr.in — no API key required",
+      "Current conditions for the selected city"
     ]
   },
   "demoUrl": "https://koperski.is-a.dev/weather-dashboard/"

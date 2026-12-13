@@ -3,8 +3,8 @@
   "category": "laravel-api",
   "categoryEmoji": "🔷",
   "description": {
-    "pl": "REST API bloga napisane w Laravel 10. Pełna obsługa postów i komentarzy z walidacją danych.",
-    "en": "REST API for a blog written in Laravel 10. Full support for posts and comments with data validation."
+    "pl": "REST API bloga napisane w Laravel 10. CRUD postów oraz dodawanie i usuwanie komentarzy, z walidacją danych.",
+    "en": "Blog REST API in Laravel 10. Post CRUD plus comment create/delete, with data validation."
   },
   "techStack": [
     "Laravel",
@@ -14,32 +14,28 @@
   "githubUrl": "https://github.com/w-koperski/blog-api",
   "year": 2023,
   "featured": false,
-  "screenshot": "/mockups/blog-api.svg",
   "previewData": {
-    "type": "api",
-    "liveUrl": "https://github.com/w-koperski/blog-api",
-    "screenshots": [
-      "/mockups/blog-api.svg"
-    ]
-  },
-  "longDescription": {
-    "pl": "REST API bloga napisane w Laravel 10. Pełna obsługa postów i komentarzy z walidacją danych.",
-    "en": "REST API for a blog written in Laravel 10. Full support for posts and comments with data validation."
+    "type": "api"
   },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "Posty przez apiResource: GET/POST/GET {id}/PUT/DELETE /api/posts",
+      "Komentarze: POST /api/comments, DELETE /api/comments/{id}",
+      "Walidacja danych i obsługa błędów",
+      "Brak uwierzytelniania na endpointach API"
     ],
     "en": [
-      "CRUD for posts",
-      "CRUD for comments",
-      "Relations between posts and comments",
-      "Data validation",
-      "Error handling"
+      "Posts via apiResource: GET/POST/GET {id}/PUT/DELETE /api/posts",
+      "Comments: POST /api/comments, DELETE /api/comments/{id}",
+      "Input validation and error handling",
+      "No authentication on API endpoints"
     ]
   },
-  "demoUrl": "https://github.com/w-koperski/blog-api"
+  "codeSnippets": [
+    {
+      "title": "routes/api.php",
+      "language": "php",
+      "code": "<?php\nuse App\\Http\\Controllers\\PostController;\nuse App\\Http\\Controllers\\CommentController;\nuse Illuminate\\Support\\Facades\\Route;\n\nRoute::apiResource('posts', PostController::class);\nRoute::post('/comments', [CommentController::class, 'store']);\nRoute::delete('/comments/{id}', [CommentController::class, 'destroy']);"
+    }
+  ]
 }

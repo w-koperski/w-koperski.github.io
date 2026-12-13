@@ -13,35 +13,29 @@
     "Docker"
   ],
   "githubUrl": "https://github.com/w-koperski/movie-search",
-  "liveUrl": "https://koperski.is-a.dev/movie-search/",
   "year": 2024,
   "featured": false,
-  "screenshot": "/screenshots/movie-search-1280.webp",
   "previewData": {
     "type": "browser",
-    "liveUrl": "https://koperski.is-a.dev/movie-search/",
     "screenshots": [
       "/screenshots/movie-search-1280.webp",
       "/screenshots/movie-search-1920.webp"
     ]
   },
-  "longDescription": {
-    "pl": "Wyszukiwarka filmów oparta na TMDB API. Wyszukiwanie po tytule, popularne filmy na stronie głównej, debounce na wejściu.",
-    "en": "A movie search app based on TMDB API. Search by title, popular movies on homepage, debounced search input."
-  },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "Wyszukiwanie filmów po tytule (TMDB API)",
+      "Popularne filmy na stronie głównej",
+      "Debounce zapytań z pola wyszukiwania",
+      "Responsywna siatka wyników i obsługa błędów API",
+      "Wymaga własnego klucza TMDB (VITE_TMDB_API_KEY w .env)"
     ],
     "en": [
-      "🔍 Wyszukiwanie filmów po tytule (Search movies by title)",
-      "📈 Popularne filmy na stronie głównej (Popular movies on the homepage)",
-      "⏱️ Debounce na wejściu (Debounced search input)",
-      "📱 Responsywny układ siatki (Responsive grid layout)",
-      "⚠️ Obsługa błędów API (API error handling)"
+      "Search movies by title (TMDB API)",
+      "Popular movies on the homepage",
+      "Debounced search input",
+      "Responsive result grid and API error handling",
+      "Requires your own TMDB key (VITE_TMDB_API_KEY in .env)"
     ]
   },
   "demoUrl": "https://koperski.is-a.dev/movie-search/"

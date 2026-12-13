@@ -16,31 +16,32 @@
   "githubUrl": "https://github.com/w-koperski/mnist-classifier",
   "year": 2024,
   "featured": false,
-  "screenshot": "/mockups/mnist-classifier.svg",
   "previewData": {
-    "type": "ml",
-    "liveUrl": "https://github.com/w-koperski/mnist-classifier",
-    "screenshots": [
-      "/mockups/mnist-classifier.svg"
-    ]
+    "type": "ml"
   },
   "longDescription": {
     "pl": "Prosta sieć neuronowa feedforward (architektura: 784→128→64→10) trenowana na klasycznym zbiorze MNIST. Model potrafi rozpoznawać odręcznie pisane cyfry i osiąga dokładność na poziomie około 97% już po 3 epokach treningu, demonstrując skuteczność podstawowych metod uczenia maszynowego.",
-    "en": "MNIST digit classifier in PyTorch. Simple feedforward network (784→128→64→10), achieves ~97% accuracy after 3 epochs."
+    "en": "A simple feedforward neural network (784→128→64→10) trained on the classic MNIST dataset. It recognizes handwritten digits and reaches about 97% accuracy after just 3 training epochs, demonstrating how effective basic ML methods can be. predict.py can classify a random test sample or an image file passed on the command line."
   },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "Sieć feedforward 784→128→64→10 (PyTorch, ReLU)",
+      "Ok. 97% dokładności na zbiorze testowym po 3 epokach (wg README)",
+      "predict.py: losowa próbka testowa lub predykcja z pliku obrazu",
+      "Trening na CPU (batch 64, Adam lr 0.001)"
     ],
     "en": [
-      "Python 3.11+",
-      "PyTorch 2.1.0",
-      "torchvision 0.16.0",
-      "matplotlib 3.8.0"
+      "Feedforward network 784→128→64→10 (PyTorch, ReLU)",
+      "~97% test accuracy after 3 epochs (per README)",
+      "predict.py: random test sample or prediction from an image file",
+      "CPU training (batch 64, Adam lr 0.001)"
     ]
   },
-  "demoUrl": "https://github.com/w-koperski/mnist-classifier"
+  "codeSnippets": [
+    {
+      "title": "train.py — MNISTNet (784→128→64→10)",
+      "language": "python",
+      "code": "class MNISTNet(nn.Module):\n    \"\"\"Prosta sieć feedforward do klasyfikacji cyfr.\"\"\"\n\n    def __init__(self):\n        super(MNISTNet, self).__init__()\n        self.fc1 = nn.Linear(784, 128)  # warstwa wejściowa\n        self.fc2 = nn.Linear(128, 64)   # warstwa ukryta\n        self.fc3 = nn.Linear(64, 10)    # warstwa wyjściowa (10 cyfr)\n        self.relu = nn.ReLU()\n\n    def forward(self, x):\n        x = x.view(-1, 784)  # spłaszczenie obrazu 28x28\n        x = self.relu(self.fc1(x))\n        x = self.relu(self.fc2(x))\n        x = self.fc3(x)\n        return x"
+    }
+  ]
 }

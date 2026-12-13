@@ -15,31 +15,30 @@
   "githubUrl": "https://github.com/w-koperski/bookmarks-api",
   "year": 2022,
   "featured": false,
-  "screenshot": "/mockups/bookmarks-api.svg",
   "previewData": {
-    "type": "api",
-    "liveUrl": "https://github.com/w-koperski/bookmarks-api",
-    "screenshots": [
-      "/mockups/bookmarks-api.svg"
-    ]
-  },
-  "longDescription": {
-    "pl": "API menedżera zakładek w .NET 8 Minimal API. CRUD dla zakładek, wyszukiwanie po tytule lub URL, Swagger UI.",
-    "en": "A bookmarks manager API in .NET 8 Minimal API. CRUD for bookmarks, search by title or URL, Swagger UI."
+    "type": "api"
   },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "GET /bookmarks — lista zakładek",
+      "POST /bookmarks — tworzenie zakładki",
+      "DELETE /bookmarks/{id} — usuwanie zakładki",
+      "GET /bookmarks/search?query= — szukanie po tytule lub URL",
+      "Dane trzymane w pamięci — restart API je kasuje"
     ],
     "en": [
-      "GET /bookmarks — list all bookmarks",
+      "GET /bookmarks — list bookmarks",
       "POST /bookmarks — create a bookmark",
       "DELETE /bookmarks/{id} — delete a bookmark",
-      "GET /bookmarks/search?query=xxx — search by title or URL"
+      "GET /bookmarks/search?query= — search by title or URL",
+      "Data kept in memory — an API restart wipes it"
     ]
   },
-  "demoUrl": "https://github.com/w-koperski/bookmarks-api"
+  "codeSnippets": [
+    {
+      "title": "Program.cs — POST + search",
+      "language": "csharp",
+      "code": "app.MapPost(\"/bookmarks\", (Bookmark bookmark) =>\n{\n    bookmark.Id = nextId++;\n    bookmark.CreatedAt = DateTime.Now;\n    bookmarks.Add(bookmark);\n    return Results.Created($\"/bookmarks/{bookmark.Id}\", bookmark);\n});\n\napp.MapGet(\"/bookmarks/search\", (string? query) =>\n{\n    if (string.IsNullOrWhiteSpace(query))\n        return Results.Ok(bookmarks);\n\n    var results = bookmarks.Where(b =>\n        b.Title.Contains(query, StringComparison.OrdinalIgnoreCase) ||\n        b.Url.Contains(query, StringComparison.OrdinalIgnoreCase)\n    ).ToList();\n\n    return Results.Ok(results);\n});"
+    }
+  ]
 }

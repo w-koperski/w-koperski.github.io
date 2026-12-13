@@ -15,32 +15,26 @@
   "githubUrl": "https://github.com/w-koperski/file-organizer",
   "year": 2023,
   "featured": false,
-  "screenshot": "/mockups/file-organizer.svg",
   "previewData": {
-    "type": "cli",
-    "liveUrl": "https://github.com/w-koperski/file-organizer",
-    "screenshots": [
-      "/mockups/file-organizer.svg"
-    ]
-  },
-  "longDescription": {
-    "pl": "Automatyczne porządkowanie plików w katalogu według rozszerzenia. Przenosi pliki do podkatalogów (Images, Documents, Videos, Music, Archives, Code).",
-    "en": "Automatically organizes files in a directory by extension. Moves files into subdirectories (Images, Documents, Videos, Music, Archives, Code)."
+    "type": "cli"
   },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "Porządkowanie po rozszerzeniu: Images, Documents, Videos, Music, Archives, Code, Other",
+      "--dry-run: podgląd zmian bez przenoszenia plików",
+      "--dir: katalog docelowy; --types: lista kategorii"
     ],
     "en": [
-      "Organizes files into folders by type",
-      "Supports dry-run mode to preview changes",
-      "Configurable target directories like ~/Downloads",
-      "Auto-detects common file types and extensions",
-      "Preserves original files when requested"
+      "Organizes by extension: Images, Documents, Videos, Music, Archives, Code, Other",
+      "--dry-run: preview changes without moving files",
+      "--dir: target directory; --types: lists categories"
     ]
   },
-  "demoUrl": "https://github.com/w-koperski/file-organizer"
+  "codeSnippets": [
+    {
+      "title": "src/main.rs — argumenty CLI",
+      "language": "rust",
+      "code": "#[derive(Parser)]\n#[command(name = \"file-organizer\")]\n#[command(about = \"Porządkuje pliki w katalogu według rozszerzenia\")]\nstruct Args {\n    /// Katalog do uporządkowania\n    #[arg(short, long, default_value = \".\")]\n    dir: String,\n\n    /// Tryb podglądu bez przenoszenia\n    #[arg(long)]\n    dry_run: bool,\n\n    /// Lista rozpoznawanych kategorii\n    #[arg(long)]\n    types: bool,\n}"
+    }
+  ]
 }

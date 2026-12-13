@@ -1,0 +1,48 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Home from '../components/Home.astro';
+import Archive from '../components/Archive.astro';
+import Detail from '../components/Detail.astro';
+import Profile from '../components/Profile.astro';
+
+const titles = {
+  home: { pl: 'Programista', en: 'Software engineer' },
+  projects: { pl: 'Projekty', en: 'Projects' },
+  skills: { pl: 'Umiejętności', en: 'Skills' },
+  about: { pl: 'O mnie', en: 'About me' },
+  contact: { pl: 'Kontakt', en: 'Contact' },
+};
+interface Props {
+  lang: 'pl' | 'en';
+  page: keyof typeof titles;
+  project?: CollectionEntry<'projects'>;
+}
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return (['pl', 'en'] as const).flatMap(lang => {
+    const route = (slug: string) => [lang === 'en' ? 'en' : '', slug].filter(Boolean).join('/') || undefined;
+    return [
+      ...['home','projects','skills','about','contact'].map(page => ({
+        params: {path: route(page === 'home' ? '' : page)}, props: {lang, page}
+      })),
+      ...projects.map(project => ({
+        params: {path: route(`projects/${project.id}`)}, props: {lang, page: 'projects', project}
+      }))
+    ];
+  });
+}
+const {lang, page, project} = Astro.props;
+const heading = project?.data.title ?? titles[page][lang];
+const description = project?.data.description[lang] ?? (lang === 'pl'
+  ? `${heading} | Wojciech Koperski. Tworzę narzędzia w Pythonie i Ruście, API oraz aplikacje internetowe.`
+  : `${heading} | Wojciech Koperski. I build Python and Rust tools, APIs and web applications.`);
+const root = lang === 'pl' ? '/' : '/en/';
+---
+<Base title={`${heading} | Wojciech Koperski`} lang={lang} description={description} image={project?.data.previewData?.screenshots?.[0]}>
+  <div class:list={['wrap','content',{home:page==='home'}]}>
+    {project ? <Detail {lang} {root} {project} /> : page === 'home' ? <Home {lang} {root} /> :
+      page === 'projects' ? <Archive {lang} {root} /> : <Profile {lang} {root} {heading} {page} />}
+  </div>
+</Base>
+<style>.content {padding-block:clamp(2rem,5vw,4.5rem) 5rem}.home{padding-top:0}</style>

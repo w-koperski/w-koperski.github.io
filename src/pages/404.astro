@@ -1,98 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { t, getLangFromUrl, useTranslatedPath } from '../i18n/utils';
-
-const lang = getLangFromUrl(Astro.url);
-const translatePath = useTranslatedPath(lang);
-const path = Astro.url.pathname;
 ---
-
-<Base title={t('404.title', lang)} lang={lang}>
-  <section class="error-page">
-    <div class="error-page__terminal terminal-border terminal-glow-element">
-      <div class="error-page__header">
-        <span class="terminal-text error-page__prompt">wk@portfolio:~$</span>
-        <span class="error-page__cmd"> cd {path}</span>
-      </div>
-      <div class="error-page__output">
-        <p class="error-page__code terminal-text terminal-glow">404</p>
-        <p class="error-page__msg">{t('404.message', lang)} <code>{path}</code></p>
-        <p class="error-page__hint">{t('404.hint', lang)}</p>
-      </div>
-      <a href={translatePath('/')} class="error-page__home terminal-border">
-        wk@portfolio:~$ cd ~
-      </a>
-    </div>
+<Base title="404 | Wojciech Koperski" description="Nie znaleziono strony. Page not found." noindex>
+  <section class="wrap">
+    <img src="/favicon.svg" width="100" height="100" alt=""/>
+    <h1>404.txt</h1>
+    <p>Nie znaleziono strony. <a href="/">Strona główna</a></p>
+    <p lang="en">Page not found. <a href="/en/">Home</a></p>
   </section>
 </Base>
-
-<style>
-  .error-page {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 80vh;
-    padding: var(--space-8) var(--space-6);
-  }
-
-  .error-page__terminal {
-    padding: var(--space-8);
-    max-width: 36rem;
-    width: 100%;
-  }
-
-  .error-page__header {
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-6);
-  }
-
-  .error-page__prompt {
-    font-size: var(--text-sm);
-  }
-
-  .error-page__cmd {
-    color: var(--color-text);
-  }
-
-  .error-page__output {
-    margin-bottom: var(--space-8);
-  }
-
-  .error-page__code {
-    font-size: var(--text-4xl);
-    font-weight: 600;
-    margin-bottom: var(--space-3);
-  }
-
-  .error-page__msg {
-    font-family: var(--font-mono);
-    font-size: var(--text-lg);
-    color: var(--color-text);
-    margin-bottom: var(--space-3);
-  }
-
-  .error-page__msg code {
-    color: var(--color-error);
-  }
-
-  .error-page__hint {
-    font-family: var(--font-sans);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-  }
-
-  .error-page__home {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    color: var(--color-terminal-green);
-    padding: var(--space-2) var(--space-4);
-    transition: background 0.2s ease;
-  }
-
-  .error-page__home:hover {
-    background: rgba(74, 246, 38, 0.08);
-  }
-</style>
+<style>section{padding-block:12vh;text-align:center}img{margin:auto;transform:rotate(-9deg)}h1{margin:.4em 0}p{margin:.8rem 0}</style>

@@ -14,31 +14,26 @@
   "githubUrl": "https://github.com/w-koperski/ascii-art",
   "year": 2024,
   "featured": false,
-  "screenshot": "/mockups/ascii-art-generator.svg",
   "previewData": {
-    "type": "cli",
-    "liveUrl": "https://github.com/w-koperski/ascii-art",
-    "screenshots": [
-      "/mockups/ascii-art-generator.svg"
-    ]
-  },
-  "longDescription": {
-    "pl": "Konwertuje obrazy PPM na sztukę ASCII. Napisane w C++17.",
-    "en": "Converts PPM images into ASCII art. Written in C++17."
+    "type": "cli"
   },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "Konwersja PPM P3 na ASCII (10-stopniowa rampa jasności)",
+      "Skalowanie do zadanej szerokości z korektą proporcji (znak wyższy niż szeroki)",
+      "Wyjście na stdout lub do pliku"
     ],
     "en": [
-      "Modern architecture",
-      "High performance execution",
-      "Scalable source code",
-      "Optimized UI/UX"
+      "PPM P3 to ASCII conversion (10-step brightness ramp)",
+      "Scaling to a target width with aspect correction (chars taller than wide)",
+      "Output to stdout or a file"
     ]
   },
-  "demoUrl": "https://github.com/w-koperski/ascii-art"
+  "codeSnippets": [
+    {
+      "title": "src/main.cpp — pixel_to_ascii",
+      "language": "cpp",
+      "code": "// ASCII characters from darkest to lightest\nconst std::string ASCII_RAMP = \" .:-=+*#%@\";\n\nchar pixel_to_ascii(int r, int g, int b) {\n    int gray = (r + g + b) / 3;\n    int index = gray * (ASCII_RAMP.length() - 1) / 255;\n    return ASCII_RAMP[index];\n}"
+    }
+  ]
 }

@@ -14,30 +14,26 @@
   "githubUrl": "https://github.com/w-koperski/url-shortener",
   "year": 2024,
   "featured": false,
-  "screenshot": "/mockups/url-shortener.svg",
   "previewData": {
-    "type": "api",
-    "liveUrl": "https://github.com/w-koperski/url-shortener",
-    "screenshots": [
-      "/mockups/url-shortener.svg"
-    ]
-  },
-  "longDescription": {
-    "pl": "API do skracania linków. Skracanie URL, lista skróconych linków, przekierowanie po kodzie.",
-    "en": "A URL shortening API. Shorten URLs, list shortened links, redirect by code."
+    "type": "api"
   },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "POST /api/shorten {\"url\": \"https://google.com\"} — skraca link",
+      "GET /api/stats — lista skróconych URL-i",
+      "GET /{code} — przekierowanie na docelowy adres"
     ],
     "en": [
-      "Shortened URL list",
-      "Redirect",
-      "Shorten URL"
+      "POST /api/shorten {\"url\": \"https://google.com\"} — shortens a link",
+      "GET /api/stats — list of shortened URLs",
+      "GET /{code} — redirect to the target URL"
     ]
   },
-  "demoUrl": "https://github.com/w-koperski/url-shortener"
+  "codeSnippets": [
+    {
+      "title": "routes/api.php",
+      "language": "php",
+      "code": "<?php\n\nuse App\\Http\\Controllers\\UrlController;\nuse Illuminate\\Support\\Facades\\Route;\n\nRoute::post('/shorten', [UrlController::class, 'shorten']);\nRoute::get('/stats', [UrlController::class, 'stats']);"
+    }
+  ]
 }

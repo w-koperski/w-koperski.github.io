@@ -12,32 +12,35 @@
   ],
   "githubUrl": "https://github.com/w-koperski/http-server",
   "year": 2024,
-  "featured": false,
-  "screenshot": "/mockups/http-server.svg",
+  "featured": true,
   "previewData": {
-    "type": "cli",
-    "liveUrl": "https://github.com/w-koperski/http-server",
-    "screenshots": [
-      "/mockups/http-server.svg"
-    ]
+    "type": "cli"
   },
   "longDescription": {
-    "pl": "Prosty serwer HTTP napisany od zera w Ruście bez zewnętrznych bibliotek. Serwuje pliki statyczne z katalogu.",
-    "en": "A simple HTTP server written from scratch in Rust without external libraries. Serves static files from a directory."
+    "pl": "Surowy serwer HTTP na std::net (bez crate'ów zewnętrznych): nasłuchuje na 127.0.0.1:8080 (port z argumentu CLI), parsuje pierwszą linię żądania, odrzuca wszystko poza GET kodem 405, odcina query string i serwuje pliki z ./public z mapowaniem MIME po rozszerzeniu. Ścieżka jest kanonizowana i porównywana z katalogiem bazowym — próby wyjścia poza public kończą się 403. Pętla incoming obsługuje połączenia sekwencyjnie, więc przy większym obciążeniu działa powoli — to świadomie prosty model edukacyjny.",
+    "en": "A raw HTTP server on std::net (no external crates): binds 127.0.0.1:8080 (port from the CLI argument), parses the first request line, rejects anything but GET with 405, strips the query string and serves files from ./public with MIME types by extension. The path is canonicalized and checked against the base directory — attempts to escape public/ get a 403. The incoming loop handles connections sequentially, so it slows down under load — a deliberately simple educational model."
   },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "Serwer na std::net::TcpListener bez zewnętrznych zależności",
+      "Mapowanie MIME po rozszerzeniu: html, css, js, png, jpg, ico, svg, json",
+      "Ochrona przed path traversal: canonicalize + sprawdzenie prefiksu katalogu",
+      "Ręcznie budowane odpowiedzi HTTP/1.1 (200/400/403/404/405/500)",
+      "Tylko GET; połączenia obsługiwane sekwencyjnie (jeden wątek)"
     ],
     "en": [
-      "Modern architecture",
-      "High performance execution",
-      "Scalable source code",
-      "Optimized UI/UX"
+      "Built on std::net::TcpListener with no external dependencies",
+      "MIME types by extension: html, css, js, png, jpg, ico, svg, json",
+      "Path traversal guard: canonicalize + base-dir prefix check",
+      "Hand-built HTTP/1.1 responses (200/400/403/404/405/500)",
+      "GET only; connections handled sequentially (single thread)"
     ]
   },
-  "demoUrl": "https://github.com/w-koperski/http-server"
+  "codeSnippets": [
+    {
+      "title": "src/main.rs — odpowiedź HTTP",
+      "language": "rust",
+      "code": "/// Zbuduj odpowiedz HTTP z kodem statusu, typem i trescia\nfn build_response(status: &str, ctype: &str, body: &[u8]) -> Vec<u8> {\n    let header = format!(\n        \"HTTP/1.1 {}\\r\\nContent-Type: {}\\r\\nContent-Length: {}\\r\\nConnection: close\\r\\n\\r\\n\",\n        status,\n        ctype,\n        body.len()\n    );\n    let mut resp = header.into_bytes();\n    resp.extend_from_slice(body);\n    resp\n}\n\n// Obslugujemy tylko metode GET\nif method != \"GET\" {\n    let body = format!(\"Metoda {} nie jest obslugiwana\", method);\n    let resp = build_response(\"405 Method Not Allowed\", \"text/plain\", body.as_bytes());\n    let _ = stream.write_all(&resp);\n    return;\n}"
+    }
+  ]
 }

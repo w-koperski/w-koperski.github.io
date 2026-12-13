@@ -9,38 +9,37 @@
   "techStack": [
     "Rust",
     "Clap",
-    "Pillow",
+    "image",
     "Indicatif",
     "Docker"
   ],
   "githubUrl": "https://github.com/w-koperski/image-resizer",
   "year": 2024,
   "featured": false,
-  "screenshot": "/mockups/batch-image-resizer.svg",
   "previewData": {
-    "type": "cli",
-    "liveUrl": "https://github.com/w-koperski/image-resizer",
-    "screenshots": [
-      "/mockups/batch-image-resizer.svg"
-    ]
-  },
-  "longDescription": {
-    "pl": "Narzędzie do masowej zmiany rozmiaru zdjęć. Obsługuje zmianę wymiarów, formatu i zachowuje proporcje.",
-    "en": "A batch image resizing tool. Supports dimension changes, format conversion, and aspect ratio preservation."
+    "type": "cli"
   },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "Wsadowa zmiana rozmiaru zdjęć z paskiem postępu",
+      "--width / --height: wymagany co najmniej jeden wymiar",
+      "--format: jawny format wyjściowy (jpg/png)",
+      "Katalog wyjściowy tworzony automatycznie",
+      "Obsługiwane tylko formaty jpg/jpeg/png"
     ],
     "en": [
-      "Batch image resizing",
-      "Configurable width/height",
-      "Format conversion",
-      "Directory input/output support"
+      "Batch image resizing with a progress bar",
+      "--width / --height: at least one dimension required",
+      "--format: explicit output format (jpg/png)",
+      "Output directory created automatically",
+      "Only jpg/jpeg/png inputs are processed"
     ]
   },
-  "demoUrl": "https://github.com/w-koperski/image-resizer"
+  "codeSnippets": [
+    {
+      "title": "src/main.rs — argumenty CLI",
+      "language": "rust",
+      "code": "/// Narzedzie do masowej zmiany rozmiaru zdjec\n#[derive(Parser)]\n#[command(name = \"image-resizer\")]\n#[command(about = \"Batch image resizer - zmienia rozmiar wielu obrazkow naraz\")]\nstruct Args {\n    /// Katalog z obrazkami wejsciowymi\n    #[arg(short, long)]\n    input: PathBuf,\n\n    /// Katalog wyjsciowy (zostanie utworzony jesli nie istnieje)\n    #[arg(short, long)]\n    output: PathBuf,\n\n    /// Docelowa szerokosc w pikselach\n    #[arg(short, long)]\n    width: Option<u32>,\n\n    /// Docelowa wysokosc w pikselach\n    #[arg(long)]\n    height: Option<u32>,\n\n    /// Format wyjsciowy (jpg lub png). Domyslnie taki sam jak wejsciowy\n    #[arg(short, long)]\n    format: Option<String>,\n}"
+    }
+  ]
 }

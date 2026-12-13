@@ -14,31 +14,28 @@
   "githubUrl": "https://github.com/w-koperski/allocator-bench",
   "year": 2024,
   "featured": false,
-  "screenshot": "/mockups/memory-allocator-benchmark.svg",
   "previewData": {
-    "type": "cli",
-    "liveUrl": "https://github.com/w-koperski/allocator-bench",
-    "screenshots": [
-      "/mockups/memory-allocator-benchmark.svg"
-    ]
-  },
-  "longDescription": {
-    "pl": "Porównuje wydajność różnych metod alokacji pamięci w C++. malloc/free vs new/delete, stałe vs losowe rozmiary alokacji.",
-    "en": "Benchmarks different memory allocation methods in C++. malloc/free vs new/delete, fixed vs random allocation sizes."
+    "type": "cli"
   },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "malloc/free vs new/delete w jednym przebiegu",
+      "Stałe i losowe rozmiary alokacji (rng z ziarnem 42)",
+      "Różne rozmiary bloków alokacji",
+      "Osobny pomiar czasu alokacji i zwalniania"
     ],
     "en": [
-      "malloc/free vs new/delete",
-      "constant vs random allocation sizes",
-      "varied block sizes",
-      "high-performance allocator benchmarks"
+      "malloc/free vs new/delete in one run",
+      "Fixed and random allocation sizes (seeded rng 42)",
+      "Varied block sizes",
+      "Allocation and free time measured separately"
     ]
   },
-  "demoUrl": "https://github.com/w-koperski/allocator-bench"
+  "codeSnippets": [
+    {
+      "title": "src/main.cpp — benchmark_malloc",
+      "language": "cpp",
+      "code": "Result benchmark_malloc(int count, int size) {\n    std::vector<void*> ptrs(count);\n\n    auto start = high_resolution_clock::now();\n    for (int i = 0; i < count; i++) {\n        ptrs[i] = malloc(size);\n    }\n    auto mid = high_resolution_clock::now();\n\n    for (int i = 0; i < count; i++) {\n        free(ptrs[i]);\n    }\n    auto end = high_resolution_clock::now();\n\n    return {\n        \"malloc/free\",\n        duration<double, std::milli>(mid - start).count(),\n        duration<double, std::milli>(end - mid).count(),\n        duration<double, std::milli>(end - start).count()\n    };\n}"
+    }
+  ]
 }

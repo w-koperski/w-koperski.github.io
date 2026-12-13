@@ -15,32 +15,28 @@
   "githubUrl": "https://github.com/w-koperski/film-ranking",
   "year": 2023,
   "featured": false,
-  "screenshot": "/mockups/film-ranking.svg",
   "previewData": {
-    "type": "api",
-    "liveUrl": "https://github.com/w-koperski/film-ranking",
-    "screenshots": [
-      "/mockups/film-ranking.svg"
-    ]
-  },
-  "longDescription": {
-    "pl": "API rankingu filmów z systemem ocen napisane w Laravel 11. Użytkownicy mogą dodawać filmy i oceniać je, automatyczne obliczanie średniej.",
-    "en": "Film ranking API with rating system written in Laravel 11. Users can add films and rate them, automatic average calculation."
+    "type": "api"
   },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "Filmy: CRUD /api/films; lista posortowana po średniej ocenie",
+      "Oceny 1–10: POST /api/ratings, DELETE /api/ratings/{id}",
+      "Automatyczne wyliczanie średniej oceny filmu",
+      "Walidacja danych i obsługa błędów API"
     ],
     "en": [
-      "CRUD for movies",
-      "Rating system (1-10)",
+      "Films: CRUD /api/films; list sorted by average rating",
+      "Ratings 1–10: POST /api/ratings, DELETE /api/ratings/{id}",
       "Automatic average rating calculation",
-      "Movie ranking sorted by average rating",
-      "Data validation"
+      "Input validation and API error handling"
     ]
   },
-  "demoUrl": "https://github.com/w-koperski/film-ranking"
+  "codeSnippets": [
+    {
+      "title": "routes/api.php",
+      "language": "php",
+      "code": "<?php\nuse App\\Http\\Controllers\\FilmController;\nuse App\\Http\\Controllers\\RatingController;\nuse Illuminate\\Support\\Facades\\Route;\nRoute::apiResource('films', FilmController::class);\nRoute::post('/ratings', [RatingController::class, 'store']);\nRoute::delete('/ratings/{id}', [RatingController::class, 'destroy']);"
+    }
+  ]
 }

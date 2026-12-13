@@ -1,11 +1,7 @@
 ---
-import '../styles/tokens.css';
 import '../styles/base.css';
-import '../styles/terminal.css';
-import '../styles/animations.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { ViewTransitions } from 'astro:transitions';
 
 interface Props {
   title: string;
@@ -13,42 +9,53 @@ interface Props {
   lang?: 'pl' | 'en';
   image?: string;
   article?: boolean;
+  noindex?: boolean;
 }
 
-const { title, description = '', lang = 'pl', image = '/screenshots/github-stats-1280.webp', article = false } = Astro.props;
+const { title, description = '', lang = 'pl', image, article = false, noindex = false } = Astro.props;
 
-// Generate hreflang paths
-const pathname = Astro.url.pathname;
-const defaultPath = pathname.replace(/^\/en/, '') || '/';
-const plPath = defaultPath;
-const enPath = defaultPath === '/' ? '/en' : `/en${defaultPath}`;
+// Canonical + hreflang: pathname only (no query/hash), trailing slash for
+// static directories (root stays "/", /en/ keeps slash). Resolved against
+// the configured site so the host always matches.
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://koperski.is-a.dev';
+const rawPath = Astro.url.pathname;
+const cleanPath = rawPath.replace(/\/+$/, '') || '/';
+const defaultPath = cleanPath.replace(/^\/en(?=\/|$)/, '') || '/';
+const withSlash = (p: string) => (p === '/' ? '/' : `${p.replace(/\/+$/, '')}/`);
+const plPath = withSlash(defaultPath);
+const enPath = withSlash(defaultPath === '/' ? '/en' : `/en${defaultPath}`);
+const canonical = `${siteUrl}${lang === 'en' ? enPath : plPath}`;
+// Only use an OG/Twitter image when the page supplies one. No unrelated
+// default screenshot: pages without `image` get no og:image at all.
+const ogImage = image ? new URL(image, Astro.url).href : undefined;
 ---
 
 <!DOCTYPE html>
-<html lang={lang} class="dark">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=Inter:wght@400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@72,600;72,700&display=swap" rel="stylesheet"/>
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
 
     <!-- i18n hreflang tags -->
+    {!noindex && <>
     <link rel="alternate" hreflang="pl" href={`${siteUrl}${plPath}`} />
     <link rel="alternate" hreflang="en" href={`${siteUrl}${enPath}`} />
     <link rel="alternate" hreflang="x-default" href={`${siteUrl}${plPath}`} />
+    </>}
 
     <!-- Open Graph -->
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:site_name" content="Wojciech Koperski — Portfolio" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description || 'Developer pasjonujący się tworzeniem oprogramowania'} />
-    <meta property="og:url" content={Astro.url.href} />
-    <meta property="og:image" content={new URL(image, Astro.url)} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
     <meta property="og:locale" content={lang === 'pl' ? 'pl_PL' : 'en_US'} />
     <meta property="og:locale:alternate" content={lang === 'pl' ? 'en_US' : 'pl_PL'} />
 
@@ -59,16 +66,16 @@ const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https:/
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description || 'Portfolio Wojciecha Koperskiego'} />
-    <meta name="twitter:image" content={new URL(image, Astro.url)} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
 
     <!-- Canonical + Favicon -->
-    <link rel="canonical" href={Astro.url.href} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://personal.koperski.tech; connect-src 'self' https://personal.koperski.tech;" />
-    <ViewTransitions />
+    <script is:inline>document.documentElement.classList.add('js');</script>
 
     <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json" set:html={JSON.stringify({
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Wojciech Koperski",
@@ -78,36 +85,13 @@ const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https:/
         "https://github.com/w-koperski"
       ]
     })} />
-    <script is:inline>
-      (function() {
-        try {
-          if (!sessionStorage.getItem('lang_redirected')) {
-            sessionStorage.setItem('lang_redirected', 'true');
-            const userLang = navigator.language || navigator.userLanguage;
-            const currentPath = window.location.pathname;
-            if (userLang && userLang.toLowerCase().startsWith('en') && !currentPath.startsWith('/en')) {
-              window.location.replace('/en' + currentPath);
-            }
-          }
-        } catch (e) {
-          // ignore
-        }
-      })();
-    </script>
   </head>
-  <body class="bg-background text-on-background font-body-md text-body-md grid-bg min-h-screen flex flex-col antialiased">
-    <a href="#main-content" class="skip-link">Skip to content</a>
-    <Nav lang={lang} currentPath={Astro.url.pathname} />
-    <main id="main-content" class="flex-grow pt-16">
+  <body>
+    <a href="#main-content" class="skip-link">{lang === 'pl' ? 'Przejdź do treści' : 'Skip to content'}</a>
+    <Nav lang={lang} currentPath={noindex ? '/' : Astro.url.pathname} />
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <Footer lang={lang} />
-<script>
-  import { initAnimations } from '../scripts/gsap-animations';
-
-  // Run on initial page load and after each Astro View Transition
-  initAnimations();
-  document.addEventListener('astro:page-load', initAnimations);
-</script>
   </body>
 </html>

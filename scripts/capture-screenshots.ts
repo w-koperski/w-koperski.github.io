@@ -1,13 +1,14 @@
 import { chromium } from 'playwright';
-import { readdir, mkdir } from 'fs/promises';
+import { readdir, mkdir, readFile } from 'fs/promises';
+import sharp from 'sharp';
 import { existsSync } from 'fs';
 import { join } from 'path';
 
 interface ProjectData {
   title: string;
+  demoUrl?: string;
   previewData?: {
     type: string;
-    liveUrl?: string;
     screenshots?: string[];
   };
 }
@@ -31,8 +32,7 @@ async function loadProject(filename: string): Promise<{ slug: string; data: Proj
   try {
     const slug = filename.replace('.json', '');
     const filePath = join(PROJECTS_DIR, filename);
-    const content = await import(filePath, { assert: { type: 'json' } });
-    return { slug, data: content.default };
+    return { slug, data: JSON.parse(await readFile(filePath, 'utf8')) };
   } catch (error) {
     console.error(`✗ Failed to load project ${filename}:`, error);
     return null;
@@ -40,7 +40,7 @@ async function loadProject(filename: string): Promise<{ slug: string; data: Proj
 }
 
 async function captureScreenshots(slug: string, liveUrl: string): Promise<void> {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
   try {
     const page = await browser.newPage();
 
@@ -51,10 +51,11 @@ async function captureScreenshots(slug: string, liveUrl: string): Promise<void> 
 
         const filename = `${slug}-${viewport.suffix}.webp`;
         const filepath = join(SCREENSHOT_DIR, filename);
-        await page.screenshot({ path: filepath, type: 'png' });
+        await sharp(await page.screenshot()).webp({quality: 90}).toFile(filepath);
         console.log(`  ✓ Captured ${filename}`);
       } catch (error) {
         console.error(`  ✗ Failed to capture ${slug}-${viewport.suffix}.webp:`, error instanceof Error ? error.message : error);
+        process.exitCode = 1;
       }
     }
   } finally {
@@ -83,16 +84,13 @@ async function main(): Promise<void> {
       if (!project) continue;
 
       const { slug, data } = project;
-      const previewData = data.previewData;
-      const hasLiveUrl = previewData && previewData.type === 'browser' && previewData.liveUrl;
-
-      if (hasLiveUrl && previewData && previewData.liveUrl) {
-        projectsWithUrls.push({ slug, liveUrl: previewData.liveUrl });
+      if (data.demoUrl && data.previewData?.type === 'browser') {
+        projectsWithUrls.push({ slug, liveUrl: data.demoUrl });
       }
     }
 
     if (projectsWithUrls.length === 0) {
-      console.log('No projects with live URLs found. Add liveUrl to previewData for browser projects.');
+      console.log('No browser projects with demoUrl found.');
       process.exit(0);
     }
 
@@ -112,8 +110,7 @@ async function main(): Promise<void> {
       await captureScreenshots(slug, liveUrl);
     }
 
-    console.log('\n✓ Screenshot capture complete.');
-    process.exit(0);
+    if (!process.exitCode) console.log('\n✓ Screenshot capture complete.');
   } catch (error) {
     console.error('Fatal error:', error);
     process.exit(1);

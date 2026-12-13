@@ -12,36 +12,41 @@
     "Docker"
   ],
   "githubUrl": "https://github.com/w-koperski/kanban-board",
-  "liveUrl": "https://koperski.is-a.dev/kanban-board/",
   "year": 2024,
-  "featured": false,
-  "screenshot": "/screenshots/kanban-board-1280.webp",
+  "featured": true,
   "previewData": {
     "type": "browser",
-    "liveUrl": "https://koperski.is-a.dev/kanban-board/",
     "screenshots": [
       "/screenshots/kanban-board-1280.webp",
       "/screenshots/kanban-board-1920.webp"
     ]
   },
   "longDescription": {
-    "pl": "Interaktywna tablica Kanban. Trzy kolumny (Do zrobienia, W trakcie, Gotowe), drag & drop, trwałość danych w LocalStorage.",
-    "en": "An interactive Kanban board. Three columns (To Do, In Progress, Done), drag and drop, LocalStorage persistence."
+    "pl": "React + Vite: kolumny todo / inprogress / done, karty dodawane formularzem (tytuł + opis), usuwane przyciskiem i przenoszone między kolumnami metodą drag & drop. Cały stan zapisywany jest do localStorage pod kluczem kanban-data przy każdej zmianie (useEffect), więc tablica przeżywa odświeżenie strony; przy pierwszym uruchomieniu widać przykładowe karty startowe. Bez serwera i bez kont — dane nie opuszczają przeglądarki.",
+    "en": "React + Vite: todo / inprogress / done columns, cards added via a form (title + description), deleted with a button and moved between columns with drag & drop. The whole state is written to localStorage under the kanban-data key on every change (useEffect), so the board survives a page reload; seed cards are shown on first run. No server, no accounts — data never leaves the browser."
   },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "Trzy kolumny: Do zrobienia / W trakcie / Gotowe",
+      "Dodawanie i usuwanie kart; drag & drop między kolumnami",
+      "Autozapis stanu do localStorage (klucz kanban-data)",
+      "Przykładowe karty widoczne przy pierwszym uruchomieniu",
+      "Działa w pełni lokalnie — bez backendu i kont"
     ],
     "en": [
       "Three columns: To Do / In Progress / Done",
-      "Add new cards",
-      "Delete cards",
-      "Drag and drop cards between columns",
-      "Persist data in LocalStorage"
+      "Add and delete cards; drag & drop between columns",
+      "Auto-save to localStorage (kanban-data key)",
+      "Seed cards shown on first run",
+      "Runs fully locally — no backend, no accounts"
     ]
   },
-  "demoUrl": "https://koperski.is-a.dev/kanban-board/"
+  "demoUrl": "https://koperski.is-a.dev/kanban-board/",
+  "codeSnippets": [
+    {
+      "title": "src/App.jsx — stan + localStorage",
+      "language": "javascript",
+      "code": "const [columns, setColumns] = useState(() => {\n  const saved = localStorage.getItem('kanban-data');\n  if (saved) return JSON.parse(saved);\n  return { /* seed columns: todo / inprogress / done */ };\n});\n\nuseEffect(() => {\n  localStorage.setItem('kanban-data', JSON.stringify(columns));\n}, [columns]);"
+    }
+  ]
 }

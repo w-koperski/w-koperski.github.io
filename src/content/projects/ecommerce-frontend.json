@@ -11,35 +11,33 @@
     "Vite"
   ],
   "githubUrl": "https://github.com/w-koperski/ecommerce-frontend",
-  "liveUrl": "https://koperski.is-a.dev/ecommerce-frontend/",
   "year": 2024,
   "featured": false,
-  "screenshot": "/screenshots/ecommerce-frontend-1280.webp",
   "previewData": {
     "type": "browser",
-    "liveUrl": "https://koperski.is-a.dev/ecommerce-frontend/",
     "screenshots": [
       "/screenshots/ecommerce-frontend-1280.webp",
       "/screenshots/ecommerce-frontend-1920.webp"
     ]
   },
   "longDescription": {
-    "pl": "🇵🇱\nMakieta frontendu sklepu internetowego stworzona jako projekt do portfolio. Aplikacja demonstruje umiejętność tworzenia interfejsów użytkownika z użyciem Vue 3 (Composition API) oraz zarządzania stanem bez użycia zewnętrznych bibliotek takich jak Vuex czy Pinia....",
-    "en": "the project 🇬🇧\nAn e-commerce frontend mockup created as a portfolio project. The application demonstrates the ability to create user interfaces using Vue 3 (Composition API) and manage state without external libraries like Vuex or Pinia...."
+    "pl": "Makieta frontendu sklepu internetowego (Vue 3 Composition API, Vite). Produkty pochodzą z lokalnego pliku src/data/products.js — nie ma backendu, kont ani płatności. Działa filtrowanie po kategoriach (Elektronika, Odzież, Książki), wyszukiwanie po nazwie oraz koszyk z dodawaniem, usuwaniem i zmianą ilości; stan koszyka zapisywany jest w localStorage. Stan globalny obsługiwany jest bez Vuex i Pinii — czystym Composition API.",
+    "en": "An e-commerce frontend mockup (Vue 3 Composition API, Vite). Products come from a local src/data/products.js file — no backend, accounts or checkout. Category filtering (Electronics, Clothing, Books), search by name, and a cart with add/remove/quantity changes all work; cart state is persisted in localStorage. Global state is handled without Vuex or Pinia — plain Composition API."
   },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "Lista produktów w responsywnej siatce",
+      "Filtrowanie po kategoriach: Elektronika, Odzież, Książki",
+      "Wyszukiwanie produktów po nazwie",
+      "Koszyk: dodawanie, usuwanie, zmiana ilości",
+      "Stan koszyka zapisywany w localStorage"
     ],
     "en": [
-      "Display product list in a responsive grid",
-      "Filter by categories (Electronics, Clothing, Books)",
+      "Product list in a responsive grid",
+      "Category filtering: Electronics, Clothing, Books",
       "Search products by name",
-      "Shopping cart (add/remove, change quantity)",
-      "Persist cart state in localStorage"
+      "Cart: add/remove items, change quantities",
+      "Cart state persisted in localStorage"
     ]
   },
   "demoUrl": "https://koperski.is-a.dev/ecommerce-frontend/"

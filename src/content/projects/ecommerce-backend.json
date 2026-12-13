@@ -14,32 +14,28 @@
   "githubUrl": "https://github.com/w-koperski/ecommerce-backend",
   "year": 2024,
   "featured": false,
-  "screenshot": "/mockups/e-commerce-backend.svg",
   "previewData": {
-    "type": "api",
-    "liveUrl": "https://github.com/w-koperski/ecommerce-backend",
-    "screenshots": [
-      "/mockups/e-commerce-backend.svg"
-    ]
-  },
-  "longDescription": {
-    "pl": "REST API sklepu internetowego napisane w Laravel 10. Zarządzanie produktami i zamówieniami ze statusem zamówień.",
-    "en": "REST API for an e-commerce store written in Laravel 10. Manage products and orders with order status management."
+    "type": "api"
   },
   "highlights": {
     "pl": [
-      "Nowoczesna architektura",
-      "Wysoka wydajność działania",
-      "Skalowalny kod źródłowy",
-      "Zoptymalizowane UI/UX"
+      "Produkty: pełny CRUD (GET/POST/GET {id}/PUT/DELETE /api/products)",
+      "Zamówienia: lista, tworzenie i szczegóły (GET/POST/GET {id} /api/orders)",
+      "Walidacja danych i obsługa błędów",
+      "Zamówień nie da się edytować ani usuwać przez API"
     ],
     "en": [
-      "Product CRUD",
-      "Order CRUD",
-      "Order status management",
-      "Data validation",
-      "Error handling"
+      "Products: full CRUD (GET/POST/GET {id}/PUT/DELETE /api/products)",
+      "Orders: list, create and details (GET/POST/GET {id} /api/orders)",
+      "Input validation and error handling",
+      "Orders cannot be edited or deleted via the API"
     ]
   },
-  "demoUrl": "https://github.com/w-koperski/ecommerce-backend"
+  "codeSnippets": [
+    {
+      "title": "routes/api.php",
+      "language": "php",
+      "code": "<?php\nuse App\\Http\\Controllers\\ProductController;\nuse App\\Http\\Controllers\\OrderController;\nuse Illuminate\\Support\\Facades\\Route;\nRoute::apiResource('products', ProductController::class);\nRoute::apiResource('orders', OrderController::class)->only(['index','store','show']);"
+    }
+  ]
 }

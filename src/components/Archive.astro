@@ -1,0 +1,256 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { categories } from '../i18n/categories';
+interface Props { lang:'en'|'pl'; root:string }
+const {lang,root}=Astro.props;
+const pl=lang==='pl';
+type ProjectData=CollectionEntry<'projects'>['data'];
+const projects=(await getCollection('projects')).sort((a,b)=>Number(b.data.featured)-Number(a.data.featured)||a.data.title.localeCompare(b.data.title));
+
+// --- Pixel icons (inline SVG, crisp edges) per category ---------------------
+const INK='#20231f', COBALT='#284be1', BUTTER='#ffe286', MOSS='#bde5ca', CREAM='#fffdf4';
+const folder=(inner:string)=>`<path d="M3 5h6l2 2.5h10V19H3Z" fill="${BUTTER}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M3 10.5h18V19H3Z" fill="${BUTTER}" stroke="${INK}" stroke-width="1.3"/>${inner}`;
+const file=(inner:string)=>`<path d="M6 3h8l4 4v13H6Z" fill="${CREAM}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M14 3v4h4" fill="none" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>${inner}`;
+const line=(y:number,w=6.4)=>`<rect x="8.8" y="${y}" width="${w}" height="1.3" fill="${INK}" opacity=".45"/>`;
+function glyph(category:string):string{
+  switch(category){
+    case 'vue-spa': return folder(`<path d="M8.5 13 12 16.8 15.5 13" fill="none" stroke="${COBALT}" stroke-width="2"/>`);
+    case 'react-spa': return folder(`<rect x="11" y="13.2" width="2" height="2" fill="${COBALT}"/><rect x="8" y="12" width="1.4" height="1.4" fill="${INK}"/><rect x="14.6" y="12" width="1.4" height="1.4" fill="${INK}"/><rect x="8" y="15.8" width="1.4" height="1.4" fill="${INK}"/><rect x="14.6" y="15.8" width="1.4" height="1.4" fill="${INK}"/>`);
+    case 'rust-cli': return file(`<rect x="11" y="9" width="2" height="6" fill="${COBALT}"/><rect x="9" y="11" width="6" height="2" fill="${COBALT}"/><rect x="9.4" y="9.4" width="1.5" height="1.5" fill="${COBALT}"/><rect x="13.1" y="9.4" width="1.5" height="1.5" fill="${COBALT}"/><rect x="9.4" y="13.1" width="1.5" height="1.5" fill="${COBALT}"/><rect x="13.1" y="13.1" width="1.5" height="1.5" fill="${COBALT}"/><rect x="11.2" y="11.2" width="1.6" height="1.6" fill="${CREAM}"/>${line(16.8)}`);
+    case 'cpp': return file(`<rect x="10" y="10" width="1.3" height="3.6" fill="${COBALT}"/><rect x="9.1" y="11.2" width="3.1" height="1.3" fill="${COBALT}"/><rect x="13.6" y="12.4" width="1.3" height="3.6" fill="${INK}"/><rect x="12.7" y="13.6" width="3.1" height="1.3" fill="${INK}"/>${line(17.6)}`);
+    case 'laravel-api': return file(`<path d="M11 11l2.5 2.4M14.5 14.6l-2.5 2.3" stroke="${INK}" stroke-width="1.3"/><rect x="9" y="10" width="2" height="2" fill="${COBALT}"/><rect x="13.5" y="12.6" width="2" height="2" fill="${BUTTER}" stroke="${INK}"/><rect x="9.5" y="16.4" width="2" height="2" fill="${MOSS}" stroke="${INK}"/>`);
+    case 'csharp-api': return file(`<rect x="9" y="10" width="2.6" height="2.6" fill="${COBALT}"/><rect x="12.4" y="10" width="2.6" height="2.6" fill="${BUTTER}" stroke="${INK}"/><rect x="9" y="13.4" width="2.6" height="2.6" fill="${MOSS}"/><rect x="12.4" y="13.4" width="2.6" height="2.6" fill="${CREAM}" stroke="${INK}"/>${line(17.4)}`);
+    case 'python-ml': return file(`<rect x="8.8" y="13.6" width="1.6" height="3.2" fill="${MOSS}" stroke="${INK}"/><rect x="11.1" y="12.2" width="1.6" height="4.6" fill="${COBALT}"/><rect x="13.4" y="10.6" width="1.6" height="6.2" fill="${INK}"/><rect x="8.8" y="9.6" width="1.3" height="1.3" fill="${INK}"/><rect x="11.1" y="9.6" width="1.3" height="1.3" fill="${COBALT}"/>`);
+    default: return file(`<path d="M8.8 10.8 11.2 12.6l-2.4 1.8" fill="none" stroke="${COBALT}" stroke-width="1.7"/><rect x="12.2" y="13.6" width="3.2" height="1.5" fill="${INK}"/>${line(16.6)}`);
+  }
+}
+const extOf=(category:string)=>({'python-cli':'.py','rust-cli':'.rs','cpp':'.cpp','laravel-api':'.php','csharp-api':'.cs','vue-spa':'.vue','react-spa':'.jsx','python-ml':'.py'} as Record<string,string>)[category]??'';
+
+// --- Live-preview payload: native screenshot, else first code excerpt -------
+interface Preview { img?:string; code?:string; lang?:string; title?:string }
+function previewOf(data:ProjectData):Preview{
+  const shots=data.previewData?.type==='browser'?data.previewData.screenshots:undefined;
+  if(shots?.length) return {img:shots[0]};
+  const s=data.codeSnippets?.[0];
+  if(!s) return {};
+  const lines=s.code.split('\n');
+  const trimmed=lines.slice(0,14).map(l=>l.length>46?`${l.slice(0,46)}…`:l);
+  return {code:trimmed.join('\n')+(lines.length>14?'\n…':''), lang:s.language, title:s.title.split(' — ')[0]};
+}
+const rowsData=projects.map(p=>({
+  id:p.id, data:p.data, preview:previewOf(p.data),
+  filename:`${p.id}${extOf(p.data.category)}`,
+  typeName:categories.find(c=>c.slug===p.data.category)?.name[lang]??p.data.category,
+}));
+const first=rowsData[0];
+const pvCap=(pv:Preview)=>pv.img?(pl?'Podgląd aplikacji':'App preview'):pv.code?`${pv.lang} · ${pv.title}`:'';
+---
+<section class="explorer" data-none={pl?'Brak wybranego pliku':'No file selected'}>
+  <div class="winbar" aria-hidden="true">
+    <span class="winbar-title">{pl?'Eksplorator plików':'File Explorer'} — {pl?'Projekty':'Projects'}</span>
+    <span class="winbtns"><span class="winbtn"></span><span class="winbtn"></span><span class="winbtn"></span></span>
+  </div>
+  <div class="head">
+    <h1>{pl?'Projekty':'Projects'}</h1>
+    <p class="hint">{pl?'Wybierz projekt z listy, aby zobaczyć podgląd. Kliknięcie otwiera stronę projektu.':'Pick a project from the list to preview it. Clicking opens the project page.'}</p>
+    <p role="status">{pl?'Liczba wyników':'Results'}: <span id="count">{projects.length}</span></p>
+  </div>
+  <form role="search" hidden>
+    <label>{pl?'Szukaj w projektach':'Search projects'}<input type="search" name="q" placeholder={pl?'Nazwa, opis lub technologia':'Name, description or technology'} /></label>
+    <label>{pl?'Kategoria':'Category'}<select name="category">
+      <option value="">{pl?'Wszystkie':'All categories'}</option>
+      {categories.map(c=><option value={c.slug}>{c.name[lang]}</option>)}
+    </select></label>
+    <button type="reset" class="button secondary">{pl?'Wyczyść':'Reset'}</button>
+  </form>
+  <div class="colhead" aria-hidden="true">
+    <span>{pl?'Nazwa':'Name'}</span><span>{pl?'Opis':'Description'}</span><span>{pl?'Technologie':'Tech'}</span><span>{pl?'Rok':'Year'}</span>
+  </div>
+  <div class="browser">
+    <div class="listcol">
+      <p id="empty" hidden>{pl?'Brak wyników. Zmień hasło lub wyczyść filtry.':'No matches. Change your search or reset the filters.'}</p>
+      <ul>{rowsData.map(({id,data,preview,filename,typeName})=><li data-category={data.category} data-search={[data.title,...data.techStack,data.description[lang]].join(' ')} data-filename={filename} data-year={data.year} data-type={typeName}>
+        <a href={`${root}projects/${id}/`}>
+          <span class="cell-name"><svg class="icon" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true" focusable="false" set:html={glyph(data.category)}></svg><strong>{data.title}</strong></span>
+          <span class="desc">{data.description[lang]}</span>
+          <small class="muted">{data.techStack.slice(0,3).join(' · ')}</small>
+          <span class="year muted">{data.year}</span>
+        </a>
+        <template>{preview.img
+          ? <><img src={preview.img} alt="" width="1280" height="720" loading="lazy" decoding="async" /><p class="pv-cap">{pvCap(preview)}</p></>
+          : preview.code
+            ? <><pre><code>{preview.code}</code></pre><p class="pv-cap">{pvCap(preview)}</p></>
+            : <p class="pv-fallback">{data.description[lang]}</p>}</template>
+      </li>)}</ul>
+    </div>
+    <aside class="preview" aria-hidden="true">
+      <div class="preview-head"><span id="preview-name">{first.filename}</span><span id="preview-type" class="badge">{first.typeName}</span></div>
+      <div id="preview-body" class="preview-body">{first.preview.img
+        ? <><img src={first.preview.img} alt="" width="1280" height="720" loading="lazy" decoding="async" /><p class="pv-cap">{pvCap(first.preview)}</p></>
+        : first.preview.code
+          ? <><pre><code>{first.preview.code}</code></pre><p class="pv-cap">{pvCap(first.preview)}</p></>
+          : <p class="pv-fallback">{first.data.description[lang]}</p>}</div>
+    </aside>
+  </div>
+  <div class="statusbar" aria-hidden="true">
+    <span id="status-file">{first.filename}</span>
+    <span id="status-meta">{first.data.year} · {first.typeName}</span>
+  </div>
+</section>
+<script>
+  const form=document.querySelector<HTMLFormElement>('form[role=search]')!;
+  const search=form.querySelector('input')!;
+  const select=form.querySelector('select')!;
+  const rows=[...document.querySelectorAll<HTMLLIElement>('li[data-category]')];
+  const explorer=document.querySelector<HTMLElement>('.explorer')!;
+  const previewBody=document.getElementById('preview-body')!;
+  const previewName=document.getElementById('preview-name')!;
+  const previewType=document.getElementById('preview-type')!;
+  const statusFile=document.getElementById('status-file')!;
+  const statusMeta=document.getElementById('status-meta')!;
+  let selected:HTMLLIElement|null=null;
+  const desktop=matchMedia('(min-width:1024px)');
+  desktop.addEventListener('change',ensureSelection);
+  function showPreview(row:HTMLLIElement){
+    const tpl=row.querySelector('template');
+    if(tpl) previewBody.replaceChildren(tpl.content.cloneNode(true));
+    previewName.textContent=row.dataset.filename??'';
+    previewType.textContent=row.dataset.type??'';
+    statusFile.textContent=row.dataset.filename??'';
+    statusMeta.textContent=`${row.dataset.year??''} · ${row.dataset.type??''}`;
+  }
+  function selectRow(row:HTMLLIElement){
+    selected=row;
+    rows.forEach(r=>r.classList.toggle('is-selected',r===row));
+    showPreview(row);
+  }
+  function ensureSelection(){
+    if(!desktop.matches) return;
+    if(selected&&!selected.hidden){ showPreview(selected); return; }
+    const firstVisible=rows.find(r=>!r.hidden);
+    if(firstVisible){ selectRow(firstVisible); return; }
+    selected=null;
+    rows.forEach(r=>r.classList.remove('is-selected'));
+    previewBody.replaceChildren();
+    previewName.textContent='—';
+    previewType.textContent='';
+    statusFile.textContent=explorer.dataset.none??'';
+    statusMeta.textContent='';
+  }
+  const normalize=(text:string)=>text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ł','l');
+  rows.forEach(row=>{
+    row.dataset.search=normalize(row.dataset.search??'');
+    const link=row.querySelector('a')!;
+    const activate=()=>{ if(desktop.matches&&!row.hidden) selectRow(row); };
+    row.addEventListener('pointerenter',activate);
+    link.addEventListener('focus',activate);
+  });
+  const params=new URLSearchParams(location.search);
+  search.value=params.get('q')??'';
+  select.value=params.get('category')??'';
+  if(select.selectedIndex<0) select.selectedIndex=0;
+  function filter(){
+    const q=normalize(search.value.trim());
+    const url=new URL(location.href);
+    for(const field of [search,select]){
+      if(field.value) url.searchParams.set(field.name,field.value);
+      else url.searchParams.delete(field.name);
+    }
+    if(url.href!==location.href) history.replaceState(null,'',url);
+    let count=0;
+    rows.forEach(row=>{
+      row.hidden=!!(select.value && row.dataset.category!==select.value)||!row.dataset.search!.includes(q);
+      if(!row.hidden) count++;
+      row.querySelector('a')!.search=url.search;
+    });
+    const counter=document.getElementById('count')!;
+    if(counter.textContent!==String(count)) counter.textContent=String(count);
+    document.getElementById('empty')!.hidden=count!==0;
+    ensureSelection();
+  }
+  form.hidden=false;
+  explorer.classList.add('js-on');
+  form.addEventListener('input',filter);
+  form.addEventListener('submit',e=>e.preventDefault());
+  form.addEventListener('reset',()=>{requestAnimationFrame(filter);search.focus()});
+  filter();
+</script>
+<style>
+  .explorer{
+    --paper:#f9f8f3; --ink:#20231f; --cobalt:#284be1; --butter:#ffe286; --moss:#bde5ca; --cream:#fffdf4;
+    background:var(--paper); color:var(--ink);
+    border:2px solid var(--ink); border-radius:2px;
+    box-shadow:6px 6px 0 var(--ink);
+    font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    overflow:clip;
+  }
+  .explorer .muted{color:#454c44}
+  .explorer a{color:inherit}
+  .winbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--cobalt);color:var(--cream);padding:.55rem .9rem;border-bottom:2px solid var(--ink)}
+  .winbar-title{font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.82rem;letter-spacing:.02em}
+  .winbtns{display:inline-flex;gap:.4rem}
+  .winbtn{width:14px;height:14px;background:var(--butter);border:1.5px solid var(--ink);border-radius:1px}
+  .head{padding:1.5rem 1.4rem .4rem}
+  .head h1{font-family:var(--display,Georgia,"Times New Roman",serif);font-size:clamp(2.3rem,5vw,3.4rem);line-height:1.05;margin:0 0 .5rem;color:var(--ink)}
+  .head .hint{margin:0 0 .6rem;max-width:52ch;font-size:1.02rem}
+  .head [role="status"]{margin:0;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.85rem}
+  form:not([hidden]){display:grid;grid-template-columns:2fr 1fr auto;align-items:end;gap:.9rem;margin:1rem 1.4rem 0;padding:.95rem;background:#fdf6dd;border:1.5px solid var(--ink);border-radius:2px;box-shadow:4px 4px 0 var(--moss)}
+  form label{min-width:0;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.82rem}
+  .explorer input,.explorer select{display:block;width:100%;margin-top:.4rem;border:1.5px solid var(--ink);border-radius:2px;background:var(--cream);color:var(--ink);padding:.6rem .7rem;font:inherit;min-height:46px}
+  .explorer input::placeholder{color:#6a7268}
+  .explorer input:focus-visible,.explorer select:focus-visible{outline:3px solid var(--cobalt);outline-offset:1px}
+  .explorer .button.secondary{background:var(--butter);color:var(--ink);border:1.5px solid var(--ink);border-radius:2px;box-shadow:3px 3px 0 var(--ink);font-weight:700}
+  .explorer .button.secondary:hover{background:var(--butter);color:var(--ink);filter:brightness(1.04)}
+  .explorer .button.secondary:active{translate:2px 2px;box-shadow:1px 1px 0 var(--ink)}
+  .colhead{display:none}
+  .browser{padding:1rem 1.4rem 1.4rem}
+  .explorer ul{list-style:none;padding:0;margin:0;border:1.5px solid var(--ink);border-radius:2px;background:var(--cream);overflow:hidden}
+  .explorer li{border-bottom:1px solid rgba(32,35,31,.28);overflow-wrap:anywhere}
+  .explorer li:last-child{border-bottom:0}
+  .explorer li a{display:grid;grid-template-columns:1fr auto;gap:.35rem 1rem;align-items:center;padding:.75rem .8rem;min-height:52px;text-decoration:none}
+  .cell-name{display:flex;align-items:center;gap:.65rem;grid-column:1/-1;min-width:0}
+  .icon{width:28px;height:28px;flex:0 0 auto}
+  .cell-name strong{font-size:1.08rem;line-height:1.25}
+  .explorer li a:hover strong{text-decoration:underline;text-decoration-color:var(--cobalt);text-decoration-thickness:2px;text-underline-offset:3px}
+  .desc{grid-column:1/-1;font-size:.95rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .explorer small{font-size:.85rem;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace)}
+  .year{font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.85rem;text-align:right}
+  #empty{margin:0 0 1rem;border:1.5px dashed var(--ink);border-radius:2px;background:var(--cream);padding:.9rem 1.1rem}
+  .preview{display:none}
+  .statusbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--butter);border-top:2px solid var(--ink);padding:.45rem .9rem;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.8rem}
+  @media(min-width:1024px){
+    .colhead{display:grid;grid-template-columns:2fr 1.7fr 1.35fr .45fr;gap:1rem;margin:1.1rem 1.4rem 0;padding:.5rem .8rem;background:var(--moss);border:1.5px solid var(--ink);border-radius:2px;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.78rem}
+    .colhead span:last-child{text-align:right}
+    .explorer.js-on .browser{display:grid;grid-template-columns:minmax(0,1fr) 35%;gap:1.2rem;align-items:start}
+    .explorer.js-on .colhead{margin-right:calc(35% + 1.65rem)}
+    .explorer li a{grid-template-columns:2fr 1.7fr 1.35fr .45fr;gap:1rem;padding:.65rem .8rem}
+    .cell-name{grid-column:auto}
+    .desc{grid-column:auto}
+    .year{text-align:right}
+    .explorer li:hover{background:#e9f4e7}
+    .explorer li.is-selected{background:var(--cobalt);color:var(--cream)}
+    .explorer li.is-selected .muted{color:#dbe4ff}
+    .explorer li.is-selected a:hover strong{text-decoration-color:var(--butter)}
+    .explorer li a:focus-visible{outline:3px solid var(--cobalt);outline-offset:-3px}
+    .explorer li.is-selected a:focus-visible{outline-color:var(--butter)}
+    .explorer.js-on .preview{display:block;position:sticky;top:96px;border:1.5px solid var(--ink);border-radius:2px;background:var(--cream);box-shadow:4px 4px 0 var(--ink)}
+    .preview-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;background:var(--moss);border-bottom:1.5px solid var(--ink);padding:.55rem .85rem;font-family:var(--mono);font-size:.82rem;overflow-wrap:anywhere}
+    .badge{background:var(--cobalt);color:var(--cream);border:1px solid var(--ink);border-radius:2px;padding:.12rem .5rem;font-size:.72rem;text-align:right}
+    .preview-body{padding:.9rem}
+    .preview-body img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border:1.5px solid var(--ink);border-radius:2px}
+    .preview-body pre{margin:0;background:var(--cream);color:var(--ink);border:1.5px solid var(--ink);border-radius:2px;padding:.85rem;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.78rem;line-height:1.55;max-height:305px;overflow:hidden}
+    .preview-body pre code{white-space:pre-wrap}
+    .badge:empty{display:none}
+    .pv-cap{margin:.55rem 0 0;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.75rem;color:#454c44}
+    .pv-fallback{margin:0;line-height:1.6}
+  }
+  @media(max-width:860px){
+    form:not([hidden]){grid-template-columns:1fr auto}
+    form label:first-child{grid-column:1/-1}
+    .head{padding:1.2rem 1rem .3rem}
+    .browser{padding:.9rem 1rem 1.1rem}
+    form:not([hidden]){margin:.9rem 1rem 0}
+  }
+  @media(max-width:1023px){.statusbar,.hint{display:none}}
+  @media(max-width:450px){form:not([hidden]){grid-template-columns:1fr}.explorer input,.explorer select{font-size:1rem}}
+</style>
