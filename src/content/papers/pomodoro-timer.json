@@ -1,0 +1,20 @@
+{
+  "revision": "277a6e45ba84e7fb96759c94e300cd8e72a5d1e8",
+  "files": [
+    "src/App.vue",
+    "src/components/TimerDisplay.vue",
+    "src/components/TimerControls.vue"
+  ],
+  "en": {
+    "problem": "A Pomodoro clock must count down twenty-five minutes of work and five minutes of rest, alternate the two phases, signal the end of each phase, and count completed work sessions. Everything must run in the browser, with the display and the buttons kept as simple presentational parts.",
+    "design": "A one-second timer decreases the remaining time. At zero a short synthesised tone plays, the session counter rises if work just finished, and the timer switches to the other phase stopped, waiting for the user to start it again. The circular progress ring and the time text derive from the remaining time over the current phase length, so the display stays in sync without its own clock.",
+    "example": "Starting work shows 25:00 and the ring slowly empties. At zero the tone sounds, the completed-session count goes up by one, the display flips to the 5:00 break with its own colour, and nothing runs until the user presses start again.",
+    "tradeoff": "Counting ticks instead of comparing against the clock means a backgrounded or throttled tab drifts from real time. Phases stop rather than continue on their own, durations are fixed in code, and the session count disappears on reload."
+  },
+  "pl": {
+    "problem": "Zegar pomodoro musi odliczać dwadzieścia pięć minut pracy i pięć minut przerwy, naprzemiennie przełączać obie fazy, sygnalizować koniec każdej fazy i liczyć ukończone sesje pracy. Wszystko działa w przeglądarce, a wyświetlacz i przyciski to proste elementy prezentacyjne.",
+    "design": "Licznik co sekundę zmniejsza pozostały czas. Przy zerze rozbrzmiewa krótki dźwięk generowany w przeglądarce, licznik sesji rośnie, jeśli skończyła się praca, a zegar przełącza się na drugą fazę i staje, czekając na ponowne naciśnięcie startu. Kołowy wskaźnik postępu i tekst czasu wynikają ze stosunku pozostałego czasu do długości bieżącej fazy, więc wygląd pozostaje zgodny bez osobnego zegara.",
+    "example": "Start pracy pokazuje 25:00, a pierścień powoli się opróżnia. Przy zerze słychać dźwięk, licznik ukończonych sesji rośnie o jeden, widok przechodzi na przerwę 5:00 z własnym kolorem i nic dalej nie działa, dopóki użytkownik znów nie naciśnie startu.",
+    "tradeoff": "Odliczanie kroków zamiast porównywania ze wskazaniem zegara sprawia, że karta działająca w tle lub spowalniana przez przeglądarkę odbiega od rzeczywistego czasu. Fazy zatrzymują się, zamiast same kontynuować, długości są wpisane na stałe w kod, a licznik sesji znika po przeładowaniu."
+  }
+}

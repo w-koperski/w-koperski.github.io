@@ -1,0 +1,19 @@
+{
+  "revision": "d6d642477a39748b70f115048d49e34d583ac75b",
+  "files": [
+    "src/main.rs",
+    "Cargo.toml"
+  ],
+  "en": {
+    "problem": "A static file server has to do three things well. It must read the request, pick the right response type, and stay inside the public folder. Writing this by hand, without a framework, makes each step visible. It is a study project, so the manual steps matter more than raw speed.",
+    "design": "The program binds TcpListener to 127.0.0.1. The port comes from the command line or defaults to 8080. For each connection, handle_request reads up to 4096 bytes and looks at the first line. It accepts only GET, removes any query after ?, and sends / to index.html. The path is canonicalized and compared with ./public. content_type then chooses the MIME type from the file suffix, and build_response sends the header and body with Connection: close.",
+    "example": "A request for / returns public/index.html with status 200. A request for /no-such-file returns 404, because that file does not exist in public.",
+    "tradeoff": "Connections are handled one at a time. A slow client makes everyone else wait. The server reads only once, so split or oversized headers can fail. POST, HEAD, keep-alive, and range requests are not supported either."
+  },
+  "pl": {
+    "problem": "Serwer plików statycznych musi dobrze robić trzy rzeczy. Czytać żądanie, dobierać właściwy typ odpowiedzi i nie wychodzić poza folder publiczny. Zapisane ręcznie, bez frameworka, kroki widać jeden po drugim. To projekt edukacyjny, więc ręczne kroki liczą się bardziej niż surowa prędkość.",
+    "design": "Program wiąże TcpListener pod adresem 127.0.0.1. Port bierzemy z linii poleceń; gdy go nie ma, działa 8080. Dla każdego połączenia handle_request czyta najwyżej 4096 bajtów i bierze pierwszą linię. Akceptuje tylko GET, usuwa część po ?, a / kieruje do index.html. Ścieżka jest kanonizowana i porównywana z ./public. content_type wybiera typ MIME po końcówce pliku, build_response wysyła nagłówek i treść, a połączenie zamyka się po odpowiedzi. Gdy pliku brakuje, klient dostaje prostą stronę 404.",
+    "example": "Żądanie / zwraca plik public/index.html ze statusem 200. Żądanie /no-such-file zwraca 404, bo takiego pliku w folderze public nie ma.",
+    "tradeoff": "Połączenia obsługiwane są jedno po drugim. Wolny klient zatrzymuje resztę. Serwer czyta też tylko raz, więc pofragmentowane albo zbyt duże nagłówki mogą się nie powieść. Nie obsługuje POST, HEAD, keep-alive ani żądań zakresów."
+  }
+}

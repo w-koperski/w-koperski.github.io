@@ -1,0 +1,19 @@
+{
+  "revision": "4d04e8c23a11540e8497191cf6a85da2393522d7",
+  "files": [
+    "src/main.cpp",
+    "CMakeLists.txt"
+  ],
+  "en": {
+    "problem": "A terminal picture has to come from brightness alone. Colour, fine detail, and exact proportions all get lost along the way. The converter still needs to keep shapes recognizable at a chosen width.",
+    "design": "image_to_ascii reads a text PPM file in P3 format and rejects anything else. It stores every red, green, and blue value in pixels. The output height is half the aspect-corrected height, because terminal characters are taller than they are wide. Sampling then picks the nearest source pixel for each output cell. pixel_to_ascii averages r, g, and b and maps the result from 0 to 255 onto ASCII_RAMP, from a space to @.",
+    "example": "A pixel with r, g, and b all at 255 becomes @. A black pixel becomes a space. A white square on a black background therefore shows up as a solid block.",
+    "tradeoff": "Nearest-neighbour sampling and a plain average keep the code dependency-free and easy to follow. They also alias fine detail and ignore how much each colour counts toward perceived brightness. max_val is read from the header but never used, and binary PPM files are not accepted. There is also no anti-aliasing for edges."
+  },
+  "pl": {
+    "problem": "Obraz w terminalu może pokazywać tylko jasność. Kolor, drobne szczegóły i dokładne proporcje giną po drodze. Konwerter ma jednak sprawić, by kształty nadal dało się rozpoznać przy wybranej szerokości.",
+    "design": "image_to_ascii wczytuje tekstowy plik PPM w formacie P3 i odrzuca wszystko inne. Każdą wartość czerwieni, zieleni i niebieskiego przechowuje w pixels. Wysokość wyniku jest połową wysokości po poprawce proporcji, bo znaki terminala są wyższe niż szersze. Próbkowanie wybiera potem dla każdej komórki piksel źródłowy najbliższy położeniem. pixel_to_ascii uśrednia r, g i b oraz odwzorowuje wynik 0-255 na ASCII_RAMP, od spacji po @.",
+    "example": "Piksel z r, g i b równymi 255 staje się znakiem @. Czarny piksel zostaje spacją. Biały kwadrat na czarnym tle pojawia się więc jako pełny blok.",
+    "tradeoff": "Próbkowanie najbliższego sąsiada i zwykłe uśrednianie trzymają kod bez zależności i łatwy do prześledzenia. Powodują też aliasing drobnych szczegółów i ignorują udział każdego koloru w postrzeganej jasności. max_val jest odczytywane z nagłówka, lecz nigdy nieużywane, a binarne pliki PPM nie są obsługiwane. Krawędzie nie dostają też żadnego wygładzania."
+  }
+}

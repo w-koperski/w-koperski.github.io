@@ -3,8 +3,8 @@
   "category": "react-spa",
   "categoryEmoji": "⚛️",
   "description": {
-    "pl": "Przeciągaj zadania między trzema kolumnami. Tablica zapisuje zmiany w przeglądarce, więc po powrocie możesz od razu kontynuować pracę.",
-    "en": "Drag tasks between three columns. The board saves changes in your browser so you can pick up where you left off."
+    "pl": "Przenoś zadania między trzema kolumnami za pomocą strzałek. Tablica zapisuje zmiany w przeglądarce, więc po powrocie możesz kontynuować pracę.",
+    "en": "Move tasks between three columns with arrow buttons. The board saves changes in your browser so you can pick up where you left off."
   },
   "techStack": [
     "React",
@@ -22,20 +22,20 @@
     ]
   },
   "longDescription": {
-    "pl": "React + Vite: kolumny todo / inprogress / done, karty dodawane formularzem (tytuł + opis), usuwane przyciskiem i przenoszone między kolumnami metodą drag & drop. Cały stan zapisywany jest do localStorage pod kluczem kanban-data przy każdej zmianie (useEffect), więc tablica przeżywa odświeżenie strony; przy pierwszym uruchomieniu widać przykładowe karty startowe. Bez serwera i bez kont — dane nie opuszczają przeglądarki.",
-    "en": "React + Vite: todo / inprogress / done columns, cards added via a form (title + description), deleted with a button and moved between columns with drag & drop. The whole state is written to localStorage under the kanban-data key on every change (useEffect), so the board survives a page reload; seed cards are shown on first run. No server, no accounts — data never leaves the browser."
+    "pl": "Każda karta ma tytuł i opcjonalny opis. Przycisk ze strzałką przenosi ją na koniec sąsiedniej kolumny. Po każdej zmianie React zapisuje stan tablicy w pamięci przeglądarki pod kluczem kanban-data.",
+    "en": "Each card has a title and an optional description. An arrow button moves it to the end of the adjacent column. After each change, React saves the board in localStorage under the key kanban-data."
   },
   "highlights": {
     "pl": [
       "Trzy kolumny: Do zrobienia / W trakcie / Gotowe",
-      "Dodawanie i usuwanie kart; drag & drop między kolumnami",
+      "Dodawanie, usuwanie i przenoszenie kart przyciskami",
       "Autozapis stanu do localStorage (klucz kanban-data)",
       "Przykładowe karty widoczne przy pierwszym uruchomieniu",
       "Działa w pełni lokalnie — bez backendu i kont"
     ],
     "en": [
       "Three columns: To Do / In Progress / Done",
-      "Add and delete cards; drag & drop between columns",
+      "Add, delete and move cards with buttons",
       "Auto-save to localStorage (kanban-data key)",
       "Seed cards shown on first run",
       "Runs fully locally — no backend, no accounts"

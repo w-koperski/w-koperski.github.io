@@ -1,0 +1,22 @@
+{
+  "revision": "22e15ae37b59ba185beecba8b5e90c0d365f7b00",
+  "files": [
+    "routes/api.php",
+    "app/Http/Controllers/OrderController.php",
+    "app/Http/Controllers/ProductController.php",
+    "database/migrations/2026_04_28_094905_create_orders_table.php",
+    "README.md"
+  ],
+  "en": {
+    "problem": "A small shop API needs products with price and stock, plus orders built from line items. A client sends customer details and product ids with quantities, and the order must keep the price charged at that moment so later catalogue edits do not rewrite history.",
+    "design": "Products get full CRUD through a resource route; orders only list, create and show. A product needs a name and a numeric price, and the rest is mass-assigned through fillable fields. Creating an order validates the customer name, an email address and an items array, then writes the order header. Each item is looked up as a product and copied into a line with the current price; the price times quantity is added to a running total, which is saved at the end and returned with the products reloaded. Status starts at new in the table definition.",
+    "example": "Anna orders two units of a product priced 49.99. The line stores 49.99, the total becomes 99.98, and the response nests the product. Changing that product's price afterwards leaves the existing line and total untouched, that snapshot is the point.",
+    "tradeoff": "The item loop has no transaction, so an unknown product in the middle leaves an order with earlier lines and a zero total. Quantity is unchecked and stock never read or reduced. The README shows order updates, but no such route exists, and the API is unauthenticated."
+  },
+  "pl": {
+    "problem": "Małe API sklepu potrzebuje produktów z ceną i stanem oraz zamówień budowanych z pozycji. Klient przysyła dane, listę id produktów i ilości, a zamówienie musi zachować cenę z chwili zakupu, żeby późniejsze zmiany w katalogu nie przepisywały historii.",
+    "design": "Produkty mają pełny CRUD przez trasę zasobową, zamówienia tylko listę, tworzenie i podgląd. Produkt wymaga nazwy i numerycznej ceny, a reszta danych trafia do modelu przez listę pól dozwolonych. Tworzenie zamówienia waliduje imię i nazwisko klienta, adres e-mail oraz tablicę pozycji, potem zapisuje nagłówek. Każda pozycja jest wyszukiwana jako produkt i kopiowana do wiersza z bieżącą ceną; cena razy ilość zasila sumę, którą zapisujemy na końcu i zwracamy razem z wczytanymi produktami. Status startuje jako new w definicji tabeli.",
+    "example": "Anna zamawia dwie sztuki produktu za 49.99. Pozycja zapisuje 49.99, suma wynosi 99.98, a odpowiedź zawiera zagnieżdżony produkt. Późniejsza zmiana ceny tego produktu nie rusza istniejącej pozycji ani sumy, i o to chodzi w migawce ceny.",
+    "tradeoff": "Pętla pozycji nie ma transakcji, więc nieznany produkt w środku zostawia zamówienie z wcześniejszymi wierszami i zerową sumą. Ilość nie jest sprawdzana, stan magazynu nigdy nie jest czytany ani zmniejszany. README pokazuje edycję zamówienia, ale trasa update ani delete nie istnieje, a API nie wymaga logowania."
+  }
+}

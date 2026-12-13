@@ -33,9 +33,7 @@ function previewOf(data:ProjectData):Preview{
   if(shots?.length) return {img:shots[0]};
   const s=data.codeSnippets?.[0];
   if(!s) return {};
-  const lines=s.code.split('\n');
-  const trimmed=lines.slice(0,14).map(l=>l.length>46?`${l.slice(0,46)}…`:l);
-  return {code:trimmed.join('\n')+(lines.length>14?'\n…':''), lang:s.language, title:s.title.split(' — ')[0]};
+  return {code:s.code, lang:s.language, title:s.title.split(' — ')[0]};
 }
 const rowsData=projects.map(p=>({
   id:p.id, data:p.data, preview:previewOf(p.data),
@@ -45,11 +43,11 @@ const rowsData=projects.map(p=>({
 const first=rowsData[0];
 const pvCap=(pv:Preview)=>pv.img?(pl?'Podgląd aplikacji':'App preview'):pv.code?`${pv.lang} · ${pv.title}`:'';
 const t={
-  en:{hint:'Hover over a project or use Tab to preview it. Select its name to read more.',noPreview:'No preview available for this project.',showPreview:'Show preview',hidePreview:'Hide preview'},
-  pl:{hint:'Najedź na projekt lub wybierz go klawiszem Tab, aby zobaczyć podgląd. Kliknij nazwę, aby poznać szczegóły.',noPreview:'Brak podglądu dla tego projektu.',showPreview:'Pokaż podgląd',hidePreview:'Ukryj podgląd'}
+  en:{hint:'Hover or use Tab to select a project. Shift + Enter focuses its code sample.',noPreview:'No preview available for this project.',showPreview:'Show preview',hidePreview:'Hide preview'},
+  pl:{hint:'Najedź na projekt lub wybierz go klawiszem Tab. Shift + Enter przenosi do fragmentu kodu.',noPreview:'Brak podglądu dla tego projektu.',showPreview:'Pokaż podgląd',hidePreview:'Ukryj podgląd'}
 }[lang];
 ---
-<section class="explorer" data-none={pl?'Brak wybranego pliku':'No file selected'}>
+<section class="explorer" data-paper={pl?'Czytaj analizę':'Read paper'} data-none={pl?'Brak wybranego pliku':'No file selected'}>
   <div class="winbar" aria-hidden="true">
     <span class="winbar-title">{pl?'Eksplorator plików':'File Explorer'} — {pl?'Projekty':'Projects'}</span>
   </div>
@@ -82,19 +80,15 @@ const t={
         <button type="button" class="pv-btn" aria-expanded="false" aria-controls={`pv-${id}`} aria-label={`${t.showPreview}: ${data.title}`} data-show={t.showPreview} data-hide={t.hidePreview}>{t.showPreview}</button>
         <div class="pv-inline" id={`pv-${id}`} hidden></div>
         <template>{preview.img
-          ? <><img src={preview.img} alt="" width="1280" height="720" loading="lazy" decoding="async" /><p class="pv-cap">{pvCap(preview)}</p></>
+          ? <><img src={preview.img} alt={data.title} width="1280" height="720" loading="lazy" decoding="async" /><p class="pv-cap">{pvCap(preview)}</p></>
           : preview.code
-            ? <><pre><code>{preview.code}</code></pre><p class="pv-cap">{pvCap(preview)}</p></>
+            ? <><pre tabindex="0" role="region" aria-label={preview.title}><code>{preview.code}</code></pre><p class="pv-cap">{pvCap(preview)}</p></>
             : <p class="pv-fallback">{t.noPreview}</p>}</template>
       </li>)}</ul>
     </div>
     <aside class="preview" data-no-preview={t.noPreview}>
       <div class="preview-head"><span id="preview-name">{first.filename}</span><span id="preview-type" class="badge">{first.typeName}</span></div>
-      <div id="preview-body" class="preview-body">{first.preview.img
-        ? <><img src={first.preview.img} alt="" width="1280" height="720" loading="lazy" decoding="async" /><p class="pv-cap">{pvCap(first.preview)}</p></>
-        : first.preview.code
-          ? <><pre><code>{first.preview.code}</code></pre><p class="pv-cap">{pvCap(first.preview)}</p></>
-          : <p class="pv-fallback">{t.noPreview}</p>}</div>
+      <div id="preview-body" class="preview-body"></div>
     </aside>
   </div>
   <div class="statusbar" aria-hidden="true">
@@ -117,22 +111,31 @@ const t={
   let selected:HTMLLIElement|null=null;
   const desktop=matchMedia('(min-width:1024px)');
   desktop.addEventListener('change',ensureSelection);
-  function showPreview(row:HTMLLIElement){
+  function populate(row:HTMLLIElement,container:HTMLElement){
     const tpl=row.querySelector('template');
-    if(tpl) previewBody.replaceChildren(tpl.content.cloneNode(true));
+    if(tpl) container.replaceChildren(tpl.content.cloneNode(true));
+    const paper=document.createElement('a');
+    paper.className='open-paper';
+    paper.textContent=explorer.dataset.paper+' ↗';
+    paper.href=row.querySelector('a')!.pathname+'paper/'+location.search;
+    container.append(paper);
+  }
+  function showPreview(row:HTMLLIElement){
+    populate(row,previewBody);
     previewName.textContent=row.dataset.filename??'';
     previewType.textContent=row.dataset.type??'';
     statusFile.textContent=row.dataset.filename??'';
     statusMeta.textContent=`${row.dataset.year??''} · ${row.dataset.type??''}`;
   }
   function selectRow(row:HTMLLIElement){
+    if(selected===row) return;
     selected=row;
     rows.forEach(r=>r.classList.toggle('is-selected',r===row));
     showPreview(row);
   }
   function ensureSelection(){
     if(!desktop.matches) return;
-    if(selected&&!selected.hidden){ showPreview(selected); return; }
+    if(selected&&!selected.hidden) return;
     const firstVisible=rows.find(r=>!r.hidden);
     if(firstVisible){ selectRow(firstVisible); return; }
     selected=null;
@@ -153,8 +156,7 @@ const t={
   function setExpanded(btn:HTMLButtonElement,row:HTMLLIElement,open:boolean){
     const inline=row.querySelector<HTMLElement>('.pv-inline')!;
     if(open){
-      const tpl=row.querySelector('template');
-      if(tpl) inline.replaceChildren(tpl.content.cloneNode(true));
+      populate(row,inline);
       expandedButtons.add(btn);
       btn.setAttribute('aria-expanded','true');
       btn.setAttribute('aria-label',`${btn.dataset.hide??''}: ${row.querySelector('strong')?.textContent??''}`);
@@ -178,10 +180,19 @@ const t={
     const activate=()=>{ if(desktop.matches&&!row.hidden) selectRow(row); };
     row.addEventListener('pointerenter',activate);
     link.addEventListener('focus',activate);
+    link.addEventListener('keydown',event=>{
+      if(!desktop.matches||event.key!=='Enter'||!event.shiftKey||!row.querySelector('template')?.content.querySelector('pre')) return;
+      event.preventDefault();
+      activate();
+      previewBody.querySelector('pre')?.focus();
+    });
     btn.addEventListener('click',()=>{
       if(row.hidden) return;
       setExpanded(btn,row,!expandedButtons.has(btn));
     });
+  });
+  previewBody.addEventListener('keydown',event=>{
+    if(event.key==='Escape') selected?.querySelector('a')?.focus();
   });
   const params=new URLSearchParams(location.search);
   search.value=params.get('q')??'';
@@ -192,6 +203,7 @@ const t={
     const url=new URL(location.href);
     syncSearchParam(url);
     if(url.href!==location.href) history.replaceState(null,'',url);
+    explorer.querySelectorAll<HTMLAnchorElement>('.open-paper').forEach(link=>{link.search=url.search});
     let count=0;
     rows.forEach(row=>{
       row.hidden=!!(select.value && row.dataset.category!==select.value)||!row.dataset.search!.includes(q);
@@ -256,8 +268,9 @@ const t={
   .pv-inline{margin:0 .8rem .8rem;padding:.75rem;border:1.5px solid var(--ink);border-radius:2px;background:var(--cream)}
   .pv-inline[hidden]{display:none}
   .pv-inline img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border:1.5px solid var(--ink);border-radius:2px;display:block}
-  .pv-inline pre{margin:0;background:var(--cream);color:var(--ink);border:1.5px solid var(--ink);border-radius:2px;padding:.75rem;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.78rem;line-height:1.55;max-height:280px;overflow:hidden}
-  .pv-inline pre code{white-space:pre-wrap}
+  .explorer pre{margin:0;background:var(--cream);color:var(--ink);border:1.5px solid var(--ink);border-radius:2px;padding:.8rem;font: .82rem/1.6 var(--mono);max-height:min(40vh,21rem);overflow:auto;tab-size:2;white-space:pre;scrollbar-color:#717b98 #eeeadd;scrollbar-gutter:stable}
+  .explorer pre:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .explorer .preview-body :global(.open-paper),.explorer li .pv-inline :global(.open-paper){display:inline-flex;align-items:center;color:var(--blue);font-weight:700;padding:0;min-height:44px;text-decoration:underline}
   .pv-inline .pv-cap{margin:.55rem 0 0;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.75rem;color:#454c44}
   .pv-inline .pv-fallback{margin:0;line-height:1.6}
   .explorer li a:focus-visible{outline:3px solid var(--cobalt);outline-offset:-3px}
@@ -285,8 +298,6 @@ const t={
     .badge{background:var(--cobalt);color:var(--cream);border:1px solid var(--ink);border-radius:2px;padding:.12rem .5rem;font-size:.72rem;text-align:right}
     .preview-body{padding:.9rem}
     .preview-body img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border:1.5px solid var(--ink);border-radius:2px}
-    .preview-body pre{margin:0;background:var(--cream);color:var(--ink);border:1.5px solid var(--ink);border-radius:2px;padding:.85rem;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.78rem;line-height:1.55;max-height:305px;overflow:hidden}
-    .preview-body pre code{white-space:pre-wrap}
     .badge:empty{display:none}
     .pv-cap{margin:.55rem 0 0;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.75rem;color:#454c44}
     .pv-fallback{margin:0;line-height:1.6}

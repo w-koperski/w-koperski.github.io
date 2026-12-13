@@ -1,0 +1,19 @@
+{
+  "revision": "4575934b71b95bd67669dece54db03314b7a7a80",
+  "files": [
+    "src/main.rs",
+    "Cargo.toml"
+  ],
+  "en": {
+    "problem": "Resizing a folder by hand means opening every photo and saving it again. It is slow and easy to get inconsistent. The tool does the same work for a whole folder at once. A progress bar shows how far the batch has got.",
+    "design": "Clap requires --input and --output, plus --width or --height or both. The output folder is created if needed. Only jpg, jpeg, and png files from the top level are collected. Each one is decoded with image::open. With one target dimension, the other follows from the original proportions; with both, img.thumbnail receives both values. --format picks Jpeg or Png, and a progress bar counts successes and errors.",
+    "example": "A 1600 by 1200 photo with --width 800 keeps its proportions. The scale factor is 0.5, so the height becomes 600 and the result is 800 by 600.",
+    "tradeoff": "One bad file does not stop the batch. The limits are clearer, though. Other formats are ignored, folders are not scanned recursively, and an output with the same name overwrites the old one. Giving both dimensions fits the image inside the box; it does not crop to an exact size. Larger batches are processed strictly one file after another."
+  },
+  "pl": {
+    "problem": "Zmiana rozmiaru całego folderu ręcznie oznacza otwieranie i zapisywanie każdego zdjęcia osobno. To wolna praca, przy której łatwo o niespójne wyniki. Narzędzie wykonuje ją dla wszystkich plików naraz. Pasek postępu pokazuje, jak daleko zaszła paczka.",
+    "design": "Clap wymaga --input i --output oraz --width lub --height, albo obu. Folder wyjściowy powstaje, jeśli go nie ma. Zbierane są tylko pliki jpg, jpeg i png z najwyższego poziomu. Każdy dekoduje image::open. Przy jednym wymiarze docelowym drugi wynika z pierwotnych proporcji; przy dwóch img.thumbnail dostaje obie wartości. --format wybiera Jpeg lub Png, a pasek postępu liczy sukcesy i błędy.",
+    "example": "Zdjęcie 1600 na 1200 z --width 800 zachowuje proporcje. Współczynnik skali wynosi 0,5, więc wysokość to 600, a wynik ma 800 na 600.",
+    "tradeoff": "Jeden zły plik nie zatrzymuje całej paczki. Granice narzędzia są jednak wyraźne. Inne formaty są pomijane, foldery nie są przeszukiwane rekurencyjnie, a plik wyjściowy o tej samej nazwie nadpisuje poprzedni. Podanie obu wymiarów dopasowuje obraz do ramki; nie przycina go do dokładnego rozmiaru. Duże paczki są przerabiane ściśle plik po pliku."
+  }
+}

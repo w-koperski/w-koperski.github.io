@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "check:site": "node scripts/check-site.mjs",
+    "check:reader": "node scripts/check-reader.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "capture:screenshots": "tsx scripts/capture-screenshots.ts"

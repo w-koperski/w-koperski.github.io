@@ -3,8 +3,8 @@
   "category": "laravel-api",
   "categoryEmoji": "🔷",
   "description": {
-    "pl": "REST API sklepu internetowego napisane w Laravel 10. Zarządzanie produktami i zamówieniami ze statusem zamówień.",
-    "en": "REST API for an e-commerce store written in Laravel 10. Manage products and orders with order status management."
+    "pl": "API sklepu w Laravel 10. Pozwala zarządzać produktami, składać zamówienia i sprawdzać ich szczegóły.",
+    "en": "A Laravel 10 REST API for managing products, placing orders and reviewing order details."
   },
   "techStack": [
     "Laravel",

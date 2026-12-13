@@ -1,0 +1,19 @@
+{
+  "revision": "420f7c3020b30594821361a574b59503d8074c01",
+  "files": [
+    "train.py",
+    "predict.py"
+  ],
+  "en": {
+    "problem": "A housing price model combines area, rooms, floor, district, and building age into one estimate. This repository uses synthetic sales, not real transactions, so learners can inspect generation, splitting, fitting, scoring, and prediction without market noise.",
+    "design": "generate_data creates 1,000 rows with seed 42: area 25 to 150, rooms 1 to 5, floor 0 to 14, district 1 to 5, year_built 1960 to 2023. Price follows a linear formula plus Gaussian noise, clipped at 100,000. train_test_split reserves 20% for testing. RandomForestRegressor with 100 trees fits the five features. train.py prints MAE, R2, and feature_importances_, then saves price_model.pkl.",
+    "example": "The command python predict.py 65 3 4 3 2010 describes a 65 m² apartment with three rooms on the fourth floor in district 3, built in 2010. The generator’s formula gives 633,000 PLN before random noise. That is a useful reference value, not the model’s prediction: predict.py asks the trained trees in price_model.pkl for their estimate.",
+    "tradeoff": "Synthetic data is repeatable but simpler than real housing. District is an ordinal number, not a place with spatial effects. Missing values, outliers, drift, and geography are unhandled, and trees cannot extrapolate beyond observed prices. predict.py trusts a local joblib pickle. Real use needs transaction data, categorical encoding, uncertainty, and validation over time and place."
+  },
+  "pl": {
+    "problem": "Czy na podstawie metrażu, liczby pokoi, piętra, dzielnicy i roku budowy można oszacować cenę mieszkania? Projekt pokazuje, jak przygotować dane, wytrenować model i sprawdzić jego trafność. Korzysta z wygenerowanych przykładów, a nie z rzeczywistych transakcji.",
+    "design": "generate_data tworzy 1000 wierszy z ziarnem 42: metraż 25 do 150, pokoje 1 do 5, piętro 0 do 14, dzielnica 1 do 5, year_built 1960 do 2023. Cena wynika z liniowej formuły plus szumu gaussowskiego, przyciętej do 100000. train_test_split zostawia 20% na test. RandomForestRegressor ze 100 drzewami dopasowuje pięć cech. train.py wypisuje MAE, R2 i feature_importances_, po czym zapisuje price_model.pkl.",
+    "example": "Polecenie python predict.py 65 3 4 3 2010 opisuje trzypokojowe mieszkanie o powierzchni 65 m² na czwartym piętrze, w dzielnicy numer 3, w budynku z 2010 roku. Wzór generatora przed dodaniem losowego szumu daje 633 000 zł. To punkt odniesienia, a nie wynik modelu. Skrypt wylicza prognozę na podstawie drzew zapisanych w price_model.pkl.",
+    "tradeoff": "W generatorze wyższy numer dzielnicy zawsze zwiększa cenę. Na prawdziwym rynku taka zależność nie musi występować. Model nie uwzględnia też położenia mieszkania ani zmian cen w czasie. Zanim posłuży do wyceny, trzeba go sprawdzić na danych z rzeczywistych transakcji z różnych miejsc i okresów."
+  }
+}

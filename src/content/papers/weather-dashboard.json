@@ -1,0 +1,21 @@
+{
+  "revision": "f78fef37ea78df23a3fd90018009c2be5090ac59",
+  "files": [
+    "src/App.jsx",
+    "src/components/CurrentWeather.jsx",
+    "src/components/ForecastCards.jsx",
+    "src/components/TemperatureChart.jsx"
+  ],
+  "en": {
+    "problem": "Checking the weather should be quick: what is it like now, and what will the next days bring? This dashboard answers both from one free service, wttr.in, with no API key. One response feeds current conditions, a short forecast, and a chart.",
+    "design": "App.jsx starts by fetching Warsaw. It asks wttr.in for the city with format=j1 and keeps the response in one state variable. CurrentWeather reads temp_C, FeelsLikeC, humidity, wind speed, and the description. ForecastCards shows the first three days. TemperatureChart draws hourly temperatures of day one with Chart.js. Searched cities are saved in localStorage, newest first, up to five, for one-click return.",
+    "example": "Open the page and it loads Warsaw on its own. Search for Krakow and the app replaces the data, puts Krakow at the front of the history, and saves the new list. Click Warsaw in the history and the same weather comes back without typing. If a request fails, the app shows an error instead of new data.",
+    "tradeoff": "The app is simple: one service, Celsius, kilometres per hour. It does not cache results, retry failed requests, or chart beyond day one. City names go into the address without encoding, so odd characters can break the URL. History holds only five cities, in this browser only."
+  },
+  "pl": {
+    "problem": "Sprawdzenie pogody powinno być szybkie: jaka jest teraz i co przyniosą najbliższe dni? Ten panel odpowiada na oba pytania, korzystając z jednego darmowego serwisu, wttr.in, który nie wymaga klucza API. Ta sama odpowiedź zasila bieżące warunki, krótką prognozę i wykres temperatury.",
+    "design": "App.jsx po uruchomieniu pobiera pogodę dla Warszawy, po angielsku Warsaw. Pyta wttr.in o wybrane miasto z format=j1 i trzyma całą odpowiedź JSON w jednej zmiennej stanu. CurrentWeather odczytuje temperaturę temp_C, temperaturę odczuwalną FeelsLikeC, wilgotność, prędkość wiatru i opis warunków. ForecastCards pokazuje pierwsze trzy dni. TemperatureChart rysuje godzinowe temperatury pierwszego dnia w Chart.js. Wyszukane miasta zapisują się w localStorage, od najnowszego, maksymalnie pięć, więc można do nich wrócić jednym kliknięciem.",
+    "example": "Otwórz stronę, a sama pobierze pogodę dla Warszawy. Wyszukaj Kraków. Aplikacja zamieni dane, dopisze Kraków na początek historii i zapisze nową listę. Kliknij Warsaw na liście historii, a ta sama pogoda wróci bez wpisywania. Gdy zapytanie się nie uda, aplikacja pokaże błąd zamiast nowych danych.",
+    "tradeoff": "Aplikacja jest prosta, bo opiera się na jednym serwisie i pokazuje tylko stopnie Celsjusza oraz kilometry na godzinę. Nie przechowuje wyników na zapas, nie ponawia nieudanych zapytań i rysuje tylko pierwszy dzień. Nazwa miasta trafia do adresu bez kodowania, więc nietypowe znaki mogą zepsuć adres. Historia trzyma tylko pięć ostatnich miast i tylko w tej przeglądarce."
+  }
+}

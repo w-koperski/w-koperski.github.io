@@ -1,0 +1,19 @@
+{
+  "revision": "16e3b736f946ed1d32c7daffd16a0f8109e6ac94",
+  "files": [
+    "src/main.rs",
+    "Cargo.toml"
+  ],
+  "en": {
+    "problem": "Downloads rarely stay tidy for long. Different files pile up in one folder, and finding the right one takes time. This tool sorts the top level of a folder by file type, but first shows what it would do. The user can check the whole plan before the tool touches a single file.",
+    "design": "Clap reads --dir, --dry-run, and --types. organize_files uses WalkDir with min_depth 1 and max_depth 1, so nested folders stay untouched. get_categories maps a lowercased extension to Images, Documents, Videos, Music, Archives, or Code. Anything else goes to Other. Each file is moved with fs::rename into a folder created by fs::create_dir_all. With --dry-run the program only prints the plan.",
+    "example": "photo.JPG is reported as Images/photo.JPG. notes.txt goes to Documents, backup.zip to Archives, and a file without an extension to Other.",
+    "tradeoff": "Sorting by extension is quick, but it cannot tell what a renamed file really contains. Only the first level is scanned. On Unix, fs::rename replaces a destination file with the same name, so the preview is worth reading first. There is also no undo once files have been moved."
+  },
+  "pl": {
+    "problem": "Folder pobranych plików rzadko długo pozostaje uporządkowany. Różne pliki lądują w jednym miejscu i znalezienie właściwego zajmuje czas. To narzędzie sortuje najwyższy poziom folderu według rodzaju pliku, ale najpierw pokazuje plan działania. Użytkownik może sprawdzić cały plan, zanim narzędzie ruszy choćby jeden plik.",
+    "design": "Clap wczytuje --dir, --dry-run i --types. organize_files używa WalkDir z min_depth 1 i max_depth 1, więc zagnieżdżonych folderów nie rusza. get_categories przypisuje rozszerzenie pisane małymi literami do jednej z kategorii: Images, Documents, Videos, Music, Archives albo Code. Wszystko inne trafia do Other. Każdy plik przenosi fs::rename do folderu tworzonego przez fs::create_dir_all. Z --dry-run program jedynie wypisuje plan.",
+    "example": "photo.JPG jest zgłaszane jako Images/photo.JPG. notes.txt trafia do Documents, backup.zip do Archives, a plik bez rozszerzenia do Other.",
+    "tradeoff": "Sortowanie po rozszerzeniu jest szybkie, lecz nie mówi, co naprawdę zawiera plik po zmianie nazwy. Skanowany jest tylko pierwszy poziom. W systemie Unix fs::rename zastępuje plik docelowy o tej samej nazwie, więc podgląd warto przeczytać przed uruchomieniem. Po przeniesieniu plików cofnięcia nie ma."
+  }
+}

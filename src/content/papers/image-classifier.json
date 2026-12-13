@@ -1,0 +1,20 @@
+{
+  "revision": "1644ec500f3e66187801433aab130bbddf7f58aa",
+  "files": [
+    "train.py",
+    "predict.py",
+    "README.md"
+  ],
+  "en": {
+    "problem": "Small colour images are hard to classify with hand-written rules. This project shows the basic CNN route: turn 32x32 CIFAR-10 pixels into one of ten labels, train a model, save it, and report the predicted class for a sample.",
+    "design": "train.py downloads CIFAR-10 and scales pixel values to float32 between 0 and 1. build_model defines Conv2D(32), pooling, Conv2D(64), pooling, Flatten, Dense(64), and Dense(10) with softmax. The model compiles with Adam and sparse categorical crossentropy. model.fit trains for five epochs with batch size 64 and uses the test split as validation_data. It saves cifar10_model.h5. predict.py loads that model, expands one image to a batch, and uses argmax.",
+    "example": "predict_random_sample chooses an index with np.random.randint, takes X_test[idx], and calls model.predict on the expanded image. It prints CLASS_NAMES for the true and predicted labels plus the largest softmax value. Source names are Polish, such as kot; the README lists English names. train.py would print accuracy from its own run, but no result is claimed here because the h5 model is not committed.",
+    "tradeoff": "The network is short and easy to inspect. It has no augmentation, dropout, batch normalization, early stopping, or learning-rate schedule. Using the test split for validation weakens evaluation discipline. The largest softmax value is not calibrated confidence. predict.py works only with CIFAR-10 arrays, not arbitrary image files. A stronger version would split validation data properly, add augmentation, and test calibration."
+  },
+  "pl": {
+    "problem": "Małe kolorowe obrazy trudno klasyfikować regułami pisanymi ręcznie. Projekt pokazuje podstawową drogę CNN: zamienić piksele CIFAR-10 o rozmiarze 32x32 na jedną z dziesięciu etykiet, wytrenować model, zapisać go i pokazać przewidywaną klasę próbki.",
+    "design": "train.py pobiera CIFAR-10 i skaluje wartości pikseli do float32 z zakresu 0 do 1. build_model definiuje Conv2D(32), pooling, Conv2D(64), pooling, Flatten, Dense(64) oraz Dense(10) z softmax. Model jest kompilowany z Adam i sparse categorical crossentropy. model.fit trenuje przez pięć epok przy batch_size 64 i używa zbioru testowego jako validation_data. Zapisuje cifar10_model.h5. predict.py ładuje model, dodaje wymiar batcha do jednego obrazu i stosuje argmax.",
+    "example": "predict_random_sample wybiera indeks przez np.random.randint, pobiera X_test[idx] i wywołuje model.predict na rozszerzonym obrazie. Wypisuje CLASS_NAMES prawdziwej i przewidywanej etykiety oraz największą wartość softmax. Nazwy w kodzie są polskie, na przykład kot; README wymienia angielskie nazwy klas CIFAR-10. Dokładność wypisana przez train.py pochodziłaby z tego uruchomienia treningu. Artykuł nie podaje zmierzonego wyniku, ponieważ zapisanego modelu h5 nie ma w repozytorium.",
+    "tradeoff": "Sieć jest krótka i łatwa do przeanalizowania. Brakuje augmentacji, dropout, normalizacji batchy, early stopping i harmonogramu uczenia. Użycie zbioru testowego do walidacji osłabia dyscyplinę ewaluacji. Największa wartość softmax nie jest skalibrowaną pewnością. predict.py działa tylko z tablicami CIFAR-10, a nie dowolnymi plikami graficznymi. Mocniejsza wersja rozdzielałaby poprawnie walidację, dodawała augmentację i sprawdzała kalibrację."
+  }
+}

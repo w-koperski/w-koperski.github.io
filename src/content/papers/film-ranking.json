@@ -1,0 +1,22 @@
+{
+  "revision": "156bef509ae1d98042b9b65ca08f277c606b7189",
+  "files": [
+    "routes/api.php",
+    "app/Http/Controllers/FilmController.php",
+    "app/Http/Controllers/RatingController.php",
+    "database/migrations/2026_04_28_100107_create_ratings_table.php",
+    "README.md"
+  ],
+  "en": {
+    "problem": "Rank films by the average score viewers give them. Clients add films, rate each one from 1 to 10 under a display name, and read one ordered leaderboard. Averages must come from the database rather than from sorting in the browser, and a rating may carry an optional review.",
+    "design": "Films expose a resource route, though only list, create, show and delete are implemented. The leaderboard query counts and averages ratings per film in SQL and orders by that average, highest first. Creating a film validates a title and an integer year. A rating must point at an existing film, carry a display name and an integer from 1 to 10; review text is accepted as is. Ratings disappear with their film through the foreign key.",
+    "example": "Film A collects 8 and 6, film B collects 9. The list puts B first with an average of 9.0 and one rating, then A with 7.0 and two. Submitting 11 is rejected with 422, while 10 is stored and moves the average immediately.",
+    "tradeoff": "A film with no ratings has a null average and drops to the end, and equal averages have no tie-breaker. The display name is free text, so one person can rate repeatedly. The route also registers an update the controller never implemented, although the README lists it, and nothing requires authentication."
+  },
+  "pl": {
+    "problem": "Ranking filmów według średniej ocen widzów. Klient dodaje filmy, ocenia każdy od 1 do 10 pod nazwą wyświetlaną i czyta jedną uporządkowaną listę. Średnie musi liczyć baza, a nie przeglądarka, a ocena może nieść opcjonalną recenzję.",
+    "design": "Filmy mają trasę zasobową, choć zaimplementowano tylko listę, tworzenie, podgląd i usuwanie. Zapytanie rankingu liczy w SQL liczbę i średnią ocen każdego filmu i sortuje malejąco po średniej. Tworzenie filmu waliduje tytuł i całkowity rok. Ocena musi wskazywać istniejący film, mieć nazwę wyświetlaną i liczbę całkowitą od 1 do 10; tekst recenzji przechodzi bez sprawdzania. Oceny znikają razem z filmem przez klucz obcy.",
+    "example": "Film A zbiera 8 i 6, film B 9. Lista stawia B pierwszy ze średnią 9.0 i jedną oceną, potem A z 7.0 i dwiema. Wysłanie 11 kończy się błędem 422, a 10 zostaje zapisane i od razu przesuwa średnią.",
+    "tradeoff": "Film bez ocen ma pustą średnią i spada na koniec, a równe średnie nie mają rozstrzygnięcia. Nazwa wyświetlana to dowolny tekst, więc jedna osoba może oceniać wielokrotnie. Trasa rejestruje też edycję, której kontroler nie ma, choć README ją opisuje, a API nie wymaga logowania."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "revision": "8fa7bd4fc7542c6a837304dfcf7ee146a4890538",
+  "files": [
+    "src/App.jsx",
+    "src/components/Column.jsx",
+    "src/components/Card.jsx",
+    "src/components/AddCardForm.jsx"
+  ],
+  "en": {
+    "problem": "A simple to-do board has one basic job: tasks move from to do, to in progress, to done, and stay there after a reload. This app does that without an account or server. Everything stays in the browser, in localStorage.",
+    "design": "App.jsx keeps the board as an object with three columns: todo, inprogress, and done. On the first visit it starts with four sample cards in Polish. Every change is saved under kanban-data in localStorage. Column shows the cards and an add button. AddCardForm takes a title and an optional description. On a card, the cross deletes it, and the arrows move it one column left or right.",
+    "example": "Press the right arrow on the sample card Zaprojektować stronę in the todo column. The app finds the card by its id, removes it from todo, and adds it at the end of inprogress. The change is saved at once. After a reload, the card is still there, in the same column.",
+    "tradeoff": "Cards move only with buttons. There is no drag and drop, and no reordering inside a column. The data sits in one browser, so it does not follow you to another device. If the saved data breaks, the app cannot recover it. The upside is zero setup: no backend, account, or server to keep running."
+  },
+  "pl": {
+    "problem": "Prosta tablica zadań ma jedno podstawowe zadanie: karty przechodzą kolejno przez etapy do zrobienia, w trakcie i gotowe, a po odświeżeniu strony układ zostaje taki sam. Ta aplikacja robi to bez konta i bez serwera. Wszystkie dane zostają w przeglądarce, w localStorage.",
+    "design": "Stan tablicy trzyma App.jsx. To obiekt z trzema kolumnami: todo, inprogress i done. Przy pierwszym uruchomieniu pojawiają się cztery przykładowe karty po polsku. Każda zmiana od razu zapisuje się w localStorage pod kluczem kanban-data. Komponent Column pokazuje karty i przycisk dodawania. AddCardForm zbiera tytuł i opcjonalny opis. Na karcie przycisk z krzyżykiem ją usuwa, a strzałki przesuwają ją o jedną kolumnę w lewo lub w prawo.",
+    "example": "Naciśnij strzałkę w prawo na przykładowej karcie Zaprojektować stronę w kolumnie todo. Aplikacja szuka karty po jej id, usuwa ją z todo i dopisuje na koniec kolumny inprogress. Zmiana zapisuje się od razu. Po odświeżeniu strony karta nadal tam jest, w tej samej kolejności.",
+    "tradeoff": "Karty przesuwa się tylko przyciskami. Nie ma przeciągania myszą ani zmiany kolejności wewnątrz jednej kolumny. Dane zapisane w przeglądarce nie podążą za Tobą na inne urządzenie. Jeśli zapisane dane ulegną uszkodzeniu, aplikacja nie umie ich odzyskać. W zamian nie trzeba niczego instalować ani utrzymywać: nie ma serwera, konta ani synchronizacji."
+  }
+}

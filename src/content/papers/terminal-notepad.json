@@ -1,0 +1,19 @@
+{
+  "revision": "6017127f5cc08ab7373812f5f9d792ca1837a76a",
+  "files": [
+    "src/main.cpp",
+    "CMakeLists.txt"
+  ],
+  "en": {
+    "problem": "Even a small editor has to keep several things in sync: the lines of text, the cursor, and what fits on screen. It also has to react to raw key presses, split and join lines, and save without leaving text mode. The status line at the bottom shows the available keys.",
+    "design": "Text lives in vector<string> lines, loaded from argv[1] when a filename is given. ncurses is set up with initscr, raw, keypad, and noecho. Each pass through the loop reads the window size with getmaxyx, picks the first visible line, redraws the text, and puts the cursor back at row and col. Arrow keys move within the line lengths. Enter splits a line at the cursor. Backspace deletes a character, or joins two lines at column zero. Ctrl+S writes the buffer to the file; Ctrl+Q ends the program.",
+    "example": "You type ab, move left once, and press Enter. The line becomes a on one line and b on the next. Backspace at the start of the second line joins them again.",
+    "tradeoff": "The whole screen is redrawn on every key press. That keeps the code simple, but there is no undo, search, tab handling, or Unicode beyond single-byte ASCII. Unsaved work is lost if you quit without Ctrl+S, and saving needs a filename to begin with. Long lines are clipped at the right edge of the window."
+  },
+  "pl": {
+    "problem": "Nawet mały edytor musi trzymać w synchronizacji kilka rzeczy: linie tekstu, kursor i to, co mieści się na ekranie. Musi też reagować na surowe naciśnięcia klawiszy, dzielić i łączyć linie oraz zapisywać plik bez wychodzenia z trybu tekstowego. Linia statusu na dole przypomina dostępne klawisze.",
+    "design": "Tekst leży w vector<string> lines; gdy podano nazwę pliku, program wczytuje ją z argv[1]. ncurses startuje przez initscr, raw, keypad i noecho. Każda iteracja pobiera rozmiar okna z getmaxyx, wybiera pierwszą widoczną linię, rysuje tekst od nowa i stawia kursor w row oraz col. Strzałki przesuwają kursor w granicach długości linii. Enter dzieli linię w miejscu kursora. Backspace kasuje znak albo przy kolumnie zero łączy dwie linie. Ctrl+S zapisuje bufor do pliku, a Ctrl+Q zamyka program.",
+    "example": "Piszesz ab, przesuwasz się raz w lewo i naciskasz Enter. Linia dzieli się na a i b w kolejnych wierszach. Backspace na początku drugiej linii łączy je z powrotem.",
+    "tradeoff": "Cały ekran rysuje się od nowa przy każdym naciśnięciu. Kod pozostaje prosty, lecz brakuje cofania, szukania, obsługi tabulacji i Unicode poza jednobajtowym ASCII. Wyjście bez Ctrl+S gubi niezapisane zmiany, a zapis od początku wymaga nazwy pliku. Długie linie są przycinane przy prawej krawędzi okna."
+  }
+}

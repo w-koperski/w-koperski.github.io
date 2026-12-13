@@ -1,0 +1,20 @@
+{
+  "revision": "eab5715804d54f8191c235118a5d98682e99aa3a",
+  "files": [
+    "src/App.vue",
+    "src/components/SearchBar.vue",
+    "src/components/MovieCard.vue"
+  ],
+  "en": {
+    "problem": "A movie browser needs popular titles on the home page, search by title while typing, and a clear message when the external movie database cannot be reached or no API key is configured. There is no server of its own; the page asks the TMDB service directly and passes the results to simple card components.",
+    "design": "On load the page checks for the configured API key and, when it is missing, shows a plain message instead of calling the service. Typing updates the input at once, but a search request is sent only after half a second of pause, which limits needless calls; clearing the text returns to the popular list. Each response replaces the shown titles, and the cards display poster, year and rating.",
+    "example": "Typing a partial title updates the input immediately, but the request waits until typing pauses. The list is then replaced with matches, each shown with its poster, year and rating; clearing the field brings back the popular titles without another pause.",
+    "tradeoff": "The API key is embedded in the page shipped to the browser, so anyone can extract and misuse it. Requests are never cancelled, so a slow earlier answer can overwrite newer results, paging is not offered, and an empty result is reported through the same error message as a real failure."
+  },
+  "pl": {
+    "problem": "Przeglądarka filmów potrzebuje popularnych tytułów na stronie głównej, wyszukiwania po tytule podczas pisania oraz czytelnego komunikatu, gdy baza filmów jest niedostępna albo nie skonfigurowano klucza API. Aplikacja nie ma własnego serwera; strona pyta wprost usługę TMDB i przekazuje wyniki do prostych komponentów kart.",
+    "design": "Przy starcie strona sprawdza, czy skonfigurowano klucz API, i przy jego braku pokazuje zwykły komunikat zamiast wysyłać zapytanie. Pisanie od razu aktualizuje pole tekstowe, ale zapytanie o filmy idzie dopiero po pół sekundy przerwy, co ogranicza zbędne wywołania; wyczyszczenie tekstu wraca do listy popularnych tytułów. Każda odpowiedź zastępuje wyświetlaną listę, a karty pokazują plakat, rok i ocenę.",
+    "example": "Wpisanie części tytułu od razu zmienia pole tekstowe, lecz zapytanie czeka, aż pisanie się zatrzyma. Lista podmienia się na trafienia, każde z plakatem, rokiem i oceną; wyczyszczenie pola bez zwłoki przywraca tytuły popularne.",
+    "tradeoff": "Klucz API jest zaszyty w stronie wysyłanej do przeglądarki, więc każdy może go wyciągnąć i nadużyć. Zapytania nie są anulowane, więc późniejsza odpowiedź na wcześniejsze zapytanie może nadpisać nowsze wyniki. Brakuje też podziału na strony, a pusty wynik zgłaszany jest tym samym komunikatem co prawdziwa awaria."
+  }
+}

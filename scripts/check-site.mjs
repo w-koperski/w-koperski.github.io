@@ -8,7 +8,7 @@ const projects = [];
 for (const file of readdirSync(dir).filter(name => name.endsWith('.json'))) {
   const project = JSON.parse(readFileSync(`${dir}/${file}`, 'utf8'));
   const slug = file.slice(0, -5);
-  pages.push(`projects/${slug}/`);
+  pages.push(`projects/${slug}/`, `projects/${slug}/paper/`);
   projects.push({ slug, ...project });
   if (project.featured) featured.push(slug);
   if (project.demoUrl) {
@@ -50,10 +50,20 @@ for (const prefix of ['', 'en/']) {
   for (const slug of featured) assert.ok(home.includes(`href="/${prefix}projects/${slug}/"`), `Featured ${slug} missing on ${prefix || 'pl'} home`);
 }
 for (const project of projects) {
+  const paper = JSON.parse(readFileSync(`src/content/papers/${project.slug}.json`, 'utf8'));
   const peers = projects.filter(other => other.category === project.category && other.slug !== project.slug).map(other => other.slug);
   for (const prefix of ['', 'en/']) {
     const path = `${prefix}projects/${project.slug}/`;
     const html = read(path);
+    const paperPath = `${path}paper/`;
+    const article = read(paperPath);
+    assert.ok(html.includes(`href="/${paperPath}"`), `Missing paper link on ${path}`);
+    assert.ok(article.includes(`href="/${path}"`), `Missing return link on ${paperPath}`);
+    assert.equal(article.match(/<section\b/g)?.length, 4, `Incomplete paper: ${paperPath}`);
+    for (const file of paper.files) {
+      const source = `${project.githubUrl}/blob/${paper.revision}/${file}`;
+      assert.ok(article.includes(`href="${source}"`), `Missing citation on ${paperPath}: ${file}`);
+    }
     if (peers.length) {
       assert.ok(peers.some(peer => html.includes(`href="/${prefix}projects/${peer}/"`)), `No related ${project.category} project on ${path}`);
     }

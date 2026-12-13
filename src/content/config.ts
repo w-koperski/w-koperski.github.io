@@ -22,7 +22,6 @@ const projectSchema = z.object({
   demoUrl: z.string().url().optional(),
   year: z.number(),
   featured: z.boolean().default(false),
-  slug: z.string().optional(),
   longDescription: z.object({
     pl: z.string(),
     en: z.string(),
@@ -71,4 +70,23 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { projects, blog };
+const paperText = z.object({
+  problem: z.string().trim().min(1),
+  design: z.string().trim().min(1),
+  example: z.string().trim().min(1),
+  tradeoff: z.string().trim().min(1),
+});
+
+const papers = defineCollection({
+  type: 'data',
+  schema: z.object({
+    revision: z.string().regex(/^[0-9a-f]{40}$/),
+    files: z.array(z.string().regex(/^[\w.-]+(?:\/[\w.-]+)*$/).refine(path =>
+      !path.split('/').some(segment => segment === '..' || segment === '.')
+    )).min(1),
+    pl: paperText,
+    en: paperText,
+  }),
+});
+
+export const collections = { projects, blog, papers };
