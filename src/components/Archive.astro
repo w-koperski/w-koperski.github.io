@@ -44,20 +44,23 @@ const rowsData=projects.map(p=>({
 }));
 const first=rowsData[0];
 const pvCap=(pv:Preview)=>pv.img?(pl?'Podgląd aplikacji':'App preview'):pv.code?`${pv.lang} · ${pv.title}`:'';
+const t={
+  en:{hint:'Hover over a project or use Tab to preview it. Select its name to read more.',noPreview:'No preview available for this project.',showPreview:'Show preview',hidePreview:'Hide preview'},
+  pl:{hint:'Najedź na projekt lub wybierz go klawiszem Tab, aby zobaczyć podgląd. Kliknij nazwę, aby poznać szczegóły.',noPreview:'Brak podglądu dla tego projektu.',showPreview:'Pokaż podgląd',hidePreview:'Ukryj podgląd'}
+}[lang];
 ---
 <section class="explorer" data-none={pl?'Brak wybranego pliku':'No file selected'}>
   <div class="winbar" aria-hidden="true">
     <span class="winbar-title">{pl?'Eksplorator plików':'File Explorer'} — {pl?'Projekty':'Projects'}</span>
-    <span class="winbtns"><span class="winbtn"></span><span class="winbtn"></span><span class="winbtn"></span></span>
   </div>
   <div class="head">
     <h1>{pl?'Projekty':'Projects'}</h1>
-    <p class="hint">{pl?'Wybierz projekt z listy, aby zobaczyć podgląd. Kliknięcie otwiera stronę projektu.':'Pick a project from the list to preview it. Clicking opens the project page.'}</p>
+    <p class="hint">{t.hint}</p>
     <p role="status">{pl?'Liczba wyników':'Results'}: <span id="count">{projects.length}</span></p>
   </div>
   <form role="search" hidden>
-    <label>{pl?'Szukaj w projektach':'Search projects'}<input type="search" name="q" placeholder={pl?'Nazwa, opis lub technologia':'Name, description or technology'} /></label>
-    <label>{pl?'Kategoria':'Category'}<select name="category">
+    <label for="q">{pl?'Szukaj w projektach':'Search projects'}<input id="q" type="search" name="q" placeholder={pl?'Np. Python, API':'e.g. Python, API'} /></label>
+    <label for="category-filter">{pl?'Kategoria':'Category'}<select id="category-filter" name="category">
       <option value="">{pl?'Wszystkie':'All categories'}</option>
       {categories.map(c=><option value={c.slug}>{c.name[lang]}</option>)}
     </select></label>
@@ -73,23 +76,25 @@ const pvCap=(pv:Preview)=>pv.img?(pl?'Podgląd aplikacji':'App preview'):pv.code
         <a href={`${root}projects/${id}/`}>
           <span class="cell-name"><svg class="icon" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true" focusable="false" set:html={glyph(data.category)}></svg><strong>{data.title}</strong></span>
           <span class="desc">{data.description[lang]}</span>
-          <small class="muted">{data.techStack.slice(0,3).join(' · ')}</small>
+          <small class="tech">{data.techStack.slice(0,3).join(' · ')}</small>
           <span class="year muted">{data.year}</span>
         </a>
+        <button type="button" class="pv-btn" aria-expanded="false" aria-controls={`pv-${id}`} aria-label={`${t.showPreview}: ${data.title}`} data-show={t.showPreview} data-hide={t.hidePreview}>{t.showPreview}</button>
+        <div class="pv-inline" id={`pv-${id}`} hidden></div>
         <template>{preview.img
           ? <><img src={preview.img} alt="" width="1280" height="720" loading="lazy" decoding="async" /><p class="pv-cap">{pvCap(preview)}</p></>
           : preview.code
             ? <><pre><code>{preview.code}</code></pre><p class="pv-cap">{pvCap(preview)}</p></>
-            : <p class="pv-fallback">{data.description[lang]}</p>}</template>
+            : <p class="pv-fallback">{t.noPreview}</p>}</template>
       </li>)}</ul>
     </div>
-    <aside class="preview" aria-hidden="true">
+    <aside class="preview" data-no-preview={t.noPreview}>
       <div class="preview-head"><span id="preview-name">{first.filename}</span><span id="preview-type" class="badge">{first.typeName}</span></div>
       <div id="preview-body" class="preview-body">{first.preview.img
         ? <><img src={first.preview.img} alt="" width="1280" height="720" loading="lazy" decoding="async" /><p class="pv-cap">{pvCap(first.preview)}</p></>
         : first.preview.code
           ? <><pre><code>{first.preview.code}</code></pre><p class="pv-cap">{pvCap(first.preview)}</p></>
-          : <p class="pv-fallback">{first.data.description[lang]}</p>}</div>
+          : <p class="pv-fallback">{t.noPreview}</p>}</div>
     </aside>
   </div>
   <div class="statusbar" aria-hidden="true">
@@ -108,6 +113,7 @@ const pvCap=(pv:Preview)=>pv.img?(pl?'Podgląd aplikacji':'App preview'):pv.code
   const previewType=document.getElementById('preview-type')!;
   const statusFile=document.getElementById('status-file')!;
   const statusMeta=document.getElementById('status-meta')!;
+  const expandedButtons=new Set<HTMLButtonElement>();
   let selected:HTMLLIElement|null=null;
   const desktop=matchMedia('(min-width:1024px)');
   desktop.addEventListener('change',ensureSelection);
@@ -137,13 +143,45 @@ const pvCap=(pv:Preview)=>pv.img?(pl?'Podgląd aplikacji':'App preview'):pv.code
     statusFile.textContent=explorer.dataset.none??'';
     statusMeta.textContent='';
   }
+  function syncSearchParam(url:URL){
+    for(const field of [search,select]){
+      if(field.value) url.searchParams.set(field.name,field.value);
+      else url.searchParams.delete(field.name);
+    }
+  }
   const normalize=(text:string)=>text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ł','l');
+  function setExpanded(btn:HTMLButtonElement,row:HTMLLIElement,open:boolean){
+    const inline=row.querySelector<HTMLElement>('.pv-inline')!;
+    if(open){
+      const tpl=row.querySelector('template');
+      if(tpl) inline.replaceChildren(tpl.content.cloneNode(true));
+      expandedButtons.add(btn);
+      btn.setAttribute('aria-expanded','true');
+      btn.setAttribute('aria-label',`${btn.dataset.hide??''}: ${row.querySelector('strong')?.textContent??''}`);
+      btn.textContent=btn.dataset.hide??btn.textContent;
+      inline.hidden=false;
+      row.classList.add('is-expanded');
+    }else{
+      expandedButtons.delete(btn);
+      btn.setAttribute('aria-expanded','false');
+      btn.setAttribute('aria-label',`${btn.dataset.show??''}: ${row.querySelector('strong')?.textContent??''}`);
+      btn.textContent=btn.dataset.show??btn.textContent;
+      inline.hidden=true;
+      inline.replaceChildren();
+      row.classList.remove('is-expanded');
+    }
+  }
   rows.forEach(row=>{
     row.dataset.search=normalize(row.dataset.search??'');
     const link=row.querySelector('a')!;
+    const btn=row.querySelector<HTMLButtonElement>('.pv-btn')!;
     const activate=()=>{ if(desktop.matches&&!row.hidden) selectRow(row); };
     row.addEventListener('pointerenter',activate);
     link.addEventListener('focus',activate);
+    btn.addEventListener('click',()=>{
+      if(row.hidden) return;
+      setExpanded(btn,row,!expandedButtons.has(btn));
+    });
   });
   const params=new URLSearchParams(location.search);
   search.value=params.get('q')??'';
@@ -152,14 +190,15 @@ const pvCap=(pv:Preview)=>pv.img?(pl?'Podgląd aplikacji':'App preview'):pv.code
   function filter(){
     const q=normalize(search.value.trim());
     const url=new URL(location.href);
-    for(const field of [search,select]){
-      if(field.value) url.searchParams.set(field.name,field.value);
-      else url.searchParams.delete(field.name);
-    }
+    syncSearchParam(url);
     if(url.href!==location.href) history.replaceState(null,'',url);
     let count=0;
     rows.forEach(row=>{
       row.hidden=!!(select.value && row.dataset.category!==select.value)||!row.dataset.search!.includes(q);
+      if(row.hidden){
+        const btn=row.querySelector<HTMLButtonElement>('.pv-btn');
+        if(btn&&expandedButtons.has(btn)) setExpanded(btn,row,false);
+      }
       if(!row.hidden) count++;
       row.querySelector('a')!.search=url.search;
     });
@@ -188,18 +227,16 @@ const pvCap=(pv:Preview)=>pv.img?(pl?'Podgląd aplikacji':'App preview'):pv.code
   .explorer a{color:inherit}
   .winbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--cobalt);color:var(--cream);padding:.55rem .9rem;border-bottom:2px solid var(--ink)}
   .winbar-title{font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.82rem;letter-spacing:.02em}
-  .winbtns{display:inline-flex;gap:.4rem}
-  .winbtn{width:14px;height:14px;background:var(--butter);border:1.5px solid var(--ink);border-radius:1px}
   .head{padding:1.5rem 1.4rem .4rem}
   .head h1{font-family:var(--display,Georgia,"Times New Roman",serif);font-size:clamp(2.3rem,5vw,3.4rem);line-height:1.05;margin:0 0 .5rem;color:var(--ink)}
-  .head .hint{margin:0 0 .6rem;max-width:52ch;font-size:1.02rem}
+  .head .hint{margin:0 0 .6rem;max-width:62ch;font-size:1.02rem;line-height:1.5}
   .head [role="status"]{margin:0;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.85rem}
   form:not([hidden]){display:grid;grid-template-columns:2fr 1fr auto;align-items:end;gap:.9rem;margin:1rem 1.4rem 0;padding:.95rem;background:#fdf6dd;border:1.5px solid var(--ink);border-radius:2px;box-shadow:4px 4px 0 var(--moss)}
   form label{min-width:0;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.82rem}
-  .explorer input,.explorer select{display:block;width:100%;margin-top:.4rem;border:1.5px solid var(--ink);border-radius:2px;background:var(--cream);color:var(--ink);padding:.6rem .7rem;font:inherit;min-height:46px}
+  .explorer input,.explorer select{display:block;width:100%;margin-top:.4rem;border:1.5px solid var(--ink);border-radius:2px;background:var(--cream);color:var(--ink);padding:.6rem .7rem;font:inherit;min-height:48px}
   .explorer input::placeholder{color:#6a7268}
-  .explorer input:focus-visible,.explorer select:focus-visible{outline:3px solid var(--cobalt);outline-offset:1px}
-  .explorer .button.secondary{background:var(--butter);color:var(--ink);border:1.5px solid var(--ink);border-radius:2px;box-shadow:3px 3px 0 var(--ink);font-weight:700}
+  .explorer input:focus-visible,.explorer select:focus-visible,.explorer .button.secondary:focus-visible,.pv-btn:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+  .explorer .button.secondary{background:var(--butter);color:var(--ink);border:1.5px solid var(--ink);border-radius:2px;box-shadow:3px 3px 0 var(--ink);font-weight:700;min-height:48px;padding:.6rem 1rem}
   .explorer .button.secondary:hover{background:var(--butter);color:var(--ink);filter:brightness(1.04)}
   .explorer .button.secondary:active{translate:2px 2px;box-shadow:1px 1px 0 var(--ink)}
   .colhead{display:none}
@@ -207,33 +244,43 @@ const pvCap=(pv:Preview)=>pv.img?(pl?'Podgląd aplikacji':'App preview'):pv.code
   .explorer ul{list-style:none;padding:0;margin:0;border:1.5px solid var(--ink);border-radius:2px;background:var(--cream);overflow:hidden}
   .explorer li{border-bottom:1px solid rgba(32,35,31,.28);overflow-wrap:anywhere}
   .explorer li:last-child{border-bottom:0}
-  .explorer li a{display:grid;grid-template-columns:1fr auto;gap:.35rem 1rem;align-items:center;padding:.75rem .8rem;min-height:52px;text-decoration:none}
-  .cell-name{display:flex;align-items:center;gap:.65rem;grid-column:1/-1;min-width:0}
+  .explorer li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:center;padding:.65rem .8rem;min-height:48px;text-decoration:none}
+  .cell-name{display:flex;align-items:center;gap:.65rem;grid-column:1/-1;min-width:min-content}
   .icon{width:28px;height:28px;flex:0 0 auto}
-  .cell-name strong{font-size:1.08rem;line-height:1.25}
+  .cell-name strong{font-size:1.08rem;line-height:1.25;overflow-wrap:anywhere;min-width:0}
   .explorer li a:hover strong{text-decoration:underline;text-decoration-color:var(--cobalt);text-decoration-thickness:2px;text-underline-offset:3px}
   .desc{grid-column:1/-1;font-size:.95rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .explorer small{font-size:.85rem;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace)}
-  .year{font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.85rem;text-align:right}
+  .explorer small{font-size:.85rem;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);min-width:0}
+  .year{font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.85rem;text-align:right;white-space:nowrap}
+  .pv-btn{display:none}
+  .pv-inline{margin:0 .8rem .8rem;padding:.75rem;border:1.5px solid var(--ink);border-radius:2px;background:var(--cream)}
+  .pv-inline[hidden]{display:none}
+  .pv-inline img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border:1.5px solid var(--ink);border-radius:2px;display:block}
+  .pv-inline pre{margin:0;background:var(--cream);color:var(--ink);border:1.5px solid var(--ink);border-radius:2px;padding:.75rem;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.78rem;line-height:1.55;max-height:280px;overflow:hidden}
+  .pv-inline pre code{white-space:pre-wrap}
+  .pv-inline .pv-cap{margin:.55rem 0 0;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.75rem;color:#454c44}
+  .pv-inline .pv-fallback{margin:0;line-height:1.6}
+  .explorer li a:focus-visible{outline:3px solid var(--cobalt);outline-offset:-3px}
   #empty{margin:0 0 1rem;border:1.5px dashed var(--ink);border-radius:2px;background:var(--cream);padding:.9rem 1.1rem}
   .preview{display:none}
   .statusbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--butter);border-top:2px solid var(--ink);padding:.45rem .9rem;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.8rem}
   @media(min-width:1024px){
-    .colhead{display:grid;grid-template-columns:2fr 1.7fr 1.35fr .45fr;gap:1rem;margin:1.1rem 1.4rem 0;padding:.5rem .8rem;background:var(--moss);border:1.5px solid var(--ink);border-radius:2px;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.78rem}
+    .colhead{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.7fr) minmax(0,1.35fr) minmax(0,.45fr);gap:1rem;margin:1.1rem 1.4rem 0;padding:.5rem .8rem;background:var(--moss);border:1.5px solid var(--ink);border-radius:2px;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.78rem;align-items:center}
     .colhead span:last-child{text-align:right}
     .explorer.js-on .browser{display:grid;grid-template-columns:minmax(0,1fr) 35%;gap:1.2rem;align-items:start}
     .explorer.js-on .colhead{margin-right:calc(35% + 1.65rem)}
-    .explorer li a{grid-template-columns:2fr 1.7fr 1.35fr .45fr;gap:1rem;padding:.65rem .8rem}
-    .cell-name{grid-column:auto}
-    .desc{grid-column:auto}
-    .year{text-align:right}
+    .explorer li a{grid-template-columns:minmax(0,2fr) minmax(0,1.7fr) minmax(0,1.35fr) minmax(0,.45fr);gap:1rem;padding:.65rem .8rem}
+    .cell-name{grid-column:1;grid-row:1}
+    .desc{grid-column:2;grid-row:1}
+    .tech{grid-column:3;grid-row:1}
+    .year{grid-column:4;grid-row:1;text-align:right}
     .explorer li:hover{background:#e9f4e7}
     .explorer li.is-selected{background:var(--cobalt);color:var(--cream)}
     .explorer li.is-selected .muted{color:#dbe4ff}
     .explorer li.is-selected a:hover strong{text-decoration-color:var(--butter)}
-    .explorer li a:focus-visible{outline:3px solid var(--cobalt);outline-offset:-3px}
     .explorer li.is-selected a:focus-visible{outline-color:var(--butter)}
-    .explorer.js-on .preview{display:block;position:sticky;top:96px;border:1.5px solid var(--ink);border-radius:2px;background:var(--cream);box-shadow:4px 4px 0 var(--ink)}
+    .pv-btn,.pv-inline{display:none}
+    .explorer.js-on .preview{display:block;position:sticky;top:1rem;border:1.5px solid var(--ink);border-radius:2px;background:var(--cream);box-shadow:4px 4px 0 var(--ink)}
     .preview-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;background:var(--moss);border-bottom:1.5px solid var(--ink);padding:.55rem .85rem;font-family:var(--mono);font-size:.82rem;overflow-wrap:anywhere}
     .badge{background:var(--cobalt);color:var(--cream);border:1px solid var(--ink);border-radius:2px;padding:.12rem .5rem;font-size:.72rem;text-align:right}
     .preview-body{padding:.9rem}
@@ -244,6 +291,13 @@ const pvCap=(pv:Preview)=>pv.img?(pl?'Podgląd aplikacji':'App preview'):pv.code
     .pv-cap{margin:.55rem 0 0;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.75rem;color:#454c44}
     .pv-fallback{margin:0;line-height:1.6}
   }
+  @media(max-width:1023px){
+    .js-on .pv-btn{display:inline-flex;align-items:center;min-height:44px;margin:0 .8rem .65rem;padding:0;color:var(--cobalt);background:none;border:0;text-decoration:underline;text-underline-offset:.22em;font-weight:700}
+    .pv-btn::after{content:'+';margin-left:.5rem}.pv-btn[aria-expanded=true]::after{content:'−'}
+    .pv-btn:active{translate:2px 2px;box-shadow:1px 1px 0 var(--ink)}
+    .explorer li.is-expanded{background:#fdf6dd}
+    .desc{-webkit-line-clamp:3}
+  }
   @media(max-width:860px){
     form:not([hidden]){grid-template-columns:1fr auto}
     form label:first-child{grid-column:1/-1}
@@ -251,6 +305,7 @@ const pvCap=(pv:Preview)=>pv.img?(pl?'Podgląd aplikacji':'App preview'):pv.code
     .browser{padding:.9rem 1rem 1.1rem}
     form:not([hidden]){margin:.9rem 1rem 0}
   }
+  .explorer:not(.js-on) :is(.hint,.statusbar){display:none}
   @media(max-width:1023px){.statusbar,.hint{display:none}}
-  @media(max-width:450px){form:not([hidden]){grid-template-columns:1fr}.explorer input,.explorer select{font-size:1rem}}
+  @media(max-width:450px){form:not([hidden]){grid-template-columns:1fr}.explorer input,.explorer select{font-size:1rem}.explorer .button.secondary{width:100%}}
 </style>

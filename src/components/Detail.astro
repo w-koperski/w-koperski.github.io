@@ -31,9 +31,9 @@ const categoryHref=`${root}projects/?category=${category.slug}`;
     </div>
   </header>
   {images[0] && <figure class="shot">
-    <div class="shot-bar" aria-hidden="true"><span class="dot butter"></span><span class="dot mint"></span><span class="dot"></span><em>{data.title}</em></div>
-    <a href={full}><img src={images[0]} srcset={srcset || undefined} sizes="(max-width: 880px) 100vw, 1040px" alt={`${data.title}: ${pl?'widok aplikacji, otwórz pełny rozmiar':'app preview, open full size'}`} width="1280" height="720" /></a>
-    <figcaption><a href={full}>{pl?'Otwórz pełny rozmiar':'Open full size'} <span aria-hidden="true">↗</span></a></figcaption>
+    <div class="shot-bar" aria-hidden="true"><span class="shot-title">{data.title}</span><span class="shot-file" aria-hidden="true"></span></div>
+    <a class="shot-link" href={full}><img src={images[0]} srcset={srcset || undefined} sizes="(max-width: 880px) 100vw, 1040px" alt={`${data.title}: ${pl?'widok aplikacji, otwórz pełny rozmiar':'app preview, open full size'}`} width="1280" height="720" /></a>
+    <figcaption><span class="muted">{pl?'Podgląd aplikacji':'App preview'}</span><a href={full}>{pl?'Otwórz pełny rozmiar':'Open full size'} <span aria-hidden="true">↗</span></a></figcaption>
   </figure>}
   <div class="body">
     <div class="notes">
@@ -53,7 +53,6 @@ const categoryHref=`${root}projects/?category=${category.slug}`;
     <aside class="side">
       <h2>{pl?'Technologie':'Technologies'}</h2>
       <div class="stack">{data.techStack.map(t=><span>{t}</span>)}</div>
-      <p class="filed">{pl?'Kategoria':'Category'}: <a href={categoryHref}>{category.name[lang]}</a><br />{pl?'Rok':'Year'}: {data.year}</p>
     </aside>
   </div>
   {siblings.length ? <nav class="related" aria-labelledby="related-heading">
@@ -65,7 +64,7 @@ const categoryHref=`${root}projects/?category=${category.slug}`;
           <span class="sib-body">
             <strong>{s.data.title}</strong>
             <span class="sib-desc">{s.data.description[lang]}</span>
-            <span class="sib-meta muted"><span>{category.name[lang]}</span><span>{s.data.year}</span></span>
+            <span class="sib-meta muted"><span>{s.data.year}</span><span aria-hidden="true">↗</span></span>
           </span>
         </a></li>
       ))}
@@ -88,14 +87,16 @@ const categoryHref=`${root}projects/?category=${category.slug}`;
   h1{margin:0 0 1rem}
   .intro{font-size:clamp(1.2rem,2vw,1.55rem);max-width:60ch;margin:0 0 1.6rem;line-height:1.5}
   .links{display:flex;gap:1rem;flex-wrap:wrap}
-  .shot{margin:2.5rem 0 0;background:#fff;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:6px 6px 0 var(--mint)}
-  .shot-bar{display:flex;align-items:center;gap:.5rem;background:var(--blue);padding:.65rem 1rem}
-  .dot{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);background:#fff}
-  .dot.butter{background:var(--butter)}.dot.mint{background:var(--mint)}
-  .shot-bar em{font-family:var(--mono);font-style:normal;font-size:.9rem;color:#fff;margin-left:.6rem}
+  .shot{margin:2.5rem 0 0;background:#fffdf4;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;box-shadow:6px 6px 0 var(--mint)}
+  .shot-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--paper);padding:.6rem 1rem;border-bottom:1.5px solid var(--ink)}
+  .shot-title{font-family:var(--mono);font-size:.9rem;color:var(--ink)}
+  .shot-file{flex:none;width:22px;height:16px;background:var(--butter);border:1.5px solid var(--ink);border-radius:3px 3px 2px 2px;position:relative}
+  .shot-file::before{content:'';position:absolute;top:-7px;left:-1.5px;width:10px;height:6px;background:var(--butter);border:1.5px solid var(--ink);border-bottom:0;border-radius:3px 3px 0 0}
+  .shot-link{display:block}
   .shot img{width:100%}
-  .shot figcaption{padding:.7rem 1.1rem;text-align:right}
-  .shot figcaption a{font-weight:700;color:var(--ink)}
+  .shot figcaption{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1.1rem}
+  .shot figcaption a{font-weight:700;color:var(--ink);text-decoration-thickness:2px;text-underline-offset:.2em}
+  .shot figcaption a:hover{color:var(--blue)}
   .body{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);margin-top:3rem;align-items:start}
   .notes section+section{margin-top:2.8rem}
   h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 1.1rem}
@@ -104,17 +105,19 @@ const categoryHref=`${root}projects/?category=${category.slug}`;
   .checks{list-style:none;padding:0;display:grid;gap:.7rem}
   .checks li{display:flex;gap:.8rem;align-items:flex-start;font-size:1.08rem;line-height:1.6}
   .tick{flex:none;display:grid;place-items:center;width:26px;height:26px;margin-top:.1rem;background:var(--butter);border:1.5px solid var(--ink);border-radius:6px;font-weight:800;font-size:.95rem}
-  .excerpt{border:1.5px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden;margin-bottom:1rem}
+  .excerpt{border:1.5px solid var(--ink);border-radius:6px;background:#fffdf4;overflow:hidden;margin-bottom:1rem;box-shadow:4px 4px 0 rgba(32,35,31,.14)}
   .excerpt summary{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;min-height:52px;padding:.8rem 1.1rem;cursor:pointer;font-weight:700;list-style:none}
   .excerpt summary::-webkit-details-marker{display:none}
   .excerpt summary::before{content:'▸';font-family:var(--mono);font-size:1.15rem;color:var(--blue)}
   .excerpt[open] summary::before{content:'▾'}
-  .excerpt .file{font-family:var(--mono);font-size:.98rem}
+  .excerpt .file{font-family:var(--mono);font-size:.98rem;overflow-wrap:anywhere;min-width:0}
   .excerpt .lang{margin-left:auto;font-family:var(--mono);font-size:.8rem;font-weight:400;background:var(--mint);border:1px solid var(--ink);border-radius:100px;padding:.12rem .6rem}
-  .excerpt pre{margin:0;padding:1.15rem;overflow:auto;background:var(--ink);color:var(--mint);border-top:1.5px solid var(--ink);font-size:.9rem;line-height:1.65}
-  .side{position:sticky;top:2rem;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:1.5rem;box-shadow:5px 5px 0 var(--butter)}
+  .excerpt pre{margin:0;padding:1.15rem;overflow:auto;background:var(--ink);color:var(--mint);border-top:1.5px solid var(--ink);font-size:.9rem;line-height:1.65;tab-size:2;max-height:60vh}
+  .excerpt pre code{white-space:pre}
+  @media(max-width:520px){.excerpt summary{padding:.85rem .9rem}.excerpt pre{font-size:.82rem;line-height:1.6;padding:1rem .9rem}}
+  .side{position:sticky;top:2rem;background:#fffdf4;border:1.5px solid var(--ink);border-radius:6px;padding:1.5rem;box-shadow:5px 5px 0 var(--butter)}
   .side h2{font-size:1.5rem}
-  .filed{margin-top:1.4rem;line-height:1.7}
+  .side .stack span{background:#fff}
   .related{margin-top:4rem;padding-top:2.2rem;border-top:2px solid var(--ink)}
   .related h2{margin:0 0 1.7rem}
   .related ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem 1.4rem}
@@ -137,8 +140,8 @@ const categoryHref=`${root}projects/?category=${category.slug}`;
     .related li:nth-child(2) .sib-body{box-shadow:4px 4px 0 var(--butter)}
     .sib:hover .sib-body{box-shadow:5px 5px 0 var(--mint)}
     .related li:nth-child(2) .sib:hover .sib-body{box-shadow:5px 5px 0 var(--butter)}
-    .body{grid-template-columns:minmax(0,1fr)}
-    .side{position:static}
+    .body{grid-template-columns:minmax(0,1fr);gap:2.5rem}
+    .side{position:static;order:2}
     .shot{box-shadow:4px 4px 0 var(--mint)}
   }
 </style>

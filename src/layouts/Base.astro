@@ -87,7 +87,7 @@ const ogImage = image ? new URL(image, Astro.url).href : undefined;
       ]
     })} />
   </head>
-  <body>
+  <body id="top">
     <a href="#main-content" class="skip-link">{lang === 'pl' ? 'Przejdź do treści' : 'Skip to content'}</a>
     <Nav lang={lang} currentPath={noindex ? '/' : Astro.url.pathname}
       alternate={Astro.props.translated === false ? (lang==='pl'?'/en/blog/':'/blog/') : undefined} />

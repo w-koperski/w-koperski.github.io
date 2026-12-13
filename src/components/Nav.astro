@@ -20,9 +20,6 @@ const navLinks = [
 
 function isActive(linkHref: string): boolean {
   const resolved = translatePath(linkHref);
-  if (resolved === '/' || resolved === '/en' || resolved === '/en/') {
-    return currentPath === resolved || currentPath === resolved + '/';
-  }
   return currentPath === resolved || currentPath.startsWith(resolved + '/');
 }
 
@@ -83,7 +80,9 @@ const menuLabels = {
       data-open-label={menuLabels.open}
       data-close-label={menuLabels.close}
     >
-      <span aria-hidden="true">☰</span>
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M3 7h16"/><path d="M3 15h16"/>
+      </svg>
     </button>
   </div>
 
@@ -127,8 +126,6 @@ const menuLabels = {
       if (!toggle || !menu) return;
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', toggle.getAttribute('data-open-label') || 'Menu');
-      var icon = toggle.querySelector('span');
-      if (icon) icon.textContent = '☰';
       menu.setAttribute('data-open', 'false');
     }
     function openMenu() {
@@ -137,14 +134,16 @@ const menuLabels = {
       if (!toggle || !menu) return;
       toggle.setAttribute('aria-expanded', 'true');
       toggle.setAttribute('aria-label', toggle.getAttribute('data-close-label') || 'Close');
-      var icon = toggle.querySelector('span');
-      if (icon) icon.textContent = '✕';
       menu.setAttribute('data-open', 'true');
     }
     function init() {
       var toggle = document.getElementById('nav-toggle');
       if (!toggle || toggle.dataset.navBound === 'true') return;
       toggle.dataset.navBound = 'true';
+      matchMedia('(max-width:850px)').addEventListener('change',closeMenu);
+      document.addEventListener('focusin',event=>{
+        if (!event.target.closest('.site-header')) closeMenu();
+      });
       toggle.addEventListener('click', function () {
         if (toggle.getAttribute('aria-expanded') === 'true') closeMenu();
         else openMenu();

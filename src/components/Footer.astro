@@ -14,9 +14,10 @@ const { lang } = Astro.props;
         <li><a href={lang==='pl'?'/contact/':'/en/contact/'}>{lang==='pl'?'Kontakt':'Contact'}</a></li>
         <li>
           <a href="https://github.com/w-koperski" target="_blank" rel="noopener noreferrer">
-            GitHub
+            GitHub <span aria-hidden="true">↗</span>
           </a>
         </li>
+        <li><a href="#top">{lang==='pl'?'Na górę':'Back to top'} <span aria-hidden="true">↑</span></a></li>
       </ul>
     </nav>
   </div>

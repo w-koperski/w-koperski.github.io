@@ -12,7 +12,7 @@ const picks=projects.filter(p=>p.data.featured).sort((a,b)=>a.data.title.localeC
 <section class="desk">
   <div class="intro">
     <h1>Wojciech<br/>Koperski<svg viewBox="0 0 295 26" aria-hidden="true"><path d="M4 20Q112 -3 289 10Q147 6 54 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></h1>
-    <p>{pl?'Jestem programistą. Buduję aplikacje webowe, API i małe narzędzia, które wyręczają mnie w codziennej pracy.':'I’m a software engineer. I build web apps, APIs and little tools that do the repetitive parts of my day for me.'}</p>
+    <p>{pl?'Jestem programistą. Buduję aplikacje webowe, projektuję API i automatyzuję codzienne zadania w Pythonie i Ruście.':'I’m a software engineer. I build web apps, design APIs and automate everyday tasks with Python and Rust.'}</p>
     <div class="actions">
       <a class="button" href={`${root}projects/`}>{pl?'Zobacz projekty':'Explore projects'} <span aria-hidden="true">↗</span></a>
       <a class="bio" href={`${root}about/`}>{pl?'O mnie':'About me'}</a>
@@ -25,7 +25,7 @@ const picks=projects.filter(p=>p.data.featured).sort((a,b)=>a.data.title.localeC
   <div class="folders">
     {picks.map(({id,data})=><a href={`${root}projects/${id}/`} class="folder">
       <span class="tab">{data.techStack[0]}</span>
-      <div class="paper">
+      <div class="paper" aria-hidden="true">
         {id==='kanban-board'?<svg viewBox="0 0 180 65" aria-hidden="true"><g stroke="currentColor" stroke-width="2"><path fill="#ffbcba" d="M25 14h37v39H25z"/><path fill="#ffe286" d="M70 8h37v39H70z"/><path fill="#bde5ca" d="M115 14h37v39h-37z"/><path d="M32 24h21m-21 7h15m30-13h21m-21 7h15m32 3 7 7 12-14" fill="none"/></g></svg>:
         id==='http-server'?<code>GET /index.html<br/><b>HTTP/1.1 200 OK</b></code>:<svg viewBox="0 0 180 65" aria-hidden="true"><path d="M15 12H49V27H72V19H102V31H130V53H163" fill="none" stroke="#284be1" stroke-width="4"/><path d="M15 42H165" stroke="currentColor" stroke-dasharray="4 5"/><circle cx="130" cy="53" r="5" fill="#f65e41"/></svg>}
       </div>
@@ -33,22 +33,58 @@ const picks=projects.filter(p=>p.data.featured).sort((a,b)=>a.data.title.localeC
     </a>)}
   </div>
 </section>
-{latest && <aside>
-  <div><a href={`${root}blog/`}>Blog</a> · <time datetime={latest.entry.data.date.toISOString()}>{postDate(latest.entry.data.date,lang)}</time></div>
-  <a class="latest" href={`/${latest.path}/`}>{latest.entry.data.title} <span aria-hidden="true">↗</span></a>
-</aside>}
+{latest && <section class="journal" aria-labelledby="journal-heading">
+  <header>
+    <h2 id="journal-heading">{pl?'Ostatnio na blogu':'From the blog'}</h2>
+    <a href={`${root}blog/`}>{pl?'Wszystkie wpisy':'All posts'}</a>
+  </header>
+  <article>
+    <a class="latest" href={`/${latest.path}/`} aria-labelledby="post-title read-post">
+      <div class="notepaper" aria-hidden="true">
+        {latest.slug==='project-desk' ? <svg viewBox="0 0 270 190" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M52 38l18-20 116 3 13 19-4 101-144-2zM52 38l147 2M52 121l144 2M145 131l34 .5"/>
+          <path d="M70 52q51-5 112 1l-1 54q-53 4-112-1zM112 66v13m27-13v13m-29 9q13 13 30 0"/>
+          <path d="M55 150l137 1 11 22-163-2zM61 157l123 1m-118 6 115 1M192 136q45-7 37 15m-9 3q8-10 18 2l1 14h-21z"/>
+          <path d="M35 41l-15-9m18-4-7-14m5 41-18 2m191 15q43 5 38-42m-30 36-9 6 8 7"/>
+        </svg> : <svg viewBox="0 0 240 180" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M25 35q46-14 95 5 45-18 95-5v111q-50-12-95 5-45-17-95-5zM120 40v111M45 60q26-7 55 2M45 80q26-7 55 2M45 100q26-7 55 2m39-41q27-8 55-2m-55 22q27-8 55-2m-55 22 32-4"/>
+        </svg>}
+      </div>
+      <div class="snippet">
+        <time datetime={latest.entry.data.date.toISOString()}>{postDate(latest.entry.data.date,lang)}</time>
+        <h3 id="post-title">{latest.entry.data.title}</h3>
+        <p>{latest.entry.data.description}</p>
+        <span id="read-post">{pl?'Czytaj wpis':'Read post'} <span aria-hidden="true">↗</span></span>
+      </div>
+    </a>
+  </article>
+</section>}
 <style>
-  aside{margin-top:4.5rem;padding-top:2rem;border-top:1px dashed #989a90}
-  aside div{font: .95rem var(--mono);margin-bottom:1rem}
-  .latest{font:600 clamp(1.6rem,3vw,2.4rem)/1.2 var(--display);letter-spacing:-.04em;text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
-  .latest:hover,.latest span{color:var(--blue)}
+  .journal{margin-top:clamp(4rem,7vw,6.5rem)}
+  .journal header{margin-bottom:2.2rem}
+  .latest{display:grid;grid-template-columns:32% minmax(0,1fr);background:#fff;border:1.6px solid;border-radius:12px;box-shadow:0 4px var(--ink);text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
+  .notepaper{display:grid;place-items:center;position:relative;background:linear-gradient(#bacbf470 1px,transparent 1px),linear-gradient(90deg,#bacbf470 1px,transparent 1px),#f1f5ff;background-size:20px 20px;color:var(--blue);border-right:1px dashed #7383ab;border-radius:11px 0 0 11px}
+  .notepaper:before{content:'';position:absolute;top:-.85rem;left:50%;width:6.5rem;height:1.8rem;transform:translateX(-50%) rotate(-5deg);background:#ffe286dc;clip-path:polygon(0 0,100% 0,98% 20%,100% 45%,98% 75%,100% 100%,0 100%,2% 73%,0 50%,2% 21%)}
+  .notepaper svg{width:82%;max-width:275px;transform:rotate(-5deg);transition:transform .28s}
+  .snippet{padding:clamp(1.35rem,3.2vw,2.7rem)}
+  time{display:inline-block;font:.84rem/1.4 var(--mono);padding:.18rem .55rem;background:var(--butter);border:1.5px solid var(--ink);border-radius:3px}
+  .snippet h3{display:block;font-size:clamp(1.65rem,3vw,2.6rem);margin:.75rem 0;text-wrap:balance;line-height:1.12}
+  .snippet p{max-width:58ch;line-height:1.6;font-size:1.06rem;color:#41463e}
+  #read-post{display:inline-flex;gap:.45rem;margin-top:1.15rem;font-weight:700;color:var(--blue)}
+  .latest:is(:hover,:focus-visible) .notepaper svg{transform:rotate(0) scale(1.06)}
+  .latest:is(:hover,:focus-visible) #read-post{text-decoration:underline}
+  @media(max-width:850px){.journal{max-width:560px;margin-inline:auto}.latest{grid-template-columns:1fr}.notepaper{border-right:none;border-bottom:1px dashed #7383ab;border-radius:11px 11px 0 0;padding:1rem}.notepaper svg{height:130px}}
   .desk{display:grid;grid-template-columns: .98fr 1.02fr;gap:4%;align-items:center;padding:clamp(3rem,6vw,5.75rem) 0 clamp(4.5rem,8vw,7.5rem);position:relative;isolation:isolate}
   .desk:before{content:'';position:absolute;inset:0 -1rem;z-index:-1;background:radial-gradient(#d2d3cc .85px,transparent 1px) center/20px 20px;mask-image:radial-gradient(ellipse at 75% 48%,black 10%,transparent 73%)}
+  .desk:after{content:'';position:absolute;z-index:-1;inset:3% -2% 5% 47%;pointer-events:none;background:radial-gradient(ellipse at center,#fbfaf6 20%,#f9f8f3aa 48%,transparent 73%);backdrop-filter:blur(6px);mask-image:radial-gradient(ellipse,black 22%,transparent 72%)}
+  @media(max-width:850px){.desk:after{inset:36% 0 0}}
   h1{font-size:clamp(4rem,8.35vw,7.65rem);letter-spacing:-.07em;line-height:.96;position:relative;width:fit-content}
-  h1 svg{color:var(--blue);position:absolute;bottom:-.145em;left:0;width:92%}
+  h1 svg{color:var(--blue);position:absolute;bottom:-.19em;left:0;width:92%;z-index:-1}
   .intro p{max-width:38ch;line-height:1.55;font-size:clamp(1.12rem,1.58vw,1.32rem);margin:2.45rem 0 1.8rem;letter-spacing:-.02em;color:#41463e;text-wrap:pretty}
   .actions,header{display:flex;align-items:center;gap:1.7rem;flex-wrap:wrap}.button span{font-size:1.25rem}.bio,header a{color:var(--ink);font-weight:700;text-decoration-thickness:1.5px}
-  header{justify-content:space-between;margin-bottom:4rem;gap:1rem}
+  header{justify-content:space-between;margin-bottom:4rem;gap:.45rem 1rem}
+  header a,.bio{display:inline-flex;min-height:44px;align-items:center}
+  header a:hover,.bio:hover{color:var(--blue)}
   .folders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.4vw,2rem)}
   .folder{--tone:#ffe286;background:var(--tone);border:1.6px solid;box-shadow:0 4px var(--ink);position:relative;text-decoration:none;color:var(--ink);border-radius:0 14px 14px 14px;display:flex;flex-direction:column;padding-top:5.2rem}
   .folder:nth-child(2){--tone:#bde5ca}.folder:nth-child(3){--tone:#bbcaff}

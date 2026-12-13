@@ -31,7 +31,7 @@ const apps=[
       <div id="price-watcher" hidden>
         <svg class="chart" viewBox="0 0 120 30" aria-hidden="true">
           <path d="M0 5H23V11H46V8H69V14H88V20H117" fill="none" stroke="white" stroke-width="2"/>
-          <path id="threshold" d="M0 16H120" stroke="#ffe286" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path id="threshold" d="M0 16.8H120" stroke="#ffe286" stroke-width="1.5" stroke-dasharray="4 3"/>
           <circle cx="117" cy="20" r="3" fill="#ffe286"/>
         </svg>
         <label>{pl?'Próg':'Target'}: <output>50</output> zł<input type="range" min="20" max="80" value="50"/></label>
@@ -40,10 +40,11 @@ const apps=[
       <div id="kanban-board" hidden>
         <span class="lanes" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>{pl?'Nowa funkcja':'New feature'}</span>
-        <button id="move" data-steps={pl?'Do zrobienia|W toku|Gotowe ✓':'To do|In progress|Done ✓'}>{pl?'Do zrobienia':'To do'} →</button>
+        <button id="move" title={pl?'Kliknij, aby przejść do następnego etapu':'Click to move to the next stage'} data-steps={pl?'Do zrobienia|W toku|Gotowe ✓':'To do|In progress|Done ✓'}>{pl?'Do zrobienia':'To do'} →</button>
+        <span class="sr-only" id="move-status" aria-live="polite" data-label={pl?'Etap':'Stage'}></span>
       </div>
       <div id="http-server" hidden>
-        <button id="request">GET /</button><output aria-live="polite">HTTP 200 OK</output>
+        <button id="request" title={pl?'Wyślij żądanie':'Send request'} data-send={pl?'Wyślij żądanie':'Send request'}>GET /</button><output aria-live="polite">HTTP 200 OK</output>
       </div>
       <a id="project-link"></a>
     </div>
@@ -104,45 +105,56 @@ const apps=[
   screen.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!sample.hidden){e.preventDefault();exit()}
   });
-  const target=screen.querySelector('input')!;
-  const status=screen.querySelector('p')!;
-  target.addEventListener('input',()=>{
-    // At 42 zł the threshold meets the last data point (y = 20).
+  const target=screen.querySelector<HTMLInputElement>('#price-watcher input')!;
+  const status=screen.querySelector<HTMLElement>('#price-watcher p')!;
+  const threshold=screen.querySelector('#threshold')!;
+  const priceOutput=screen.querySelector<HTMLOutputElement>('#price-watcher output')!;
+  function syncPrice(){
+    // At 42 zł the target line meets the last price point (y = 20).
     const y=20+(42-target.valueAsNumber)*0.4;
-    screen.querySelector('#threshold')!.setAttribute('d',`M0 ${y}H120`);
-    screen.querySelector('output')!.value=target.value;
+    threshold.setAttribute('d',`M0 ${y}H120`);
+    priceOutput.value=target.value;
     status.textContent=`42 zł · ${target.valueAsNumber>42?status.dataset.alert:status.dataset.idle}`;
-  });
+  }
+  target.addEventListener('input',syncPrice);
+  syncPrice();
   const move=screen.querySelector<HTMLButtonElement>('#move')!;
+  const moveStatus=screen.querySelector<HTMLElement>('#move-status')!;
   const steps=move.dataset.steps!.split('|');
   let stage=0;
   move.onclick=()=>{
     stage=(stage+1)%steps.length;
     screen.style.setProperty('--stage',String(stage));
     move.textContent=steps[stage]+(stage===2?' ↺':' →');
+    moveStatus.textContent=`${moveStatus.dataset.label}: ${steps[stage]}`;
   };
   const request=screen.querySelector<HTMLButtonElement>('#request')!;
-  request.onclick=()=>{
-    const missing=request.textContent==='GET /';
+  const response=screen.querySelector<HTMLOutputElement>('#http-server output')!;
+  let missing=false;
+  function syncRequest(){
     request.textContent=missing?'GET /oops':'GET /';
-    screen.querySelector<HTMLOutputElement>('#http-server output')!.value=missing?'HTTP 404':'HTTP 200 OK';
-  };
+    request.setAttribute('aria-label',`${request.dataset.send} ${request.textContent}`);
+    response.value=missing?'HTTP 404':'HTTP 200 OK';
+    response.toggleAttribute('data-error',missing);
+  }
+  request.onclick=()=>{missing=!missing;syncRequest()};
+  syncRequest();
 </script>
 <style>
   .computer{position:relative;container-type:inline-size;width:116%;margin:-5% -8%;justify-self:center;max-width:720px}
-  .expand:not([hidden]){position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:.45rem;background:var(--paper);border:1px solid #acada7;border-radius:20px;min-height:38px;padding:.4rem 1rem;font-size:.88rem;font-weight:600}
+  .expand:not([hidden]){position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:.45rem;background:var(--paper);border:1px solid #acada7;border-radius:20px;min-height:44px;padding:.4rem 1rem;font-size:.88rem;font-weight:600}
   .expand:hover{background:white;border-color:var(--blue);color:var(--blue)}
   dialog{width:min(92vw,64dvh,520px);border:2px solid;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:6px 6px var(--ink);padding:.7rem 1rem 1rem}
-  dialog::backdrop{background:#12172999;backdrop-filter:blur(4px)}
+  dialog::backdrop{background:#12172980;backdrop-filter:blur(10px) saturate(.8)}
   dialog header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
-  dialog header button{font-size:1.55rem;line-height:1;width:42px;min-height:40px;border:1px solid}
+  dialog header button{font-size:1.55rem;line-height:1;width:44px;min-height:44px;border:1px solid}
   dialog>p{font-size:.92rem;margin-top:1rem}
   .monitor{container-type:inline-size;position:relative;aspect-ratio:1.25}
   .monitor .screen{inset:0;font-size:5.2cqw;border:3px solid #24262d}
   .monitor .smile{width:15cqw;margin-bottom:3cqw}.monitor .screen strong{font-size:9cqw}
   .monitor .icons{gap:1cqw;margin-top:6cqw}.monitor .icons a{width:29cqw;font-size:5cqw;gap:2cqw;padding-block:2cqw}.monitor .icons svg{width:17cqw}
-  .monitor .close{font-size:8cqw;min-height:42px;width:max(12cqw,42px);right:2cqw;top:2cqw}
-  .monitor input{width:65cqw;min-height:34px}.monitor #sample button:not(.close){min-height:44px;padding-inline:4cqw}
+  .monitor .close{font-size:8cqw;min-height:44px;width:max(12cqw,44px);right:2cqw;top:2cqw}
+  .monitor input{width:65cqw;min-height:36px}.monitor #sample button:not(.close){min-height:44px;padding-inline:4cqw}
   .monitor #sample div:not([hidden]){margin-bottom:5cqw;gap:2cqw}
   .monitor .chart{width:58cqw}.monitor .lanes{width:53cqw;height:13cqw}
   .chart{width:17cqw}.lanes{position:relative;display:flex;width:16cqw;height:4cqw;gap:4%}.lanes i{background:#ffffff55;width:31%;border-radius:2px}
@@ -150,25 +162,29 @@ const apps=[
   img{width:100%;pointer-events:none}
   .screen{position:absolute;inset:17.2% 32.05% 48.8%;border-radius:8% 8% 9% 9% / 10% 10% 11% 11%;display:grid;place-items:center;background:radial-gradient(ellipse at 42% 42%,#5075f6,#284bda 67%,#172b85);box-shadow:inset 0 0 2cqw #07082799;color:white;text-align:center;font:600 2.15cqw/1.25 var(--mono)}
   .screen:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#fff1 0 1px,transparent 1px 3px);border-radius:inherit}
-  .screen :focus-visible{outline:2px solid white;outline-offset:1px}
+  .screen :focus-visible{outline:2px solid white;outline-offset:2px}
   .smile{width:6cqw;margin:0 auto 1cqw}.screen strong{font-size:3.3cqw;letter-spacing:-.05em}
   .icons{display:flex;justify-content:center;gap:.45cqw;margin-top:1.75cqw}
   .screen a{color:white}.icons a{width:10cqw;display:grid;place-items:center;gap:.4cqw;padding:.5cqw 0;text-decoration:none;font-size:1.98cqw;border-radius:.6cqw}
   .icons a:hover,.close:hover{background:#ffffff38}.icons svg{width:6.4cqw}
   #sample{width:100%;padding-top:2cqw}#sample div:not([hidden]){display:grid;gap:1cqw;justify-items:center;margin-bottom:1.6cqw}
-  button{border:0;background:#ffe286;color:#171c2f;padding:.5cqw 1cqw;border-radius:.4cqw;min-height:4.7cqw}
-  .close{position:absolute;top:1cqw;right:1.4cqw;color:white;background:none;font-size:3.8cqw;line-height:1;width:5cqw}
-  input{display:block;width:24cqw;accent-color:var(--butter);cursor:pointer;margin:1cqw auto 0}
+  button{border:0;background:#ffe286;color:#171c2f;padding:.5cqw 1cqw;border-radius:.4cqw;min-height:max(4.7cqw,36px);transition:background .15s,transform .1s}
+  .screen button:not(.close):hover{background:#fff3b8}.screen button:not(.close):active{transform:translateY(1px)}
+  #http-server output{color:var(--mint);font-weight:700}#http-server output[data-error]{color:#ffbcba}
+  .close{position:absolute;top:1cqw;right:1.4cqw;color:white;background:none;font-size:3.8cqw;line-height:1;width:max(5cqw,36px);min-height:36px;display:grid;place-items:center}
+  input{display:block;width:24cqw;min-height:28px;accent-color:var(--butter);cursor:pointer;margin:1cqw auto 0}
   .hint{position:absolute;top:9%;right:6%;color:var(--blue);font:italic 600 3.1cqw var(--display);transform:rotate(8deg)}.hint svg{width:11cqw;margin:.7cqw 0 0 -3cqw}
   @media(max-width:850px){.computer{width:100%;max-width:590px;margin:-4% 0}}
   @media(max-width:570px){
     .expand:not([hidden]){top:-1.55rem;left:0;transform:none;font-size:.8rem;padding:.35rem .7rem}
     .computer{width:100%;margin:-5% 0 -7%}
     .computer img{aspect-ratio:1000/1320}
-    .screen{inset-inline:21.3%;font-size:3.5cqw}
+    .screen{inset-inline:21.3%;font-size:clamp(13px,4cqw,22px)}
     .hint{right:0;font-size:4cqw;top:-3%}.hint svg{margin-left:3cqw}
-    .icons a{width:16cqw;font-size:3.2cqw;min-height:44px}.icons svg{width:10cqw}
-    .screen strong{font-size:5cqw}.smile{width:10cqw}.close{font-size:6cqw;width:9cqw}
-    button{min-height:8cqw}input{width:36cqw}
+    .icons a{width:18cqw;font-size:clamp(11px,3.4cqw,18px);min-height:44px}.icons svg{width:10cqw}
+    .screen strong{font-size:clamp(15px,5cqw,26px)}.smile{width:clamp(32px,10cqw,56px)}
+    .close{font-size:clamp(18px,6cqw,28px);width:max(9cqw,44px);min-height:44px}
+    button{min-height:44px}input{width:38cqw;min-height:34px}
+    .chart{width:20cqw}
   }
 </style>

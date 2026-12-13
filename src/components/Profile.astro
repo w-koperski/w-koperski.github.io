@@ -15,38 +15,38 @@ const emailSaved=pl?'Adres skopiowany.':'Address copied.';
     const matches=projects.filter(p=>p.data.category===c.slug);
     const tools=[...new Set(matches.flatMap(p=>p.data.techStack))];
     return <li><a class="folder" aria-label={`${c.name[lang]} (${matches.length})`} href={`${root}projects/?category=${c.slug}`}>
-      <span class="folder-tab"><span aria-hidden="true">{c.emoji}</span><strong>{c.name[lang]}</strong></span>
-      <span class="folder-body"><span class="count">{pl?'Projekty':'Projects'}: {matches.length}</span><span class="muted tools">{tools.join(', ')}</span></span>
+      <span class="folder-tab"><strong>{c.name[lang]}</strong><span class="count">{pl?'Projekty':'Projects'}: {matches.length}</span></span>
+      <span class="folder-body"><span class="muted tools">{tools.join(', ')}</span><span class="folder-open" aria-hidden="true">→</span></span>
     </a></li>
   })}</ul>
 </>}
 {page==='about' && <article class="postcard">
   <div class="card">
-    <p class="greeting">{pl?'Cześć z papieru i pikseli.':'Hello from paper and pixels.'}</p>
-    <p>{pl?'Nazywam się Wojciech Koperski. Najchętniej zaczynam od małych narzędzi, które rozwiązują konkretny problem. W Price Watcher połączyłem pobieranie cen z historią zmian i alertami.':'I’m Wojciech Koperski. I like starting with small tools that solve a specific problem. In Price Watcher I linked price collection to a history of changes and alerts.'}</p>
-    <p>{pl?'Żeby poznać HTTP od środka, napisałem w Ruście serwer plików statycznych. Po stronie przeglądarki pracuję z Reactem i Vue.':'To understand HTTP from the inside, I wrote a static file server in Rust. In the browser, I work with React and Vue.'}</p>
+    <p class="greeting">{pl?'Cześć, tu Wojciech!':'Hi, I’m Wojciech!'}</p>
+    <p>{pl?'Piszę w Pythonie i Ruście, a aplikacje webowe tworzę w React i Vue. Lubię małe narzędzia, które rozwiązują konkretny problem. Na przykład Price Watcher sprawdza ceny produktów i daje znać, kiedy warto wrócić do sklepu.':'I write Python and Rust and build web apps with React and Vue. I like small tools that solve a specific problem. Price Watcher, for example, checks prices and tells me when it’s worth revisiting a shop.'}</p>
+    <p>{pl?'Żeby zrozumieć HTTP od środka, napisałem serwer w Ruście bez bibliotek zewnętrznych. Krok po kroku widać tam, co naprawdę dzieje się między klientem a serwerem.':'To understand HTTP from the inside, I wrote a server in Rust with no external crates. Step by step, you can see what really happens between client and server.'}</p>
     <p class="sign">{pl?'Pozdrawiam z warsztatu,':'Greetings from the workshop,'}<br />Wojciech</p>
-    <p><a class="button" href={`${root}projects/http-server/`}>{pl?'Zobacz serwer HTTP':'See the HTTP server'}</a></p>
+    <p><a class="button" href={`${root}projects/http-server/`}>{pl?'Zobacz serwer HTTP':'See the HTTP server'} <span aria-hidden="true">↗</span></a></p>
   </div>
   <div class="stamp-zone" aria-hidden="true">
-    <div class="stamp">WK</div>
-    <div class="postmark"><span>KOPERSKI</span><span>· POLSKA ·</span></div>
+    <div class="stamp">WK<span class="stamp-sub">{pl?'Polska':'Poland'}</span></div>
+    <div class="postmark"><span>KOPERSKI</span><span>· {pl?'POLSKA':'POLAND'} ·</span></div>
   </div>
 </article>}
 {page==='contact' && <section class="postcard">
   <div class="card">
     <p class="greeting">{pl?'Dzień dobry,':'Hello,'}</p>
-    <p>{pl?'Chcesz porozmawiać o pracy lub projekcie? Napisz, a odezwę się najszybciej, jak się da.':'Want to talk about a role or a project? Write and I will get back to you as soon as I can.'}</p>
+    <p>{pl?'Masz pomysł na projekt albo szukasz kogoś do zespołu? Napisz do mnie.':'Have a project in mind or a role on your team? I’d love to hear about it.'}</p>
     <div class="email-row">
       <a class="email" href={`mailto:${email}`}>{email}</a>
       <button type="button" hidden class="button secondary copy" data-email={email} data-saved={emailSaved} data-error={pl?'Zaznacz adres i skopiuj go ręcznie.':'Select the address and copy it manually.'}>{pl?'Kopiuj adres':'Copy address'}</button>
     </div>
     <p role="status" class="copy-note"></p>
-    <p><a class="button secondary" href="https://github.com/w-koperski" target="_blank" rel="noopener noreferrer">GitHub · w-koperski <span aria-hidden="true">↗</span></a></p>
+    <p class="contact-alt"><span class="muted">{pl?'Albo znajdź mnie na':'Or find me on'}</span> <a class="button secondary" href="https://github.com/w-koperski" target="_blank" rel="noopener noreferrer">GitHub · w-koperski <span aria-hidden="true">↗</span></a></p>
   </div>
   <div class="stamp-zone" aria-hidden="true">
-    <div class="stamp">WK</div>
-    <div class="postmark"><span>KOPERSKI</span><span>· POLSKA ·</span></div>
+    <div class="stamp">WK<span class="stamp-sub">{pl?'Polska':'Poland'}</span></div>
+    <div class="postmark"><span>KOPERSKI</span><span>· {pl?'POLSKA':'POLAND'} ·</span></div>
   </div>
 </section>}
 {page==='contact' && <script>
@@ -63,28 +63,38 @@ const emailSaved=pl?'Adres skopiowany.':'Address copied.';
   h1{margin-bottom:1.2rem}
   .copy[hidden]{display:none}
   .intro{font-size:clamp(1.15rem,2vw,1.4rem);max-width:58ch;margin-bottom:2.2rem}
-  .folders{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 1.25rem}
-  .folder{display:block;text-decoration:none;color:inherit;filter:drop-shadow(4px 5px 0 rgba(32,35,31,.16))}
-  .folder-tab{display:inline-flex;align-items:center;gap:.6rem;position:relative;z-index:1;margin-left:1.2rem;background:var(--mint);border:1.5px solid var(--ink);border-bottom:none;border-radius:10px 14px 0 0;padding:.55rem 1.1rem;font-size:1.05rem}
+  .folders{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 1.5rem}
+  .folder{display:block;text-decoration:none;color:inherit;filter:drop-shadow(4px 5px 0 rgba(32,35,31,.16));transition:filter .18s}
+  .folder-tab{display:inline-flex;align-items:center;justify-content:space-between;gap:1rem;position:relative;z-index:1;margin-left:1rem;max-width:calc(100% - 1rem);background:var(--mint);border:1.5px solid var(--ink);border-bottom:none;border-radius:10px 14px 0 0;padding:.55rem 1.1rem;font-size:1.05rem}
+  .folder-tab strong{font-family:var(--display);font-weight:600}
   .folder:hover .folder-tab,.folder:focus-visible .folder-tab{background:var(--butter)}
-  .folder-body{display:block;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:1.15rem 1.3rem 1.3rem;min-height:110px}
-  .count{font-family:var(--mono);font-size:.9rem;background:var(--butter);border:1px solid var(--ink);border-radius:100px;padding:.1rem .65rem}
-  .tools{display:block;margin-top:.6rem;line-height:1.6}
-  .postcard{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:2rem;align-items:start;margin-top:1rem;background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:clamp(1.25rem,4vw,2.6rem);box-shadow:6px 6px 0 var(--mint)}
-  .card{border-right:1px dashed #999e96;padding-right:2rem}
+  .folder:hover,.folder:focus-visible{filter:drop-shadow(6px 7px 0 rgba(32,35,31,.18))}
+  .folder-body{display:flex;align-items:flex-start;gap:1rem;background:#fff;border:1.5px solid var(--ink);border-radius:4px 14px 14px 14px;padding:1.15rem 1.3rem 1.3rem;min-height:104px}
+  .count{flex:none;font-family:var(--mono);font-size:.82rem;background:#fff;border:1px solid var(--ink);border-radius:100px;padding:.08rem .6rem}
+  .tools{line-height:1.6}
+  .folder-open{flex:none;margin-left:auto;font-family:var(--mono);font-size:1.15rem;color:var(--blue);transition:transform .18s}
+  .folder:hover .folder-open,.folder:focus-visible .folder-open{transform:translateX(3px)}
+  .postcard{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:2rem;align-items:start;margin-top:1rem;background:#fffdf4;border:1.5px solid var(--ink);border-radius:6px;padding:clamp(1.25rem,4vw,2.6rem);box-shadow:6px 6px 0 var(--mint);position:relative}
+  .postcard::after{content:'';position:absolute;top:0;bottom:0;left:63.8%;border-left:1.5px dashed #b9bcb1;pointer-events:none;border-top-left-radius:6px;border-bottom-left-radius:6px}
+  .card{border-right:0;padding-right:1rem}
+  @media(max-width:1050px) and (min-width:881px){.card{padding-right:.5rem}.postcard{gap:1.25rem}}
   .card p{font-size:1.12rem;line-height:1.7;max-width:58ch;margin:0 0 1.2rem}
-  .greeting{font-family:var(--display);font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15;margin-bottom:1.2rem}
-  .sign{font-family:var(--display);font-size:1.3rem}
+  .card .greeting{font-family:var(--display);font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15;margin-bottom:1.2rem}
+  .card .sign{font-family:var(--display);font-size:1.3rem}
   .stamp-zone{justify-self:end;text-align:center;transform:rotate(2deg);position:relative}
-  .stamp{display:grid;place-items:center;width:96px;height:112px;margin:0 auto;background:var(--mint);border:2px dashed var(--ink);border-radius:4px;font-family:var(--display);font-weight:600;font-size:1.9rem}
-  .postmark{display:flex;flex-direction:column;gap:.15rem;position:absolute;top:66px;right:60px;font-family:var(--mono);font-size:.72rem;color:#535954;border:2px double #8b8f88;border-radius:50%;width:104px;height:104px;justify-content:center;transform:rotate(-17deg)}
+  .stamp{display:grid;place-items:center;width:96px;height:112px;margin:0 auto;background:var(--butter);border:2px dashed var(--ink);border-radius:4px;font-family:var(--display);font-weight:600;font-size:1.9rem;box-shadow:2px 2px 0 rgba(32,35,31,.25);outline:2px solid #fffdf4;outline-offset:3px}
+  .stamp-sub{font-family:var(--mono);font-weight:400;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#535954}
+  .postmark{display:flex;flex-direction:column;gap:.15rem;position:absolute;top:66px;right:60px;font-family:var(--mono);font-size:.72rem;color:#535954;border:2px double #8b8f88;border-radius:50%;width:104px;height:104px;justify-content:center;transform:rotate(-17deg);pointer-events:none}
   .email-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.9rem}
-  .email{font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,3vw,1.7rem);color:var(--ink);overflow-wrap:anywhere}
-  .copy-note{min-height:1.6em;margin:0 0 .8rem;font-weight:700;color:var(--blue)}
+  .email{font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,3vw,1.7rem);color:var(--ink);overflow-wrap:anywhere;text-decoration-thickness:2px;text-underline-offset:.2em}
+  .email:hover{color:var(--blue)}
+  .contact-alt{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .card .copy-note{min-height:1.6em;margin:0 0 .8rem;font-weight:700;color:var(--blue);font-size:.92rem}
   @media(max-width:370px){.email{font-size:.98rem}.card .button{padding-inline:.85rem;font-size:.95rem}}
   @media(max-width:880px){
     .folders{grid-template-columns:minmax(0,1fr)}
-    .postcard{grid-template-columns:minmax(0,1fr);gap:0;position:relative}
+    .postcard{grid-template-columns:minmax(0,1fr);gap:0}
+    .postcard::after{display:none}
     .card{border:0;padding:0}.card .greeting{padding-right:5rem;min-height:4rem;font-size:1.55rem}
     .stamp-zone{position:absolute;right:1rem;top:1rem;transform:rotate(2deg) scale(.46);transform-origin:top right}
   }

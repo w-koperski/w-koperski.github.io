@@ -3,8 +3,8 @@
   "category": "react-spa",
   "categoryEmoji": "⚛️",
   "description": {
-    "pl": "Interaktywna tablica Kanban. Trzy kolumny (Do zrobienia, W trakcie, Gotowe), drag & drop, trwałość danych w LocalStorage.",
-    "en": "An interactive Kanban board. Three columns (To Do, In Progress, Done), drag and drop, LocalStorage persistence."
+    "pl": "Przeciągaj zadania między trzema kolumnami. Tablica zapisuje zmiany w przeglądarce, więc po powrocie możesz od razu kontynuować pracę.",
+    "en": "Drag tasks between three columns. The board saves changes in your browser so you can pick up where you left off."
   },
   "techStack": [
     "React",
