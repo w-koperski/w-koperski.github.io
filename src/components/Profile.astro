@@ -68,6 +68,7 @@ const emailSaved=pl?'Adres skopiowany.':'Address copied.';
   .folder-tab{display:inline-flex;align-items:center;justify-content:space-between;gap:1rem;position:relative;z-index:1;margin-left:1rem;max-width:calc(100% - 1rem);background:var(--mint);border:1.5px solid var(--ink);border-bottom:none;border-radius:10px 14px 0 0;padding:.55rem 1.1rem;font-size:1.05rem}
   .folder-tab strong{font-family:var(--display);font-weight:600}
   .folder:hover .folder-tab,.folder:focus-visible .folder-tab{background:var(--butter)}
+  .folder:active .folder-tab{background:var(--ink);color:var(--paper)}
   .folder:hover,.folder:focus-visible{filter:drop-shadow(6px 7px 0 rgba(32,35,31,.18))}
   .folder-body{display:flex;align-items:flex-start;gap:1rem;background:#fff;border:1.5px solid var(--ink);border-radius:4px 14px 14px 14px;padding:1.15rem 1.3rem 1.3rem;min-height:104px}
   .count{flex:none;font-family:var(--mono);font-size:.82rem;background:#fff;border:1px solid var(--ink);border-radius:100px;padding:.08rem .6rem}
@@ -78,7 +79,7 @@ const emailSaved=pl?'Adres skopiowany.':'Address copied.';
   .postcard::after{content:'';position:absolute;top:0;bottom:0;left:63.8%;border-left:1.5px dashed #b9bcb1;pointer-events:none;border-top-left-radius:6px;border-bottom-left-radius:6px}
   .card{border-right:0;padding-right:1rem}
   @media(max-width:1050px) and (min-width:881px){.card{padding-right:.5rem}.postcard{gap:1.25rem}}
-  .card p{font-size:1.12rem;line-height:1.7;max-width:58ch;margin:0 0 1.2rem}
+  .card p{font-size:1.12rem;line-height:1.7;max-width:58ch;margin:0 0 1.2rem;text-wrap:pretty}
   .card .greeting{font-family:var(--display);font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15;margin-bottom:1.2rem}
   .card .sign{font-family:var(--display);font-size:1.3rem}
   .stamp-zone{justify-self:end;text-align:center;transform:rotate(2deg);position:relative}
@@ -90,7 +91,8 @@ const emailSaved=pl?'Adres skopiowany.':'Address copied.';
   .email:hover{color:var(--blue)}
   .contact-alt{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
   .card .copy-note{min-height:1.6em;margin:0 0 .8rem;font-weight:700;color:var(--blue);font-size:.92rem}
-  @media(max-width:370px){.email{font-size:.98rem}.card .button{padding-inline:.85rem;font-size:.95rem}}
+  @media(max-width:370px){.email{font-size:.98rem}.card .button{padding-inline:.85rem;font-size:.95rem}.folder-tab{font-size:.98rem;padding:.5rem .9rem}}
+  .email:active{color:var(--ink)}
   @media(max-width:880px){
     .folders{grid-template-columns:minmax(0,1fr)}
     .postcard{grid-template-columns:minmax(0,1fr);gap:0}

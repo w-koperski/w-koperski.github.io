@@ -19,6 +19,7 @@
   body:has(.home) .site-header .os-suffix{display:inline;background:#a8e5c4;border:1px solid;padding:2px 5px}
   body:has(.home) .site-header .nav-link{padding-inline:.4rem;background:none;color:#14274b}
   body:has(.home) .site-header .nav-link:hover{background:#14274b;color:#a8e5c4;text-decoration:none}
+  body:has(.home) .site-header .nav-link:active{background:#a8e5c4;color:#14274b}
   body:has(.home) .site-header .lang-switch,.live .intro .button,.live .computer .expand:not([hidden]){
     font:700 .94rem var(--mono);background:#f6f3df;color:#14274b;border:1.5px solid #14274b;
     border-radius:0;box-shadow:inset 2px 2px white,inset -2px -2px #989e94,2px 2px #14274b;
@@ -42,11 +43,17 @@
     height:clamp(540px,min(53vw,82svh),850px);
   }
   .live .computer :is(picture,.hint){display:none}
+  @media(max-height:650px){
+    .desk.live .computer{height:max(360px,calc(100svh - 88px));align-self:start}
+    .live .intro{padding-block:.75rem}
+    .live .intro h1{font-size:clamp(4rem,15svh,6rem)}
+  }
   .live .computer .expand:not([hidden]) {
     top:auto;bottom:1%;padding-inline:1.1rem;
   }
   .live .computer .expand:not([hidden]):hover {background:#a8e5c4}
   .live .intro .button:active,.live .computer .expand:not([hidden]):active{box-shadow:inset 2px 2px #708781}
+  .live .intro .button:focus-visible,.live .computer .expand:not([hidden]):focus-visible{outline:3px solid #14274b;outline-offset:3px}
   .live .workstation {
     display:block;position:absolute;inset:0;width:100vw;height:100dvh;cursor:zoom-in;
     transform-origin:0 0;

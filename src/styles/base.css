@@ -10,9 +10,11 @@ body{min-height:100vh;display:flex;flex-direction:column}
 main{flex:1;min-width:0}
 .wrap{width:min(100%,1220px);padding-inline:clamp(1.15rem,4vw,3.5rem);margin-inline:auto}
 img,svg{max-width:100%;height:auto;display:block}
-h1,h2,h3{font-family:var(--display);line-height:1.04;font-weight:600;letter-spacing:-.045em;overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--display);line-height:1.04;font-weight:600;letter-spacing:-.045em;overflow-wrap:anywhere;text-wrap:balance}
 h1{font-size:clamp(2.6rem,6.6vw,5.5rem)}h2{font-size:clamp(1.8rem,4vw,3.2rem)}h3{font-size:1.55rem}
+p{text-wrap:pretty}
 a{color:var(--blue);text-underline-offset:.2em}
+a:active{color:var(--ink)}
 button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}
 code,pre,kbd{font-family:var(--mono)}
 ::selection{background:var(--butter);color:var(--ink)}
@@ -29,6 +31,7 @@ code,pre,kbd{font-family:var(--mono)}
 .site-header__inner{min-height:90px}
 .nav-list,.footer-links{list-style:none;padding:0;gap:clamp(1.2rem,3vw,2.7rem)}
 .site-header a,.site-footer a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.site-header a:active,.site-footer a:active{color:var(--blue)}
 .site-header .brand{font-size:1.55rem;font-weight:800;letter-spacing:-.055em;gap:.52rem}
 .site-header .nav-link:is(:hover,[aria-current]),.site-footer a:hover{color:var(--blue);text-decoration:underline;text-decoration-thickness:2px}
 .site-header .lang-switch{border:1px solid #b4b6b0;padding:0 1rem;border-radius:2rem;font-size:.9rem}
@@ -37,8 +40,9 @@ code,pre,kbd{font-family:var(--mono)}
 .site-header .nav-link[href$="contact"]:is(:hover,[aria-current]){background:var(--blue);color:white;text-decoration:none}
 .brand img{transition:transform .18s}.brand:hover img{transform:rotate(-8deg)}
 .nav-toggle,.mobile-menu{display:none}
-.site-footer__inner{border-top:1px solid #cccdc7;padding-block:1.7rem;flex-wrap:wrap;font-size:.94rem}
+.site-footer__inner{border-top:1px solid #cccdc7;padding-block:1.7rem;flex-wrap:wrap;font-size:.94rem;row-gap:.6rem}
 .footer-links{gap:.4rem clamp(1rem,3vw,2.4rem);flex-wrap:wrap}.footer-links a{gap:.3rem}.footer-links span{color:var(--blue)}
+@media(max-width:520px){.site-footer__inner{flex-direction:column;align-items:flex-start}.footer-links{row-gap:.2rem}}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:850px){
   .site-header__inner{min-height:72px}.site-nav--desktop{display:none}

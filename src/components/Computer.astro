@@ -1,4 +1,5 @@
 ---
+import Arcade from './Arcade.astro';
 interface Props { lang:'en'|'pl'; root:string }
 const {lang,root}=Astro.props;
 const pl=lang==='pl';
@@ -22,7 +23,12 @@ const osLinks=[
   </picture>
   <div class="screen" role="group" aria-label="Koperski OS">
     <div id="desk-home">
-      <svg class="smile" viewBox="0 0 26 16" fill="currentColor" aria-hidden="true"><path d="M6 0h3v7H6zm11 0h3v7h-3zM2 9h3v3H2zm3 3h16v3H5zm16-3h3v3h-3z"/></svg>
+      <button id="secret" hidden>
+        <svg class="smile" viewBox="0 0 26 16" fill="currentColor" aria-hidden="true"><path d="M6 0h3v7H6zM2 9h3v3H2zm3 3h16v3H5zm16-3h3v3h-3z"/><path class="eye" d="M17 0h3v7h-3z"/></svg>
+        <span class="mouse-hint">{pl?'Kliknij mnie!':'Click me!'}</span>
+        <span class="tap-hint">{pl?'Dotknij mnie!':'Tap me!'}</span>
+        <span class="sr-only">{pl?'Otwórz ukryte gry':'Open secret arcade'}</span>
+      </button>
       <strong>{pl?'Cześć!':'Hello!'}</strong>
       <div class="os-head">
         <div class="os-icons">
@@ -48,6 +54,7 @@ const osLinks=[
       </div>
       </div>
     </div>
+    <Arcade {pl}/>
     <div id="sample" hidden>
       <button class="close" aria-label={pl?'Wróć na pulpit':'Back to desktop'}>
         <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -110,14 +117,32 @@ const osLinks=[
   const expand=document.querySelector<HTMLButtonElement>('.expand')!;
   const dialog=document.querySelector<HTMLDialogElement>('dialog[aria-labelledby="monitor-title"]')!;
   const monitor=dialog.querySelector('.monitor')!;
+  const secret=screen.querySelector<HTMLButtonElement>('#secret')!;
+  const arcade=screen.querySelector<HTMLElement>('#arcade')!;
+  secret.hidden=false;
+  secret.onclick=()=>{
+    if(!dialog.open)open();
+    if(!dialog.open)return;
+    desktop.hidden=true;
+    arcade.hidden=false;
+    arcade.querySelector('button')!.focus();
+  };
+  function leaveArcade(){
+    arcade.hidden=true;
+    desktop.hidden=false;
+    secret.focus();
+  }
+  arcade.addEventListener('leave',leaveArcade);
   const frame=screen.parentElement!;
   const home=frame.closest('.desk')!;
   const enhanced=matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine)');
   const isEnhanced=()=>enhanced.matches;
   function dock(){
     const projected=isEnhanced()&&home.classList.contains('live');
-    if(projected||dialog.open)monitor.append(screen);
-    else frame.insertBefore(screen,frame.querySelector('.hint'));
+    // Reparenting an already-open screen drops keyboard focus when WebGL finishes loading.
+    if(projected||dialog.open){
+      if(screen.parentElement!==monitor)monitor.append(screen);
+    }else if(screen.parentElement!==frame)frame.insertBefore(screen,frame.querySelector('.hint'));
     dialog.inert=projected&&!dialog.open;
   }
   document.addEventListener('desk-ready',dock);
@@ -147,6 +172,7 @@ const osLinks=[
     if(!dialog.open && event.target===screen)expand.click();
   });
   dialog.addEventListener('close',()=>{
+    if(!arcade.hidden){arcade.dispatchEvent(new Event('reset'));leaveArcade()}
     dock();
     if(location.hash==='#desktop')history.replaceState(null,'',location.pathname+location.search);
     if(isEnhanced())document.dispatchEvent(new CustomEvent('desk-exit'));
@@ -183,9 +209,15 @@ const osLinks=[
   }
   close.addEventListener('click',exit);
   screen.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!arcade.hidden){
+      e.preventDefault();
+      if(!e.repeat)arcade.dispatchEvent(new Event('back'));
+      return;
+    }
     if(e.key==='Escape'&&!sample.hidden){e.preventDefault();exit()}
   });
   dialog.addEventListener('cancel',event=>{
+    if(!arcade.hidden){event.preventDefault();arcade.dispatchEvent(new Event('back'));return}
     if(!sample.hidden){event.preventDefault();exit()}
   });
   const target=screen.querySelector<HTMLInputElement>('#price-watcher input')!;
@@ -255,6 +287,12 @@ const osLinks=[
   .screen{position:absolute;inset:17.2% 32.05% 48.8%;border-radius:8% 8% 9% 9% / 10% 10% 11% 11%;display:grid;place-items:center;background:radial-gradient(ellipse at 42% 42%,#5075f6,#284bda 67%,#172b85);box-shadow:inset 0 0 2cqw #07082799;color:white;text-align:center;font:600 2.15cqw/1.25 var(--mono)}
   .screen:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#fff1 0 1px,transparent 1px 3px);border-radius:inherit}
   .screen :focus-visible{outline:2px solid #a8e5c4;outline-offset:2px}
+  #secret:not([hidden]){display:inline-flex;align-items:center;gap:.65rem;min-height:46px;padding:.45rem 1rem;margin-bottom:.65rem;background:#a8e5c4;color:#14274b;border:2px solid #101e38;border-radius:3px;box-shadow:inset 2px 2px #eaffee,inset -2px -2px #649e89,3px 3px #091932;font:700 1rem var(--mono);cursor:pointer}
+  #secret:is(:hover,:focus-visible){background:#ffe286;box-shadow:inset 2px 2px #fff3bb,inset -2px -2px #c79a39,3px 3px #091932}
+  #secret:active{transform:translate(2px,2px);box-shadow:inset 2px 2px #14274b55,1px 1px #091932}
+  .tap-hint{display:none}
+  @media(hover:none),(pointer:coarse){.mouse-hint{display:none}.tap-hint{display:inline}}
+  #secret:is(:hover,:focus-visible) .eye{transform:translateY(4px) scaleY(.4)}
   .smile{width:6cqw;margin:0 auto 1cqw}.screen strong{font-size:3.3cqw;letter-spacing:-.05em}
   .icons{display:flex;justify-content:center;gap:.45cqw;margin-top:1.75cqw}
   .screen a{color:white}.icons a{width:10cqw;display:grid;place-items:center;gap:.4cqw;padding:.5cqw 0;text-decoration:none;font-size:1.98cqw;border-radius:.6cqw}.greet{display:block}
@@ -308,9 +346,9 @@ const osLinks=[
     .monitor .screen{inset:0;height:100%;border:0;border-radius:0;background:none;box-shadow:none;font:600 clamp(.9rem,1.7vh,1.05rem)/1.3 var(--mono);padding:.5rem 1rem;color:#f6f3df}
     .monitor .screen::after{display:none}
     .monitor .screen :focus-visible{outline:3px solid #a8e5c4;outline-offset:3px}
-    .monitor .screen{overflow:auto}
+    .monitor .screen{overflow:auto;align-items:safe center}
     .monitor #desk-home:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center}
-    .monitor #desk-home .smile{width:clamp(44px,7vh,72px);margin:0 auto clamp(.4rem,1vh,.8rem);color:#a8e5c4}
+    .monitor #desk-home .smile{width:38px;margin:0}
     .monitor #desk-home strong{font-size:clamp(1.7rem,4.4vh,2.6rem);letter-spacing:-.02em;color:#f6f3df}
     dialog:not([open]) .bezel{background-image:none}
     .monitor .os-head{display:block;width:min(100%,860px);margin-top:clamp(.9rem,2.6vh,1.8rem)}

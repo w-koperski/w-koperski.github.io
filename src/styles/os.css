@@ -79,6 +79,7 @@
   .js .os-page .site-header a{min-height:36px;border:0;border-radius:0;color:var(--ink);background:none}
   .js .os-page .nav-list a{padding:0 clamp(6px,.8vw,16px);font:700 .93rem var(--mono);gap:.4rem}
   .js .os-page .nav-list a:is([aria-current],:hover,:focus-visible){background:var(--ink);color:var(--mint);text-decoration:none}
+  .js .os-page .nav-list a:active{background:var(--mint);color:var(--ink)}
   .js .os-page .nav-list .os-link{box-shadow:var(--raised);border:1px solid var(--ink);min-height:32px}
   .js .os-page .os-shell {
     display:flex;flex-direction:column;flex:1;align-self:center;width:min(96%,1240px);
@@ -124,6 +125,7 @@
   }
   .os-page .os-shell .content :is(.button,.back):hover{background:var(--mint)}
   .os-page .os-shell .content :is(.button,.back):active{box-shadow:var(--inset)}
+  .os-page .os-shell .content :is(.button,.back):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   .os-page .os-shell .content :is(.folder-tab,.folder-body,.count,.tab,.tick,.shot,.excerpt,.lang,.date-chip,.stack>*,.sib-body,.side){border-radius:0;transform:none}
   .os-page .os-shell .content :is(.shot,.excerpt,.folder-body){box-shadow:2px 2px var(--ink)}
   .os-page .os-shell .content :is(.shot-bar,.excerpt summary,.folder-tab){font:700 .96rem var(--mono);background:var(--mint);box-shadow:var(--raised)}
@@ -143,6 +145,7 @@
   .os-page .os-shell .content ol li>a:has(.date-chip):hover{background:#e5fff2;transform:none}
   .os-page .os-shell .content .date-chip{background:var(--mint)}
   .os-page .os-shell .content .writing{font-size:1.1rem;line-height:1.7}
+  .os-page .os-shell .content :is(p,li){text-wrap:pretty}
   .os-page .os-shell .content .lede::first-letter{float:none;font:inherit;color:inherit;padding:0}
   }
 }
@@ -185,6 +188,7 @@
   .js .os-page .content{padding:1.15rem clamp(.8rem,3.8vw,2rem) 2rem;overflow-wrap:anywhere}
   .js .os-page .site-footer__inner{padding:12px;background:var(--paper);font: .85rem var(--mono)}
   .js .os-page .content .button{min-height:44px}
+  .js .os-page .site-footer a{min-height:44px}
   .js .os-page .content .explorer{border:0;box-shadow:none;background:none;--ink:#14274b;--moss:var(--mint)}
   .js .os-page .explorer .winbar{display:none}
   .js .os-page .explorer :is(.head,.browser){padding-inline:0}

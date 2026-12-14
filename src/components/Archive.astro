@@ -87,7 +87,7 @@ const t={
       </li>)}</ul>
     </div>
     <aside class="preview" data-no-preview={t.noPreview}>
-      <div class="preview-head"><span id="preview-name">{first.filename}</span><span id="preview-type" class="badge">{first.typeName}</span></div>
+      <div class="preview-head" aria-live="polite" aria-atomic="true"><span id="preview-name">{first.filename}</span><span id="preview-type" class="badge">{first.typeName}</span></div>
       <div id="preview-body" class="preview-body"></div>
     </aside>
   </div>
@@ -321,7 +321,8 @@ const t={
   }
   .explorer:not(.js-on) :is(.hint,.statusbar){display:none}
   @media(max-width:1023px),(hover:none),(pointer:coarse){.statusbar,.hint{display:none}}
-  @media(max-width:450px){form:not([hidden]){grid-template-columns:1fr}.explorer input,.explorer select{font-size:1rem}.explorer .button.secondary{width:100%}}
+  @media(max-width:450px){form:not([hidden]){grid-template-columns:1fr}.explorer input,.explorer select{font-size:1rem}.explorer .button.secondary{width:100%}.head h1{font-size:2rem}.desc{-webkit-line-clamp:4}}
+  @media(max-width:340px){.head{padding:1rem .8rem .25rem}.browser{padding:.8rem}.explorer li a{padding:.6rem .65rem;gap:.25rem .6rem}.icon{width:24px;height:24px}}
 </style>
 <style is:global>
   /* Enhanced desktop only: early-90s file manager skin. OS shell (os.css)

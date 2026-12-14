@@ -89,6 +89,7 @@ const postLabel=pl ? (plural==='one'?'wpis':plural==='few'?'wpisy':'wpisów') : 
   .writing :global(ul),.writing :global(ol){padding-left:1.4em}
   .writing :global(li::marker){color:var(--blue);font-weight:700}
   .writing :global(li+li){margin-top:.45em}
+  .writing :global(li){text-wrap:pretty}
   .writing :global(blockquote){margin-inline:0;padding:1rem 1.25rem;background:white;border:1.5px solid var(--ink);border-left:6px solid var(--blue);box-shadow:3px 3px var(--ink);font-size:1.02em}
   .writing :global(hr){border:0;border-top:2px dashed #b2b7ae}
   .writing :global(img){border:1.5px solid var(--ink);border-radius:4px}
@@ -99,7 +100,11 @@ const postLabel=pl ? (plural==='one'?'wpis':plural==='few'?'wpisy':'wpisów') : 
   .writing :global(:not(pre)>code){background:#ecebdf;border:1px solid #d8dac9;border-radius:4px;padding:.1rem .35rem;font-size:.9em;overflow-wrap:anywhere}
   @media(max-width:640px){
     .writing :global(pre){padding:.9rem 1rem;font-size:.82rem;box-shadow:3px 3px var(--ink)}
+    .writing{font-size:1.05rem;line-height:1.7}
+    ol li>a{padding:1.15rem 1rem 1.25rem}
+    header{margin:1.2rem 0 2rem;padding-bottom:1.5rem}
   }
+  @media(max-width:360px){.related a{gap:.45rem;padding:.8rem .1rem}.related time{white-space:normal}}
 
   .related{margin-top:3.2rem}
   .related h2{font-size:clamp(1.4rem,3vw,1.8rem);margin:0 0 1rem}
@@ -111,6 +116,7 @@ const postLabel=pl ? (plural==='one'?'wpis':plural==='few'?'wpisy':'wpisów') : 
   .related__title{font-family:var(--display);font-size:clamp(1.15rem,2.4vw,1.4rem);font-weight:600;letter-spacing:-.02em;line-height:1.2}
   .related__arrow{margin-left:auto;color:var(--blue);font-weight:700}
   .related a:hover .related__title,.related a:focus-visible .related__title{color:var(--blue);text-decoration:underline;text-underline-offset:.15em}
+  .related a:active{background:#f0f5ff}
 
   .byline{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;border-top:1px solid #b2b7ae;margin-top:3rem;padding-top:1.5rem}
   .byline__who{display:flex;align-items:center;gap:.8rem}

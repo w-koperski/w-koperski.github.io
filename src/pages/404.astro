@@ -5,8 +5,8 @@ import Base from '../layouts/Base.astro';
   <section class="wrap">
     <img src="/favicon.svg" width="100" height="100" alt=""/>
     <h1>404.txt</h1>
-    <p>Nie znaleziono strony. <a href="/">Strona główna</a></p>
-    <p lang="en">Page not found. <a href="/en/">Home</a></p>
+    <p>Nie znaleziono strony.<br/><a href="/">Strona główna</a> · <a href="/projects/">Projekty</a></p>
+    <p lang="en">Page not found.<br/><a href="/en/">Home</a> · <a href="/en/projects/">Projects</a></p>
   </section>
 </Base>
-<style>section{padding-block:12vh;text-align:center}img{margin:auto;transform:rotate(-9deg)}h1{margin:.4em 0}p{margin:.8rem 0}</style>
+<style>section{padding-block:12vh;text-align:center}img{margin:auto;transform:rotate(-9deg)}h1{margin:.4em 0}p{margin:.8rem 0}a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;padding-inline:.35rem}a:active{color:var(--ink)}@media(max-width:400px){section{padding-block:9vh}h1{font-size:2.4rem}}</style>

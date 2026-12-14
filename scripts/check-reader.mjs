@@ -25,7 +25,7 @@ try {
     for (const prefix of ['/', '/en/']) {
       await page.goto(prefix);
       if (width >= 1024) {
-        await page.waitForSelector('.live canvas');
+        await page.waitForSelector('.live canvas.workstation');
         assert.equal(await page.locator('dialog').evaluate(el=>el.style.getPropertyValue('--beam-width')),'0','The CRT should start off');
         await page.locator('.shelf header a').click();
         await page.waitForSelector('.desk.viewing');
@@ -101,6 +101,38 @@ try {
       const icon = await close.locator('svg').boundingBox();
       assert.ok(Math.abs(button.x + button.width / 2 - icon.x - icon.width / 2) < 0.5);
       assert.ok(Math.abs(button.y + button.height / 2 - icon.y - icon.height / 2) < 0.5);
+      const activate = selector => width >= 1024 ? page.locator(selector).press('Enter') : page.locator(selector).tap();
+      await activate('#secret');
+      for (const id of ['snake','packet','stack']) {
+        const disk=`[data-game="${id}"]`;
+        await activate(disk);
+        await page.waitForSelector('.play[data-state="ready"]');
+        if(width>=1024) await page.keyboard.press('ArrowDown');
+        else await activate('[data-key="down"]');
+        await page.waitForSelector('.play[data-state="playing"]');
+        await activate('.play .toggle');
+        await page.waitForSelector('.play[data-state="paused"]');
+        await activate('.play .restart');
+        await page.waitForSelector('.play[data-state="playing"]');
+        if(width>=1024) await page.keyboard.press('Escape');
+        else await activate('.play .back');
+        await page.waitForSelector(`${disk}:focus`);
+      }
+      if(width>=1024) await page.keyboard.press('Escape');
+      else await activate('.library .back');
+      await page.waitForSelector('dialog[open] #secret:focus');
+      await activate('#secret');
+      // Place the first byte straight ahead for a deterministic scoring round.
+      await page.evaluate(()=>{window.originalRandom=Math.random;Math.random=()=>.5});
+      await activate('[data-game="snake"]');
+      await page.waitForSelector('.play[data-state="ready"]');
+      await page.evaluate(()=>{Math.random=window.originalRandom;delete window.originalRandom});
+      await activate('.play .toggle');
+      await page.waitForFunction(()=>Number(document.querySelector('.scores b').textContent)>0);
+      await page.waitForSelector('.play[data-state="lost"]');
+      const best=await page.locator('.scores b').last().textContent();
+      await activate('.play .toggle');
+      assert.equal(await page.locator('.scores b').last().textContent(),best);
       await close.click();
       await page.waitForSelector('dialog[open]', { state: 'hidden' });
       // The native close event that docks the desktop follows removal of [open].

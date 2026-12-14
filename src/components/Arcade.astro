@@ -1,0 +1,96 @@
+---
+interface Props { pl:boolean }
+const {pl}=Astro.props;
+const games=[
+  ['snake','Byte Snake',pl?'Zbieraj bajty. Omijaj ściany i własny ogon.':'Collect bytes. Avoid walls and your tail.'],
+  ['packet','Packet Run',pl?'Zbierz pakiety i dotrzyj do wyjścia. Unikaj robaków.':'Dodge bugs, collect every packet, then reach the exit.'],
+  ['stack','Disk Stack',pl?'Wypełniaj rzędy. Premia za sektory 2×2. ↑ obrót, ↓ w dół.':'Clear rows. Fill 2×2 sectors for a bonus. ↑ rotate, ↓ drop.'],
+];
+const keys=pl?['Góra','Lewo','Dół','Prawo']:['Up','Left','Down','Right'];
+---
+<section id="arcade" hidden aria-label={pl?'Gry':'Arcade'}>
+  <div class="library">
+    <h2>{pl?'Ukryte gry':'Secret arcade'}</h2>
+    <div class="disks">
+      {games.map(([id,name,hint])=><button data-game={id} data-hint={hint}>
+        <svg viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="currentColor" d="M3 3h36l6 6v36H3z"/>
+          <path fill="#101e38" d="M12 3h24v10H12zM8 17h32v25H8z"/>
+          <path fill="#f6f3df" d="M16 3h18v8H16z"/><path fill="#14274b" d="M28 4h4v6h-4z"/>
+          {id==='snake'&&<><path fill="#a8e5c4" d="M12 22h15v5H17v5h8v-2h7v8h-7v-1H12z"/><path fill="#ffe286" d="M32 22h4v4h-4z"/><path fill="#14274b" d="M29 32h2v2h-2z"/></>}
+          {id==='packet'&&<><path fill="#ffe286" d="M16 23h16v13H16z"/><path fill="#14274b" d="M19 25h2v3h-2zm8 0h2v3h-2zm-6 6h6v2h-6z"/><path fill="#f6f3df" d="M11 28h3v3h-3zm23 0h3v3h-3z"/></>}
+          {id==='stack'&&<><path fill="#ffbcba" d="M12 26h6v6h6v6H12z"/><path fill="#a8e5c4" d="M26 32h5v-6h5v12H26z"/><path fill="#ffe286" d="M20 20h9v5h-4v5h-5z"/></>}
+        </svg>{name}
+      </button>)}
+    </div>
+    <p role="status"></p>
+    <button class="back">← {pl?'Pulpit':'Desktop'}</button>
+  </div>
+  <div class="play" hidden>
+    <canvas tabindex="0" aria-describedby="instructions"></canvas>
+    <div class="controls">
+      <h2></h2>
+      <div class="scores">{pl?'Wynik':'Score'} <b>0</b> · {pl?'Rekord':'Best'} <b>0</b></div>
+      <p id="instructions"></p>
+      <div class="pad">
+        {['up','left','down','right'].map((key,i)=><button data-key={key} aria-label={keys[i]}>{'↑←↓→'[i]}</button>)}
+      </div>
+      <div role="status" class="game-status"></div>
+      <div class="game-actions">
+        <button class="toggle"></button>
+        <button class="restart" aria-label={pl?'Od nowa':'Restart'} title={pl?'Od nowa':'Restart'}>↻</button>
+        <button class="back">← {pl?'Gry':'Games'}</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import '../arcade/player';
+</script>
+<style>
+  #arcade{width:100%;min-width:0;font:600 1rem/1.35 var(--mono);color:#f6f3df}
+  h2{color:#ffe286;font:700 clamp(1.3rem,4vh,2.1rem)/1.2 var(--mono);margin:0}
+  button{font:inherit;cursor:pointer;min-height:44px;min-width:44px;background:#f6f3df;color:#14274b;border:2px solid #101e38;padding:.4rem .7rem;box-shadow:inset 2px 2px white,inset -2px -2px #14274b50,2px 2px #091932;touch-action:manipulation}
+  button:hover,.toggle{background:#a8e5c4}button:active{translate:1px 1px;box-shadow:inset 2px 2px #14274b50}
+  button:focus-visible{outline:2px solid #a8e5c4;outline-offset:2px}
+  .disks,.play:not([hidden]),.game-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45rem}
+  .disks{margin:clamp(1rem,5vh,3rem) auto;gap:clamp(.5rem,3vw,3rem)}
+  .disks button{background:none;color:inherit;box-shadow:none;border:2px solid transparent;padding:.75rem;display:grid;justify-items:center;gap:.75rem}
+  .disks button:is(:hover,:focus-visible){background:#101e38;border-color:#a8e5c4}
+  svg{width:clamp(64px,12vh,110px);color:#a8e5c4}
+  [data-game=packet] svg{color:#ffe286}[data-game=stack] svg{color:#ffbcba}
+  .play:not([hidden]){gap:clamp(.75rem,4vw,4rem)}
+  canvas{height:auto;max-width:min(95%,calc(62dvh * var(--ratio)));background:#101e38;box-shadow:0 0 0 3px #a8e5c4,6px 6px #091932;image-rendering:pixelated}
+  .controls{width:min(100%,19rem);display:grid;justify-items:center;gap:.65rem}
+  .scores b{color:#a8e5c4;font-variant-numeric:tabular-nums}
+  p{margin:0;font:inherit}p:not(:empty){margin-bottom:.5rem}
+  .pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}
+  .pad button,.restart{font-size:1.35rem;line-height:1}
+  [data-key=up]{grid-column:2}[data-key=left]{grid-column:1}
+  [role=status]{color:#ffe286}
+  .play [role=status]{min-height:1.35em}
+  .play:is([data-state=won],[data-state=lost]) .game-status{background:#101e38;padding-inline:1rem}
+  .play[data-state=lost] .game-status{color:#ffbcba}
+  .play[data-state=won] .game-status{color:#a8e5c4}
+  .play[data-state=paused] canvas{opacity:.6}
+  @media(min-width:701px){
+    canvas{max-width:min(calc(100% - 19rem - 4vw),calc(62dvh * var(--ratio)))}
+  }
+  @media(max-width:700px){
+    .controls{gap:.4rem}#arcade{font-size:.9rem}
+    .disks{flex-direction:column}.disks button{grid-template-columns:auto 1fr;align-items:center;width:13rem;gap:1rem;padding:.4rem}
+    .disks svg{width:56px}canvas{max-width:min(94%,calc(clamp(140px,100dvh - 26rem,46dvh) * var(--ratio)))}
+  }
+  @media(orientation:landscape) and (max-height:560px){
+    .disks{flex-direction:row;margin:6px auto}.disks button{width:auto;display:flex;align-items:center}
+    canvas{max-width:min(40vw,calc(62dvh * var(--ratio)))}.controls{gap:.2rem;font-size:.85rem}
+    .play:not([hidden]){gap:1rem}p:not(:empty){margin:0}
+  }
+  @media(max-height:390px){
+    .controls{grid-template-columns:1fr 1fr;gap:.3rem;width:min(53vw,22rem)}
+    h2,.scores,.game-actions{grid-column:1/-1}
+    .pad{grid-column:2;grid-row:3/5}
+    .controls p,.controls [role=status]{grid-column:1}
+    .controls p{font-size:.77rem}
+  }
+</style>
