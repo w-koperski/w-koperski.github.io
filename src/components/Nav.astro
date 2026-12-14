@@ -34,11 +34,17 @@ const menuLabels = {
   open: lang === 'pl' ? 'Otwórz menu' : 'Open menu',
   close: lang === 'pl' ? 'Zamknij menu' : 'Close menu',
 };
+const desktopHref = translatePath('/#desktop');
+const zoomOutHref = translatePath('/');
+const osLabels = {
+  desktop: lang === 'pl' ? 'Pulpit' : 'Desktop',
+  zoomOut: lang === 'pl' ? 'Oddal' : 'Zoom out',
+};
 ---
 
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a href={translatePath('/')} class="brand" aria-label="Wojciech Koperski"><img src="/favicon.svg" alt="" width="40" height="40"/>Koperski</a>
+    <a href={translatePath('/')} class="brand" aria-label="Wojciech Koperski"><img src="/favicon.svg" alt="" width="40" height="40"/>Koperski<span class="os-suffix">OS</span></a>
 
     <nav class="site-nav--desktop" aria-label={lang==='pl'?'Główna':'Primary'}>
       <ul class="nav-list">
@@ -67,6 +73,12 @@ const menuLabels = {
             {langSwitchLabel}
           </a>
         </li>
+        <li class="os-nav-item">
+          <a href={desktopHref} class="os-link">{osLabels.desktop}</a>
+        </li>
+        <li class="os-nav-item">
+          <a href={zoomOutHref} class="os-link" aria-label={osLabels.zoomOut}><span aria-hidden="true">⊖</span> {osLabels.zoomOut}</a>
+        </li>
       </ul>
     </nav>
 
@@ -89,6 +101,7 @@ const menuLabels = {
   <div class="mobile-menu wrap" id="mobile-menu" data-open="false">
     <nav aria-label={lang === 'pl' ? 'Menu mobilne' : 'Mobile menu'}>
       <ul class="nav-list">
+        <li class="mobile-desktop"><a href={desktopHref}>{osLabels.desktop}</a></li>
         {navLinks.map(({ key, href }) => {
           const active = isActive(href);
           return (
@@ -141,6 +154,7 @@ const menuLabels = {
       if (!toggle || toggle.dataset.navBound === 'true') return;
       toggle.dataset.navBound = 'true';
       matchMedia('(max-width:850px)').addEventListener('change',closeMenu);
+      document.querySelector('.mobile-desktop a')?.addEventListener('click',closeMenu);
       document.addEventListener('focusin',event=>{
         if (!event.target.closest('.site-header')) closeMenu();
       });
@@ -159,8 +173,7 @@ const menuLabels = {
           var base = link.getAttribute('href');
           if (!target || !base) return;
           var path = base.split('?')[0].split('#')[0];
-          e.preventDefault();
-          window.location.href = path + window.location.search + window.location.hash;
+          link.href = path + window.location.search + window.location.hash;
         });
       });
 
@@ -168,6 +181,7 @@ const menuLabels = {
       document.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape') return;
         if (toggle.getAttribute('aria-expanded') !== 'true') return;
+        e.preventDefault();
         closeMenu();
         toggle.focus();
       });

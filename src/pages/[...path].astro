@@ -63,7 +63,7 @@ const description = post?.data.description ?? project?.data.description[lang] ??
 const root = lang === 'pl' ? '/' : '/en/';
 ---
 <Base title={`${heading} | Wojciech Koperski`} lang={lang} description={description} article={!!post || !!paper} {translated} image={project?.data.previewData?.screenshots?.[0]}>
-  <div class:list={['wrap','content',{home:page==='home'}]}>
+  <div class:list={['wrap','content',{home:page==='home'}]} data-app-view={paper?'paper':project?'detail':post?'article':page}>
     {paper && project ? <Paper {lang} {root} {project} {paper} /> : page==='blog' ? <Blog {lang} {root} {post}/> : project ? <Detail {lang} {root} {project} /> : page === 'home' ? <Home {lang} {root} /> :
       page === 'projects' ? <Archive {lang} {root} /> : <Profile {lang} {root} {heading} {page} />}
   </div>

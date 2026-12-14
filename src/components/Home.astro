@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Computer from './Computer.astro';
+import '../styles/desk.css';
 import {publishedPosts,postDate} from '../blog';
 interface Props { lang:'en'|'pl'; root:string }
 const {lang,root}=Astro.props;

@@ -64,11 +64,11 @@ const t={
     </select></label>
     <button type="reset" class="button secondary">{pl?'Wyczyść':'Reset'}</button>
   </form>
-  <div class="colhead" aria-hidden="true">
-    <span>{pl?'Nazwa':'Name'}</span><span>{pl?'Opis':'Description'}</span><span>{pl?'Technologie':'Tech'}</span><span>{pl?'Rok':'Year'}</span>
-  </div>
   <div class="browser">
     <div class="listcol">
+      <div class="colhead" aria-hidden="true">
+        <span>{pl?'Nazwa':'Name'}</span><span>{pl?'Opis':'Description'}</span><span>{pl?'Technologie':'Tech'}</span><span>{pl?'Rok':'Year'}</span>
+      </div>
       <p id="empty" hidden>{pl?'Brak wyników. Zmień hasło lub wyczyść filtry.':'No matches. Change your search or reset the filters.'}</p>
       <ul>{rowsData.map(({id,data,preview,filename,typeName})=><li data-category={data.category} data-search={[data.title,...data.techStack,data.description[lang]].join(' ')} data-filename={filename} data-year={data.year} data-type={typeName}>
         <a href={`${root}projects/${id}/`}>
@@ -109,7 +109,7 @@ const t={
   const statusMeta=document.getElementById('status-meta')!;
   const expandedButtons=new Set<HTMLButtonElement>();
   let selected:HTMLLIElement|null=null;
-  const desktop=matchMedia('(min-width:1024px)');
+  const desktop=matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine)');
   desktop.addEventListener('change',ensureSelection);
   function populate(row:HTMLLIElement,container:HTMLElement){
     const tpl=row.querySelector('template');
@@ -157,6 +157,10 @@ const t={
     const inline=row.querySelector<HTMLElement>('.pv-inline')!;
     if(open){
       populate(row,inline);
+      const meta=document.createElement('p');
+      meta.className='preview-meta';
+      meta.textContent=`${row.dataset.filename} · ${row.dataset.type}`;
+      inline.prepend(meta);
       expandedButtons.add(btn);
       btn.setAttribute('aria-expanded','true');
       btn.setAttribute('aria-label',`${btn.dataset.hide??''}: ${row.querySelector('strong')?.textContent??''}`);
@@ -192,7 +196,7 @@ const t={
     });
   });
   previewBody.addEventListener('keydown',event=>{
-    if(event.key==='Escape') selected?.querySelector('a')?.focus();
+    if(event.key==='Escape'){event.preventDefault();selected?.querySelector('a')?.focus();}
   });
   const params=new URLSearchParams(location.search);
   search.value=params.get('q')??'';
@@ -277,11 +281,10 @@ const t={
   #empty{margin:0 0 1rem;border:1.5px dashed var(--ink);border-radius:2px;background:var(--cream);padding:.9rem 1.1rem}
   .preview{display:none}
   .statusbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--butter);border-top:2px solid var(--ink);padding:.45rem .9rem;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.8rem}
-  @media(min-width:1024px){
+  @media(min-width:1024px) and (hover:hover) and (pointer:fine){
     .colhead{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.7fr) minmax(0,1.35fr) minmax(0,.45fr);gap:1rem;margin:1.1rem 1.4rem 0;padding:.5rem .8rem;background:var(--moss);border:1.5px solid var(--ink);border-radius:2px;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.78rem;align-items:center}
     .colhead span:last-child{text-align:right}
     .explorer.js-on .browser{display:grid;grid-template-columns:minmax(0,1fr) 35%;gap:1.2rem;align-items:start}
-    .explorer.js-on .colhead{margin-right:calc(35% + 1.65rem)}
     .explorer li a{grid-template-columns:minmax(0,2fr) minmax(0,1.7fr) minmax(0,1.35fr) minmax(0,.45fr);gap:1rem;padding:.65rem .8rem}
     .cell-name{grid-column:1;grid-row:1}
     .desc{grid-column:2;grid-row:1}
@@ -293,7 +296,7 @@ const t={
     .explorer li.is-selected a:hover strong{text-decoration-color:var(--butter)}
     .explorer li.is-selected a:focus-visible{outline-color:var(--butter)}
     .pv-btn,.pv-inline{display:none}
-    .explorer.js-on .preview{display:block;position:sticky;top:1rem;border:1.5px solid var(--ink);border-radius:2px;background:var(--cream);box-shadow:4px 4px 0 var(--ink)}
+    .explorer.js-on .preview{display:block;position:sticky;top:var(--preview-top,1rem);border:1.5px solid var(--ink);border-radius:2px;background:var(--cream);box-shadow:4px 4px 0 var(--ink)}
     .preview-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;background:var(--moss);border-bottom:1.5px solid var(--ink);padding:.55rem .85rem;font-family:var(--mono);font-size:.82rem;overflow-wrap:anywhere}
     .badge{background:var(--cobalt);color:var(--cream);border:1px solid var(--ink);border-radius:2px;padding:.12rem .5rem;font-size:.72rem;text-align:right}
     .preview-body{padding:.9rem}
@@ -302,7 +305,7 @@ const t={
     .pv-cap{margin:.55rem 0 0;font-family:var(--mono,ui-monospace,"JetBrains Mono",Menlo,monospace);font-size:.75rem;color:#454c44}
     .pv-fallback{margin:0;line-height:1.6}
   }
-  @media(max-width:1023px){
+  @media(max-width:1023px),(hover:none),(pointer:coarse){
     .js-on .pv-btn{display:inline-flex;align-items:center;min-height:44px;margin:0 .8rem .65rem;padding:0;color:var(--cobalt);background:none;border:0;text-decoration:underline;text-underline-offset:.22em;font-weight:700}
     .pv-btn::after{content:'+';margin-left:.5rem}.pv-btn[aria-expanded=true]::after{content:'−'}
     .pv-btn:active{translate:2px 2px;box-shadow:1px 1px 0 var(--ink)}
@@ -317,6 +320,75 @@ const t={
     form:not([hidden]){margin:.9rem 1rem 0}
   }
   .explorer:not(.js-on) :is(.hint,.statusbar){display:none}
-  @media(max-width:1023px){.statusbar,.hint{display:none}}
+  @media(max-width:1023px),(hover:none),(pointer:coarse){.statusbar,.hint{display:none}}
   @media(max-width:450px){form:not([hidden]){grid-template-columns:1fr}.explorer input,.explorer select{font-size:1rem}.explorer .button.secondary{width:100%}}
+</style>
+<style is:global>
+  /* Enhanced desktop only: early-90s file manager skin. OS shell (os.css)
+     owns the title bar/menu for .os-page, so the legacy .winbar is dropped
+     here to avoid doubled chrome. .js-on keeps the unenhanced markup intact. */
+  @media screen and (min-width:1024px) and (hover:hover) and (pointer:fine){
+    .js .os-page .explorer.js-on{
+      --navy:#14274b;--mint:#a8e5c4;--ivory:#f6f3df;--cream:#fffdf4;
+      background:var(--ivory);color:var(--navy);border:1px solid var(--navy);border-radius:0;
+      box-shadow:inset 1px 1px 0 var(--cream),inset -1px -1px 0 rgba(20,39,75,.25);
+      font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+    .js .os-page .explorer.js-on .winbar{display:none}
+    .js .os-page .explorer.js-on :focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+    .js .os-page .explorer.js-on .head{padding:.7rem 1rem .15rem}
+    .js .os-page .explorer.js-on .head h1{font-family:var(--mono);font-size:1.3rem;font-weight:700;letter-spacing:0;color:var(--navy);margin:0 0 .25rem}
+    .js .os-page .explorer.js-on .head .hint{font-size:.88rem;line-height:1.45;color:rgba(20,39,75,.85);margin:0 0 .35rem}
+    .js .os-page .explorer.js-on .head [role="status"]{font-size:.8rem;color:var(--navy)}
+    .js .os-page .explorer.js-on form:not([hidden]){grid-template-columns:2fr 1fr auto;gap:.6rem;align-items:end;margin:.55rem 1rem 0;padding:.55rem .7rem;background:var(--ivory);border:1px solid var(--navy);border-radius:0;box-shadow:inset 1px 1px 0 var(--cream),inset -1px -1px 0 rgba(20,39,75,.3)}
+    .js .os-page .explorer.js-on form label{font-family:var(--mono);font-size:.78rem;color:var(--navy)}
+    .js .os-page .explorer.js-on input,.js .os-page .explorer.js-on select{margin-top:.3rem;min-height:36px;padding:.35rem .5rem;border:1px solid var(--navy);border-radius:0;background:var(--cream);color:var(--navy);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.9rem;box-shadow:inset 1px 1px 0 rgba(20,39,75,.35),inset -1px -1px 0 var(--cream)}
+    .js .os-page .explorer.js-on input::placeholder{color:rgba(20,39,75,.55)}
+    .js .os-page .explorer.js-on .button.secondary{min-height:36px;padding:.35rem .8rem;border:1px solid var(--navy);border-radius:0;background:var(--ivory);color:var(--navy);font-family:var(--mono);font-size:.82rem;font-weight:700;box-shadow:inset 1px 1px 0 var(--cream),inset -1px -1px 0 rgba(20,39,75,.45)}
+    .js .os-page .explorer.js-on .button.secondary:hover{background:var(--mint);filter:none}
+    .js .os-page .explorer.js-on .button.secondary:active{translate:none;background:var(--mint);box-shadow:inset -1px -1px 0 var(--cream),inset 1px 1px 0 rgba(20,39,75,.45)}
+    .js .os-page .explorer.js-on .listcol{align-self:stretch;display:flex;flex-direction:column;min-width:0}
+    .js .os-page .explorer.js-on .listcol ul{flex:1;border-top:0}
+    .js .os-page .explorer.js-on .colhead{position:sticky;top:var(--preview-top);z-index:1;min-height:var(--pane-header);margin:0;padding:.35rem .6rem;background:var(--mint);border:1px solid var(--navy);border-radius:0;font: .75rem var(--mono);color:var(--navy)}
+    .js .os-page .explorer.js-on .browser{--pane-header:2.5rem}
+    .js .os-page .explorer.js-on .preview-head{position:sticky;top:0;min-height:calc(var(--pane-header) - 1px)}
+    @media(max-width:1250px){.js .os-page .explorer.js-on .browser{--pane-header:3.75rem}}
+    .js .os-page .explorer.js-on .browser{grid-template-columns:minmax(0,1fr) 35%;gap:.75rem;padding:.6rem 1rem .8rem}
+    .js .os-page .explorer.js-on ul{border:1px solid var(--navy);border-radius:0;background:var(--cream);box-shadow:inset 1px 1px 0 rgba(20,39,75,.35),inset -1px -1px 0 var(--cream)}
+    .js .os-page .explorer.js-on li{border-bottom:1px solid rgba(20,39,75,.25)}
+    .js .os-page .explorer.js-on li a{grid-template-columns:minmax(0,2fr) minmax(0,1.7fr) minmax(0,1.35fr) minmax(0,.45fr);gap:1rem;min-height:40px;padding:.35rem .6rem}
+    .js .os-page .explorer.js-on li a:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
+    .js .os-page .explorer.js-on .cell-name{gap:.5rem}
+    .js .os-page .explorer.js-on .cell-name strong{font-family:var(--mono);font-size:.92rem;font-weight:700;line-height:1.3;color:var(--navy)}
+    .js .os-page .explorer.js-on .desc{font-size:.9rem;line-height:1.45;color:rgba(20,39,75,.9)}
+    .js .os-page .explorer.js-on small,.js .os-page .explorer.js-on .year{font-family:var(--mono);font-size:.8rem;color:rgba(20,39,75,.85)}
+    .js .os-page .explorer.js-on li:hover{background:#e2f0e4}
+    .js .os-page .explorer.js-on li:hover a strong{text-decoration-color:var(--navy)}
+    .js .os-page .explorer.js-on li.is-selected{background:var(--navy);color:var(--ivory)}
+    .js .os-page .explorer.js-on li.is-selected .cell-name strong,.js .os-page .explorer.js-on li.is-selected .desc{color:var(--ivory)}
+    .js .os-page .explorer.js-on li.is-selected small,.js .os-page .explorer.js-on li.is-selected .year,.js .os-page .explorer.js-on li.is-selected .muted{color:var(--mint)}
+    .js .os-page .explorer.js-on li.is-selected a:hover strong{text-decoration-color:var(--mint)}
+    .js .os-page .explorer.js-on li.is-selected a:focus-visible{outline-color:var(--mint)}
+    .js .os-page .explorer.js-on .icon{width:22px;height:22px;padding:1px}
+    .js .os-page .explorer.js-on li.is-selected .icon{background:var(--ivory)}
+    .js .os-page .explorer.js-on .icon [fill="#ffe286"],.js .os-page .explorer.js-on .icon [fill="#bde5ca"]{fill:var(--mint)}
+    .js .os-page .explorer.js-on .icon [fill="#284be1"],.js .os-page .explorer.js-on .icon [fill="#20231f"]{fill:var(--navy)}
+    .js .os-page .explorer.js-on .icon [fill="#fffdf4"]{fill:var(--cream)}
+    .js .os-page .explorer.js-on .icon [stroke="#20231f"],.js .os-page .explorer.js-on .icon [stroke="#284be1"]{stroke:var(--navy)}
+    .js .os-page .explorer.js-on #empty{border:1px dashed var(--navy);border-radius:0;background:var(--cream);color:var(--navy);padding:.6rem .8rem;font-size:.9rem}
+    .js .os-page .explorer.js-on .preview{border:1px solid var(--navy);border-radius:0;background:var(--ivory);box-shadow:inset 1px 1px 0 var(--cream),inset -1px -1px 0 rgba(20,39,75,.3)}
+    .js .os-page .explorer.js-on .preview-head{background:var(--mint);border-bottom:1px solid var(--navy);padding:.4rem .6rem;font-family:var(--mono);font-size:.8rem;color:var(--navy)}
+    .js .os-page .explorer.js-on .preview-head #preview-name{font-weight:700}
+    .js .os-page .explorer.js-on .badge{background:var(--navy);color:var(--mint);border:1px solid var(--navy);border-radius:0;font-family:var(--mono);font-size:.72rem;padding:.1rem .45rem}
+    .js .os-page .explorer.js-on .preview-body{padding:.6rem;font-size:.9rem;line-height:1.5;color:var(--navy)}
+    .js .os-page .explorer.js-on .preview-body img{border:1px solid var(--navy);border-radius:0}
+    .js .os-page .explorer.js-on pre{border:1px solid var(--navy);border-radius:0;background:var(--cream);color:var(--navy);padding:.6rem;font-size:.8rem;line-height:1.55;scrollbar-color:var(--navy) #e9e4c8}
+    .js .os-page .explorer.js-on pre:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+    .js .os-page .explorer.js-on .preview-body .pv-cap,.js .os-page .explorer.js-on .pv-cap{font-family:var(--mono);font-size:.75rem;color:rgba(20,39,75,.75)}
+    .js .os-page .explorer.js-on .pv-fallback{font-size:.9rem;line-height:1.5;color:var(--navy)}
+    .js .os-page .explorer.js-on .preview-body .open-paper{display:inline-flex;align-items:center;min-height:36px;margin-top:.45rem;border:1px solid var(--navy);border-radius:0;background:var(--ivory);color:var(--navy);font:700 .82rem var(--mono);padding:.25rem .6rem;text-decoration:none;box-shadow:var(--raised)}
+    .js .os-page .explorer.js-on .preview-body .open-paper:hover{background:var(--mint)}
+    .js .os-page .explorer.js-on .preview-body .open-paper:active{box-shadow:var(--inset)}
+    .js .os-page .explorer.js-on .statusbar{background:var(--mint);border-top:1px solid var(--navy);padding:.3rem .6rem;font-family:var(--mono);font-size:.78rem;color:var(--navy)}
+  }
 </style>

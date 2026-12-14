@@ -1,5 +1,6 @@
 ---
 import '../styles/base.css';
+import '../styles/os.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
@@ -29,6 +30,12 @@ const canonical = `${siteUrl}${lang === 'en' ? enPath : plPath}`;
 // Only use an OG/Twitter image when the page supplies one. No unrelated
 // default screenshot: pages without `image` get no og:image at all.
 const ogImage = image ? new URL(image, Astro.url).href : undefined;
+const osHomeHref = lang === 'en' ? '/en/#desktop' : '/#desktop';
+const isHome = defaultPath === '/' && !noindex;
+const pl = lang === 'pl';
+const windowTitle = title.split(' | ')[0];
+const maximize = pl ? 'Maksymalizuj okno' : 'Maximize window';
+const restore = pl ? 'Przywróć okno' : 'Restore window';
 ---
 
 <!DOCTYPE html>
@@ -73,7 +80,37 @@ const ogImage = image ? new URL(image, Astro.url).href : undefined;
     {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://personal.koperski.tech; connect-src 'self' https://personal.koperski.tech;" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <link rel="preload" as="image" href="/crt.webp" media="(min-width:1024px) and (hover:hover) and (pointer:fine)"/>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (['#desktop','#zoom-out'].includes(location.hash) && /^\/(en\/?)?$/.test(location.pathname)) {
+        document.documentElement.classList.add('opening-os');
+      }
+    </script>
+    <script>
+      import { lightBezel } from '../bezel';
+      import { navigation } from '../navigation';
+      const capable = matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine)');
+      navigation(capable);
+      lightBezel(capable);
+      async function enhance() {
+        if (!capable.matches || !document.querySelector('.desk')) return;
+        capable.removeEventListener('change', enhance);
+        try {
+          const { mount } = await import('../desk');
+          await mount(capable);
+        } catch (error) {
+          console.warn('Using the illustrated desk.', error);
+        } finally {
+          if (location.hash==='#zoom-out') {
+            history.replaceState(null,'',location.pathname+location.search);
+            document.querySelector<HTMLDialogElement>('dialog[open]')?.close();
+          }
+        }
+      }
+      capable.addEventListener('change', enhance);
+      enhance();
+    </script>
 
     <!-- Structured Data (JSON-LD) -->
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
@@ -87,13 +124,45 @@ const ogImage = image ? new URL(image, Astro.url).href : undefined;
       ]
     })} />
   </head>
-  <body id="top">
+  <body id="top" class:list={{ 'os-page': !isHome }}>
+    <div class="screen-spill" aria-hidden="true"></div>
     <a href="#main-content" class="skip-link">{lang === 'pl' ? 'Przejdź do treści' : 'Skip to content'}</a>
     <Nav lang={lang} currentPath={noindex ? '/' : Astro.url.pathname}
       alternate={Astro.props.translated === false ? (lang==='pl'?'/en/blog/':'/blog/') : undefined} />
-    <main id="main-content" tabindex="-1">
-      <slot />
-    </main>
-    <Footer lang={lang} />
+    <div class="os-shell">
+      {!isHome && <div class="window-title">
+        <a href={osHomeHref} title={pl?'Zamknij okno':'Close window'} aria-label={pl?'Zamknij okno':'Close window'}>
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 2l10 10M12 2L2 12"/></svg>
+        </a>
+        <strong>{windowTitle}</strong>
+        <button type="button" title={maximize} aria-label={maximize} aria-pressed="false">
+          <svg width="15" height="14" viewBox="0 0 15 14" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="2" d="M1 1h13v12H1zM1 4h13"/></svg>
+        </button>
+      </div>}
+      <main id="main-content" tabindex="-1">
+        <slot />
+      </main>
+      <Footer lang={lang} />
+    </div>
+    {!isHome && <script is:inline define:vars={{ maximize, restore }}>
+      const bar = document.querySelector('.window-title');
+      const sizeButton = bar.querySelector('button');
+      function setSize(large) {
+        document.body.classList.toggle('maximized',large);
+        sizeButton.setAttribute('aria-pressed', String(large));
+        sizeButton.title = large ? restore : maximize;
+        sizeButton.setAttribute('aria-label', sizeButton.title);
+      }
+      function toggleSize() {
+        const large = !document.body.classList.contains('maximized');
+        setSize(large);
+        try { sessionStorage.setItem('os-maximized',String(large)); } catch {}
+      }
+      try { setSize(sessionStorage.getItem('os-maximized')==='true'); } catch {}
+      sizeButton.addEventListener('click', toggleSize);
+      bar.addEventListener('dblclick', event => {
+        if (!event.target.closest('button,a')) toggleSize();
+      });
+    </script>}
   </body>
 </html>
