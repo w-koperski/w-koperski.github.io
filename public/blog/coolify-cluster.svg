@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="624" viewBox="0 0 720 624" fill="#14274b">
+  <title>Coolify · ARM64 + AMD64</title>
+  <defs>
+    <g id="node" stroke="#14274b" stroke-width="2.5">
+      <path d="M40 0h36"/>
+      <circle cx="40" r="6" fill="#a8e5c4"/>
+      <rect x="76" y="-44" width="616" height="88" rx="4" fill="white"/>
+      <path d="M354-44v88"/>
+    </g>
+  </defs>
+  <rect width="720" height="624" fill="#f6f3df"/>
+  <path d="M40 68v478" stroke="#14274b" stroke-width="3"/>
+  <rect x="16" y="16" width="676" height="54" rx="4" fill="#a8e5c4" stroke="#14274b" stroke-width="2.5"/>
+  <g stroke="#14274b" stroke-width="3" fill="white">
+    <path d="M40 33 60 51H40Z" fill="none"/>
+    <circle cx="40" cy="33" r="5"/><circle cx="60" cy="51" r="5"/><circle cx="40" cy="51" r="5"/>
+  </g>
+  <g font-family="monospace" font-size="27" font-weight="bold">
+    <text x="86" y="52">ZeroTier</text>
+    <use href="#node" y="130"/><use href="#node" y="234"/>
+    <use href="#node" y="338"/><use href="#node" y="442"/><use href="#node" y="546"/>
+    <text x="94" y="125">node-arm-1</text><text x="94" y="229">node-arm-2</text>
+    <text x="94" y="333">node-micro-1</text><text x="94" y="437">node-micro-2</text><text x="94" y="541">node-micro-3</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="23">
+    <g fill="#173e8d" font-size="20">
+      <text x="94" y="156">ARM64 · 4 vCPU · ~24 GB</text><text x="94" y="260">ARM64 · 4 vCPU · ~24 GB</text>
+      <text x="94" y="364">AMD64 · ~1 GB</text><text x="94" y="468">AMD64 · ~1 GB</text><text x="94" y="572">AMD64 · ~1 GB</text>
+    </g>
+    <text x="376" y="124">Coolify · Grafana</text><text x="376" y="155">Syncthing · ZTNet</text>
+    <text x="376" y="228">OmniRoute · Onyx</text><text x="376" y="259">Firefly III · Alloy</text>
+    <path d="M374 348h190m-190 104h190" stroke="#ffe286" stroke-width="13"/>
+    <g font-weight="bold" font-size="29">
+      <text x="376" y="347">Vaultwarden</text><text x="376" y="451">Uptime Kuma</text>
+    </g>
+    <text x="376" y="554">Docker · Traefik</text>
+  </g>
+  <g fill="none" stroke="#14274b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="622" cy="338" r="12"/><path d="M634 338h30v10m-11-10v7"/>
+    <path d="M606 442h14l9-21 11 42 9-21h17"/>
+  </g>
+</svg>

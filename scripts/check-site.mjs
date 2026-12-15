@@ -8,6 +8,7 @@ assert.doesNotMatch(sitemap, /\/blog\/project-desk\//);
 let articleCount = 0;
 for (const prefix of ['', 'en/']) {
   const index = read(`${prefix}blog/`);
+  const indexLinks = [...index.matchAll(/<a href="(\/(?:en\/)?blog\/[^/"]+\/)" hreflang=/g)].map(match => match[1]);
   const routes = pages.map(page => prefix + page);
   const files=read(`${prefix}projects/`);
   for (const folder of readdirSync(`dist/${prefix}projects`, {withFileTypes:true})) {
@@ -18,7 +19,8 @@ for (const prefix of ['', 'en/']) {
     routes.push(path);
   }
   assert.ok(routes.includes(`${prefix}projects/sp23-redesign/`));
-  for(const slug of ['cheap-agency-grade-web-dev','redesigning-koperski-os']) {
+  const pairedPosts = ['a-five-node-coolify-cluster','cheap-agency-grade-web-dev','redesigning-koperski-os'];
+  for(const slug of pairedPosts) {
     const path=`${prefix}blog/${slug}/`;
     assert.ok(files.includes(`href="/${path}"`) && read(prefix).includes(`href="/${path}"`),path);
     const alternate=prefix ? `/blog/${slug}/` : `/en/blog/${slug}/`;
@@ -28,6 +30,9 @@ for (const prefix of ['', 'en/']) {
     if (!folder.isDirectory()) continue;
     const path = `${prefix}blog/${folder.name}/`;
     assert.ok(index.includes(`href="/${path}"`), `Missing blog entry: ${path}`);
+    const related = read(path).match(/<nav class="related"[^>]*>(.*?)<\/nav>/s)?.[1] ?? '';
+    assert.deepEqual([...related.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
+      indexLinks.filter(link => link !== `/${path}`).slice(0, 3), `Wrong related posts: ${path}`);
     assert.ok(read(path).includes('property="og:type" content="article"'), `Missing article metadata: ${path}`);
     routes.push(path);
     articleCount++;
