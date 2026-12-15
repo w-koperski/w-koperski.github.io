@@ -1,32 +1,29 @@
 ---
-import {getCollection} from 'astro:content';
-import {categories} from '../i18n/categories';
-interface Props {lang:'pl'|'en';root:string;heading:string;page:'skills'|'contact'|'about'}
-const {lang,root,heading,page}=Astro.props;
+interface Props {lang:'pl'|'en';heading:string;page:'skills'|'contact'|'about'}
+const {lang,heading,page}=Astro.props;
 const pl=lang==='pl';
-const projects=await getCollection('projects');
+const skills=[
+  {pl:'Języki',en:'Languages',items:['Python','Rust','C++','C#','PHP','JavaScript','CSS']},
+  {pl:'Web',en:'Web',items:['React','Vue 3','Laravel','ASP.NET Core','.NET','Tailwind CSS']},
+  {pl:'Narzędzia i biblioteki',en:'Tools & libraries',items:['Docker','CMake','Vite','NumPy','Pandas','scikit-learn','PyTorch','TensorFlow']},
+];
 const email='koperski.wojciech.06@gmail.com';
 const emailSaved=pl?'Adres skopiowany.':'Address copied.';
 ---
 <h1>{heading}</h1>
 {page==='skills' && <>
-  <p class="intro">{pl?'Wybierz technologię, żeby zobaczyć, gdzie jej używam.':'Choose a technology to see where I use it.'}</p>
-  <ul class="folders">{categories.map(c=>{
-    const matches=projects.filter(p=>p.data.category===c.slug);
-    const tools=[...new Set(matches.flatMap(p=>p.data.techStack))];
-    return <li><a class="folder" aria-label={`${c.name[lang]} (${matches.length})`} href={`${root}projects/?category=${c.slug}`}>
-      <span class="folder-tab"><strong>{c.name[lang]}</strong><span class="count">{pl?'Projekty':'Projects'}: {matches.length}</span></span>
-      <span class="folder-body"><span class="muted tools">{tools.join(', ')}</span><span class="folder-open" aria-hidden="true">→</span></span>
-    </a></li>
-  })}</ul>
+  <p class="intro">{pl?'Języki i narzędzia, z którymi pracowałem.':'Languages and tools I’ve worked with.'}</p>
+  <ul class="folders">{skills.map(g=><li class="folder">
+    <div class="folder-tab"><strong>{g[lang]}</strong></div>
+    <div class="folder-body"><ul class="tools" lang={lang}>{g.items.map(i=><li>{i}</li>)}</ul></div>
+  </li>)}</ul>
 </>}
 {page==='about' && <article class="postcard">
   <div class="card">
     <p class="greeting">{pl?'Cześć, tu Wojciech!':'Hi, I’m Wojciech!'}</p>
-    <p>{pl?'Piszę w Pythonie i Ruście, a aplikacje webowe tworzę w React i Vue. Lubię małe narzędzia, które rozwiązują konkretny problem. Na przykład Price Watcher sprawdza ceny produktów i daje znać, kiedy warto wrócić do sklepu.':'I write Python and Rust and build web apps with React and Vue. I like small tools that solve a specific problem. Price Watcher, for example, checks prices and tells me when it’s worth revisiting a shop.'}</p>
-    <p>{pl?'Żeby zrozumieć HTTP od środka, napisałem serwer w Ruście bez bibliotek zewnętrznych. Krok po kroku widać tam, co naprawdę dzieje się między klientem a serwerem.':'To understand HTTP from the inside, I wrote a server in Rust with no external crates. Step by step, you can see what really happens between client and server.'}</p>
+    <p>{pl?'Pracuję na pełny etat i jednocześnie studiuję. Po godzinach piszę w Pythonie i Ruście, a aplikacje webowe tworzę w React i Vue.':'I work full time while studying at university. In my spare time I write Python and Rust and build web apps with React and Vue.'}</p>
+    <p>{pl?'Lubię zaglądać pod maskę: od tego, jak przeglądarka wyświetla stronę, po to, jak system operacyjny zarządza pamięcią.':'I like looking under the hood, from how a browser draws a page to how an operating system manages memory.'}</p>
     <p class="sign">{pl?'Pozdrawiam z warsztatu,':'Greetings from the workshop,'}<br />Wojciech</p>
-    <p><a class="button" href={`${root}projects/http-server/`}>{pl?'Zobacz serwer HTTP':'See the HTTP server'} <span aria-hidden="true">↗</span></a></p>
   </div>
   <div class="stamp-zone" aria-hidden="true">
     <div class="stamp">WK<span class="stamp-sub">{pl?'Polska':'Poland'}</span></div>
@@ -36,7 +33,7 @@ const emailSaved=pl?'Adres skopiowany.':'Address copied.';
 {page==='contact' && <section class="postcard">
   <div class="card">
     <p class="greeting">{pl?'Dzień dobry,':'Hello,'}</p>
-    <p>{pl?'Masz pomysł na projekt albo szukasz kogoś do zespołu? Napisz do mnie.':'Have a project in mind or a role on your team? I’d love to hear about it.'}</p>
+    <p>{pl?'Masz pytanie albo szukasz kogoś do zespołu? Napisz do mnie.':'Have a question, or looking for someone to join your team? I’d love to hear about it.'}</p>
     <div class="email-row">
       <a class="email" href={`mailto:${email}`}>{email}</a>
       <button type="button" hidden class="button secondary copy" data-email={email} data-saved={emailSaved} data-error={pl?'Zaznacz adres i skopiuj go ręcznie.':'Select the address and copy it manually.'}>{pl?'Kopiuj adres':'Copy address'}</button>
@@ -64,17 +61,12 @@ const emailSaved=pl?'Adres skopiowany.':'Address copied.';
   .copy[hidden]{display:none}
   .intro{font-size:clamp(1.15rem,2vw,1.4rem);max-width:58ch;margin-bottom:2.2rem}
   .folders{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 1.5rem}
-  .folder{display:block;text-decoration:none;color:inherit;filter:drop-shadow(4px 5px 0 rgba(32,35,31,.16));transition:filter .18s}
-  .folder-tab{display:inline-flex;align-items:center;justify-content:space-between;gap:1rem;position:relative;z-index:1;margin-left:1rem;max-width:calc(100% - 1rem);background:var(--mint);border:1.5px solid var(--ink);border-bottom:none;border-radius:10px 14px 0 0;padding:.55rem 1.1rem;font-size:1.05rem}
+  .folder{display:block;color:inherit;filter:drop-shadow(4px 5px 0 rgba(32,35,31,.16))}
+  .folder-tab{display:inline-flex;align-items:center;position:relative;z-index:1;margin-left:1rem;max-width:calc(100% - 1rem);background:var(--mint);border:1.5px solid var(--ink);border-bottom:none;border-radius:10px 14px 0 0;padding:.55rem 1.1rem;font-size:1.05rem}
   .folder-tab strong{font-family:var(--display);font-weight:600}
-  .folder:hover .folder-tab,.folder:focus-visible .folder-tab{background:var(--butter)}
-  .folder:active .folder-tab{background:var(--ink);color:var(--paper)}
-  .folder:hover,.folder:focus-visible{filter:drop-shadow(6px 7px 0 rgba(32,35,31,.18))}
-  .folder-body{display:flex;align-items:flex-start;gap:1rem;background:#fff;border:1.5px solid var(--ink);border-radius:4px 14px 14px 14px;padding:1.15rem 1.3rem 1.3rem;min-height:104px}
-  .count{flex:none;font-family:var(--mono);font-size:.82rem;background:#fff;border:1px solid var(--ink);border-radius:100px;padding:.08rem .6rem}
-  .tools{line-height:1.6}
-  .folder-open{flex:none;margin-left:auto;font-family:var(--mono);font-size:1.15rem;color:var(--blue);transition:transform .18s}
-  .folder:hover .folder-open,.folder:focus-visible .folder-open{transform:translateX(3px)}
+  .folder-body{display:block;background:#fff;border:1.5px solid var(--ink);border-radius:4px 14px 14px 14px;padding:1.15rem 1.3rem 1.3rem}
+  .tools{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem;line-height:1.6}
+  .tools li{background:var(--paper);border:1.5px solid var(--ink);border-radius:100px;padding:.18rem .7rem;font-family:var(--mono);font-size:.9rem}
   .postcard{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:2rem;align-items:start;margin-top:1rem;background:#fffdf4;border:1.5px solid var(--ink);border-radius:6px;padding:clamp(1.25rem,4vw,2.6rem);box-shadow:6px 6px 0 var(--mint);position:relative}
   .postcard::after{content:'';position:absolute;top:0;bottom:0;left:63.8%;border-left:1.5px dashed #b9bcb1;pointer-events:none;border-top-left-radius:6px;border-bottom-left-radius:6px}
   .card{border-right:0;padding-right:1rem}

@@ -4,7 +4,9 @@ import {publishedPosts,postDate} from '../blog';
 interface Props { lang:'en'|'pl'; root:string; post?:CollectionEntry<'blog'> }
 const {lang,root,post}=Astro.props;
 const pl=lang==='pl';
-const posts=(await publishedPosts()).filter(item=>item.lang===lang);
+const allPosts=await publishedPosts();
+const localPosts=allPosts.filter(item=>item.lang===lang);
+const posts=localPosts.length ? localPosts : allPosts;
 const Content=post ? (await render(post)).Content : undefined;
 const related=post ? posts.filter(item=>item.entry.id!==post.id).slice(0,3) : [];
 const plural=new Intl.PluralRules(lang).select(posts.length);
@@ -38,14 +40,14 @@ const postLabel=pl ? (plural==='one'?'wpis':plural==='few'?'wpisy':'wpisów') : 
   </footer>
 </article> : <section>
   <h1>Blog</h1>
-  <p class="intro">{pl?'Notatki z budowania narzędzi, aplikacji i tej strony.':'Notes on building tools, apps and this website.'}</p>
+  <p class="intro">{pl?'O tym, jak powstał Koperski OS.':'Notes on building Koperski OS.'}</p>
   {posts.length>1 && <p class="count">{`${posts.length} ${postLabel}`}</p>}
-  {posts.length>0 && <ol>{posts.map(({path,entry:{data}})=><li>
-    <a href={`/${path}/`} aria-label={data.title}>
+  {posts.length>0 && <ol>{posts.map(({path,entry:{data},lang:postLang})=><li>
+    <a href={`/${path}/`} hreflang={postLang}>
       <time class="date-chip" datetime={data.date.toISOString()}>{postDate(data.date,lang)}</time>
-      <h2>{data.title}</h2>
-      <p>{data.description}</p>
-      <span class="read">{pl?'Czytaj wpis':'Read post'} <span aria-hidden="true">↗</span></span>
+      <h2 lang={postLang}>{data.title}</h2>
+      <p lang={postLang}>{data.description}</p>
+      <span class="read">{postLang!==lang ? (pl?'Czytaj po angielsku':'Read in Polish') : (pl?'Czytaj wpis':'Read post')} <span aria-hidden="true">↗</span></span>
     </a>
   </li>)}</ol>}
   {!posts.length && <p class="empty">{pl?'Nie ma jeszcze wpisów.':'No posts yet.'}</p>}

@@ -4,8 +4,8 @@ Each post is a Markdown file. In GitHub, choose **Add file → Create new file**
 
 ```md
 ---
-title: "What I learned from building a tiny HTTP server"
-description: "Why I started with one request at a time."
+title: "A note from my desk"
+description: "What I learned while designing this site."
 date: 2026-12-13
 draft: true
 ---
@@ -18,7 +18,7 @@ Write Markdown here. Use fenced code blocks with a language name for code.
 ```
 
 - Use lowercase letters, digits and hyphens in the filename. It sets the permanent URL, e.g. `/en/blog/my-first-post/`.
-- Translations are optional. Use the same filename in the other language to pair posts. Until then the language switch opens the other blog index.
+- Translations are optional. Use the same filename in the other language to pair posts. Until then the language switch opens the other blog index. When a language has no posts, its index and homepage show the other language’s entries with a language label.
 - Put images in `public/blog/` and use `![Description](/blog/filename.webp)`.
 - `draft: true` excludes the file from generated pages, including local previews. Remove that line or set it to `false` to preview and publish. Drafts committed to a public repository are still readable in Git. The date sorts posts; it does not schedule publishing.
 

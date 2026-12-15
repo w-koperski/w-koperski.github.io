@@ -17,11 +17,6 @@ export async function toTop() {
   });
 }
 
-export function dismissSample(panel:HTMLElement) {
-  return panel.animate([{opacity:1},{opacity:0,transform:'translateY(4px)'}],
-    {duration:still.matches?0:130,easing:'ease-out',fill:'forwards'});
-}
-
 export function navigation(desktop:MediaQueryList) {
   const shell=document.querySelector<HTMLElement>('.os-page .os-shell');
   let busy=false;

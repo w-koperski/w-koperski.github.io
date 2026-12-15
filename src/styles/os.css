@@ -41,7 +41,6 @@
     --inset:inset 2px 2px #858d89,inset -2px -2px #fff;
     --menu-top:calc(7vh + 14px);
     --title-top:calc(var(--menu-top) + 46px);
-    --preview-top:calc(var(--title-top) + 36px + .75rem);
     color:var(--ink);font-family:Tahoma,Arial,sans-serif;
     background:radial-gradient(#a8e5c43b 1px,transparent 1px) 0 0/4px 4px fixed,var(--ink);
     padding:var(--menu-top) calc(7vw + 20px) calc(7vh + 24px);
@@ -75,7 +74,7 @@
   .js .os-page .brand img{width:26px}
   .js .os-page .site-nav--desktop{flex:1}
   .js .os-page .nav-list{gap:2px;justify-content:start}
-  .js .os-page .nav-list>li:nth-child(6){margin-left:auto}
+  .js .os-page .nav-list>li:nth-child(5){margin-left:auto}
   .js .os-page .site-header a{min-height:36px;border:0;border-radius:0;color:var(--ink);background:none}
   .js .os-page .nav-list a{padding:0 clamp(6px,.8vw,16px);font:700 .93rem var(--mono);gap:.4rem}
   .js .os-page .nav-list a:is([aria-current],:hover,:focus-visible){background:var(--ink);color:var(--mint);text-decoration:none}
@@ -104,7 +103,6 @@
   .js .os-page .site-footer__inner{border-top:1px solid;background:var(--paper);max-width:none;padding:2px 14px;font:.8rem var(--mono);box-shadow:var(--raised)}
   .js .os-page .site-footer a{min-height:32px}
   .js .os-page .os-nav-item {display:list-item}
-  .js .os-page .explorer.js-on .preview {max-height:calc(93dvh - var(--preview-top) - 1rem);overflow:auto;scrollbar-width:none}
   @media(max-width:1250px){
     .js .os-page .site-header__inner{gap:4px}
     .js .os-page .brand,.js .os-page .nav-list a{font-size:.82rem;padding-inline:5px}
@@ -115,8 +113,8 @@
 @media screen {
   /* Shared controls and documents on both screen sizes. */
   .js {
-  .os-page .os-shell .content:not([data-app-view=projects]) :is(h1,h2,h3){font-family:var(--mono);letter-spacing:-.045em;font-weight:700;line-height:1.2}
-  .os-page .os-shell .content:not([data-app-view=projects]) h1{font-size:clamp(1.6rem,2.6vw,2.35rem)}
+  .os-page .os-shell .content :is(h1,h2,h3){font-family:var(--mono);letter-spacing:-.045em;font-weight:700;line-height:1.2}
+  .os-page .os-shell .content h1{font-size:clamp(1.6rem,2.6vw,2.35rem)}
   .os-page .os-shell .content h2{font-size:1.4rem}
   .os-page .os-shell .content .button,.os-page .os-shell .content .back{
     font:700 .92rem var(--mono);color:var(--ink);background:var(--paper);border:1px solid;
@@ -126,11 +124,10 @@
   .os-page .os-shell .content :is(.button,.back):hover{background:var(--mint)}
   .os-page .os-shell .content :is(.button,.back):active{box-shadow:var(--inset)}
   .os-page .os-shell .content :is(.button,.back):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-  .os-page .os-shell .content :is(.folder-tab,.folder-body,.count,.tab,.tick,.shot,.excerpt,.lang,.date-chip,.stack>*,.sib-body,.side){border-radius:0;transform:none}
-  .os-page .os-shell .content :is(.shot,.excerpt,.folder-body){box-shadow:2px 2px var(--ink)}
-  .os-page .os-shell .content :is(.shot-bar,.excerpt summary,.folder-tab){font:700 .96rem var(--mono);background:var(--mint);box-shadow:var(--raised)}
+  .os-page .os-shell .content :is(.folder-tab,.folder-body,.date-chip){border-radius:0;transform:none}
+  .os-page .os-shell .content .folder-body{box-shadow:2px 2px var(--ink)}
+  .os-page .os-shell .content .folder-tab{font:700 .96rem var(--mono);background:var(--mint);box-shadow:var(--raised)}
   .os-page .os-shell .content .folder{filter:none}
-  .os-page .os-shell .folder:hover .folder-tab{background:var(--butter)}
   .os-page .os-shell .content .intro{font-size:1.08rem;line-height:1.55}
   .os-page .os-shell .content :is(.postcard,ol li>a:has(.date-chip)){
     background:white;border:1px solid var(--ink);border-radius:0;box-shadow:var(--inset),0 0 0 5px var(--paper),0 0 0 6px var(--ink);
@@ -170,10 +167,10 @@
   .js .home .desk .intro p{font-size:1.04rem}
   .js .home .desk{gap:5rem;padding-block:1.5rem 3rem}
   .js .home .desk::before,.js .home .desk::after{display:none}
-  .js .home .shelf :is(.tab,.folder,.front,.paper),.js .home .journal .latest{border-radius:0}
+  .js .home .journal .latest{border-radius:0}
   .js .home :is(h2,h3){font-family:var(--mono)}
   .js body.os-page{
-    --display:var(--mono);--preview-top:120px;
+    --display:var(--mono);
     background:radial-gradient(#a8e5c439 1px,transparent 1px) 0 0/4px 4px,var(--ink);
     padding:6px 6px max(10px,env(safe-area-inset-bottom));
   }
@@ -189,15 +186,6 @@
   .js .os-page .site-footer__inner{padding:12px;background:var(--paper);font: .85rem var(--mono)}
   .js .os-page .content .button{min-height:44px}
   .js .os-page .site-footer a{min-height:44px}
-  .js .os-page .content .explorer{border:0;box-shadow:none;background:none;--ink:#14274b;--moss:var(--mint)}
-  .js .os-page .explorer .winbar{display:none}
-  .js .os-page .explorer :is(.head,.browser){padding-inline:0}
-  .js .os-page .explorer form:not([hidden]){margin-inline:0;border-radius:0;background:var(--paper)}
-  .js .os-page .explorer :is(input,select){min-height:44px;font-size:1rem;border-radius:0}
-  .js .os-page .explorer .pv-btn{color:var(--blue)}
-  .js .os-page .preview-meta{font:700 .88rem/1.5 var(--mono);padding:.5rem;background:var(--mint);margin-bottom:.65rem;overflow-wrap:anywhere}
-  .js .os-page .explorer .head h1{font-size:1.75rem}
-  .js .os-page .explorer .pv-inline .open-paper{display:inline-flex;align-items:center;min-height:44px}
   @media(min-width:851px){
     .js .home .desk{gap:1.25rem}
     .js .home .desk .intro h1{font-size:8vw}

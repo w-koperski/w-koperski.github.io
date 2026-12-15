@@ -1,7 +1,7 @@
 .workstation {display:none}
 /* Unpowered glass stays in the opening, including while WebGL loads. */
 .js .computer>.screen{background:radial-gradient(ellipse at 38% 30%,#303438,#101214 90%);box-shadow:inset 0 0 1.5rem #0009}
-.js .computer>.screen>*,.js .computer .hint{visibility:hidden}
+.js .computer>.screen>*{visibility:hidden}
 .js .computer>.screen::after{background:linear-gradient(120deg,#ffffff16,transparent 42%)}
 .js .computer>.screen{cursor:zoom-in}
 @media (min-width:1024px) and (hover:hover) and (pointer:fine) {
@@ -25,11 +25,11 @@
     border-radius:0;box-shadow:inset 2px 2px white,inset -2px -2px #989e94,2px 2px #14274b;
   }
   .live .intro .button{background:#a8e5c4;box-shadow:inset 2px 2px #d9ffed,inset -2px -2px #70af93,2px 2px #14274b}
-  .live .intro .bio,.home .shelf header a,.home .journal header a{font:700 .96rem var(--mono);color:#14274b}
-  .home .shelf h2,.home .journal h2{color:#14274b;font:700 clamp(1.7rem,3vw,2.4rem) var(--mono)}
-  .home .shelf :is(.tab,.folder,.front,.paper),.home .journal .latest{border-radius:0}
-  .home .shelf .front h3,.home .journal .snippet h3{font-family:var(--mono);color:#14274b}
-  body:has(.viewing) :is(.site-header,.actions,.shelf,.journal,.site-footer){opacity:var(--surroundings)}
+  .live .intro .bio,.home .journal header a{font:700 .96rem var(--mono);color:#14274b}
+  .home .journal h2{color:#14274b;font:700 clamp(1.7rem,3vw,2.4rem) var(--mono)}
+  .home .journal .latest{border-radius:0}
+  .home .journal .snippet h3{font-family:var(--mono);color:#14274b}
+  body:has(.viewing) :is(.site-header,.actions,.journal,.site-footer){opacity:var(--surroundings)}
   .live .intro {position:relative;z-index:1;pointer-events:none;padding-block:2rem}
   .live .intro a {pointer-events:auto}
   .live .intro p {padding-right:1.75rem}
@@ -42,7 +42,7 @@
     width:calc(100% + min(8vw, (100vw - 100% - var(--cut))/2));margin:0;max-width:none;container-type:normal;justify-self:start;
     height:clamp(540px,min(53vw,82svh),850px);
   }
-  .live .computer :is(picture,.hint){display:none}
+  .live .computer picture{display:none}
   @media(max-height:650px){
     .desk.live .computer{height:max(360px,calc(100svh - 88px));align-self:start}
     .live .intro{padding-block:.75rem}

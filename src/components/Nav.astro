@@ -11,7 +11,6 @@ const { lang, currentPath } = Astro.props;
 const translatePath = useTranslatedPath(lang);
 
 const navLinks = [
-  { key: 'nav.projects' as const, href: '/projects' },
   { key: 'nav.skills' as const, href: '/skills' },
   { key: 'nav.blog' as const, href: '/blog' },
   { key: 'nav.about' as const, href: '/about' },
@@ -24,8 +23,7 @@ function isActive(linkHref: string): boolean {
 }
 
 // Locale switch target (path only at render). On click the inline script
-// re-appends the *current* URL search + hash, because filters mutate
-// the URL after the page was rendered (e.g. /projects?tech=React#list).
+// re-appends the *current* URL search + hash.
 const targetLang = lang === 'pl' ? 'en' : 'pl';
 const langSwitchHref = Astro.props.alternate ??
   (lang === 'pl' ? `/en${currentPath}` : currentPath.replace(/^\/en/, '') || '/');
@@ -163,8 +161,7 @@ const osLabels = {
         else openMenu();
       });
 
-      // Locale links: preserve the URL as it is at click time (search can
-      // change after render, e.g. project filters) plus the hash.
+      // Locale links: preserve the URL as it is at click time plus the hash.
       // Full page loads only: plain navigation, no client router.
       document.querySelectorAll('.locale-switch').forEach(function (link) {
         link.addEventListener('click', function (e) {

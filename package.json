@@ -9,8 +9,7 @@
     "check:site": "node scripts/check-site.mjs",
     "check:reader": "node scripts/check-reader.mjs",
     "preview": "astro preview",
-    "astro": "astro",
-    "capture:screenshots": "tsx scripts/capture-screenshots.ts"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.9",
