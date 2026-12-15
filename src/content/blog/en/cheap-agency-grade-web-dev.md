@@ -46,7 +46,7 @@ Here’s my side of the ledger:
 For SP23 alone, OpenCode recorded about **2.91 million input tokens, 197,000 output tokens and 37.44 million tokens read from cache**. I keep those counters separate. None of them tells me how much useful code I got.
 
 <figure>
-  <a href="/sp23/omniroute-analytics.png"><img src="/sp23/omniroute-analytics.png" width="1008" height="701" loading="lazy" alt="OmniRoute, all projects: OpenCode Go handled 53.8% of tokens, OpenAI Codex 38.6% and NVIDIA NIM 7.6%. Of 57.3 million input tokens, 46.6 million came from cache and 10.7 million didn’t. Output: 463,600 tokens."></a>
+  <a href="/sp23/omniroute-analytics.png"><img src="/sp23/omniroute-analytics.png" width="1008" height="701" alt="OmniRoute, all keys on the account: OpenCode Go handled 53.8% of tokens, OpenAI Codex 38.6% and NVIDIA NIM 7.6%. Of 57.3 million input tokens, 46.6 million came from cache and 10.7 million didn’t. Output: 463,600 tokens."></a>
   <figcaption>OmniRoute, 14 December, 18:00–20:15 CET. This is the whole account, split by provider. A model can reread a whole stylesheet from cache to give me one line of CSS.</figcaption>
 </figure>
 

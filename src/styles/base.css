@@ -36,8 +36,8 @@ code,pre,kbd{font-family:var(--mono)}
 .site-header .nav-link:is(:hover,[aria-current]),.site-footer a:hover{color:var(--blue);text-decoration:underline;text-decoration-thickness:2px}
 .site-header .lang-switch{border:1px solid #b4b6b0;padding:0 1rem;border-radius:2rem;font-size:.9rem}
 .site-header .lang-switch:hover{background:white}
-.site-header .nav-link[href$="contact"]{background:var(--ink);color:white;border-radius:2rem;padding:0 1.35rem}
-.site-header .nav-link[href$="contact"]:is(:hover,[aria-current]){background:var(--blue);color:white;text-decoration:none}
+.site-header .nav-link[href$="/contact/"]{background:var(--ink);color:white;border-radius:2rem;padding:0 1.35rem}
+.site-header .nav-link[href$="/contact/"]:is(:hover,[aria-current]){background:var(--blue);color:white;text-decoration:none}
 .brand img{transition:transform .18s}.brand:hover img{transform:rotate(-8deg)}
 .nav-toggle,.mobile-menu{display:none}
 .site-footer__inner{border-top:1px solid #cccdc7;padding-block:1.7rem;flex-wrap:wrap;font-size:.94rem;row-gap:.6rem}

@@ -45,7 +45,7 @@ A tak wygląda mój rachunek:
 Przy samej SP23 OpenCode odnotował około **2,91 mln tokenów wejściowych, 197 tys. tokenów wyjściowych i 37,44 mln tokenów odczytanych z pamięci podręcznej**. Te trzy liczniki traktuję osobno. Żaden nie mówi mi, ile przydatnego kodu dostałem.
 
 <figure>
-  <a href="/sp23/omniroute-analytics.png"><img src="/sp23/omniroute-analytics.png" width="1008" height="701" loading="lazy" alt="OmniRoute, wszystkie projekty. Udział w ruchu liczonym w tokenach: OpenCode Go 53,8%, OpenAI Codex 38,6%, NVIDIA NIM 7,6%. Z 57,3 mln tokenów wejściowych 46,6 mln pochodziło z pamięci podręcznej, a 10,7 mln spoza niej. Na wyjściu: 463,6 tys. tokenów."></a>
+  <a href="/sp23/omniroute-analytics.png"><img src="/sp23/omniroute-analytics.png" width="1008" height="701" alt="OmniRoute, wszystkie klucze na koncie. Udział w ruchu liczonym w tokenach: OpenCode Go 53,8%, OpenAI Codex 38,6%, NVIDIA NIM 7,6%. Z 57,3 mln tokenów wejściowych 46,6 mln pochodziło z pamięci podręcznej, a 10,7 mln spoza niej. Na wyjściu: 463,6 tys. tokenów."></a>
   <figcaption>OmniRoute, 14 grudnia, 18:00–20:15 czasu polskiego. Tu widać całe konto z podziałem na dostawców. Model potrafi po raz kolejny wczytać z pamięci podręcznej cały arkusz stylów, żeby oddać mi jedną linijkę CSS-u.</figcaption>
 </figure>
 
