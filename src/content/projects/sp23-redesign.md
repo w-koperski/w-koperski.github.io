@@ -22,7 +22,7 @@ I built this **independent pro bono concept** on local staging. I haven’t show
 
 The name **Szkoła Podstawowa nr 23 im. Jana Brzechwy w Rudzie Śląskiej** gave me my design brief. How much of a Polish children’s book could I fit into a school website before it got in the way of looking up lunch?
 
-![The SP23 prototype: school name in navy serif type, the illustrated façade, a duck carrying a blue comma and a row of shortcuts.](/sp23/sp23-masthead.webp)
+![The SP23 prototype: school name in navy serif type, the illustrated façade, a duck with an enormous blue comma beside her beak and a row of shortcuts.](/sp23/sp23-masthead.webp)
 
 ## 1. Two reasons to open the website
 
@@ -40,7 +40,7 @@ I asked OpenCode for more Brzechwa and easier editing instead. For the prototype
 
 ## 2. Turning a poet’s name into an illustration brief
 
-The revised plan was called *Brzechwa na Bykowinie*. The first drawing would show the real building, with a duck running off with a punctuation mark. A nod to *Kaczka Dziwaczka*, she got one red sneaker and a large blue comma. Those were our additions. I wanted something a child could spot again on a different page.
+The revised plan was called *Brzechwa na Bykowinie*. I wanted the real building and a character a child could spot again on another page. The duck in one red sneaker was a nod to Brzechwa’s poem *Kaczka Dziwaczka*. The image model volunteered the enormous blue comma beside her on the concept sheet. For a primary school named after a poet, it seemed a shame to erase it.
 
 The casting changed as the plan got more specific. The vegetables from *Na straganie* were originally arguing in the library margin. The hippo was peering into the anniversary album. Once I had the school illustration, the vegetables moved to the canteen and *Hipopotam* put on tiny glasses and took a book to the library. Much easier to remember which page you’re on. We considered a portrait of the patron, a set of school supplies and even 3D. Four source images were enough.
 
@@ -86,7 +86,7 @@ Separating white feathers from white paper was the hard part. The first flood fi
 
 The hippo’s glasses and book pages also lost their whites. Meanwhile the vegetable drawing had arrived on slightly cream paper despite the explicit white-background request. Treating every pale pixel the same ate into the light root vegetable. Sampling the local paper colour and separating the outside from enclosed whites worked better. A later rule intended to fix gaps among the leaves also selected a large area inside the hippo. That was a good point to stop insisting on one mask for both drawings.
 
-The six poses plus the comma-carrying duck cut from the school image made seven. Along with two versions each of the façade, hippo and vegetables, and the paper tile, that’s 14 WebPs in `assets/web/`, copied into `theme/sp23/art/`. The page doesn’t download the whole set. The school image has 840w and 1800w `srcset` candidates, about 85 KB and 374 KB respectively, with high fetch priority. The library uses the 600-pixel hippo; the canteen uses the 800-pixel vegetables.
+The six poses plus the duck I cut from the school image, comma and all, made seven. Along with two versions each of the façade, hippo and vegetables, and the paper tile, that’s 14 WebPs in `assets/web/`, copied into `theme/sp23/art/`. The page doesn’t download the whole set. The school image has 840w and 1800w `srcset` candidates, about 85 KB and 374 KB respectively, with high fetch priority. The library uses the 600-pixel hippo; the canteen uses the 800-pixel vegetables.
 
 ### The migration failed twice in two different places
 

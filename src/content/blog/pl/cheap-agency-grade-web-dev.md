@@ -19,7 +19,9 @@ To był mój własny **eksperyment projektowy pro bono**. Sam spisałem założe
 
 Jeszcze tego samego wieczoru miałem działający prototyp na lokalnej instalacji testowej WordPressa. Był już ilustrowany motyw, archiwum aktualności i polskojęzyczny panel dla pracowników szkoły. Do sprawdzenia, jak przebiega publikacja, użyłem dwóch kont: nauczyciela i redaktora. W wersji do portfolio zamieściłem fikcyjne wiadomości i ilustracje zamiast prawdziwych zdjęć uczniów. Taki zakres prac tu wyceniam.
 
-![Ilustrowany nagłówek strony SP23 z rzeczywistym budynkiem szkoły, kaczką niosącą przecinek i czterema przydatnymi skrótami.](/sp23/sp23-masthead.webp)
+![Ilustrowany nagłówek strony SP23: budynek szkoły, cztery skróty i kaczka. Tuż przy jej dziobie wisi niebieski przecinek prawie tak duży jak ona sama.](/sp23/sp23-masthead.webp)
+
+Na arkuszu ze szkicami model z własnej inicjatywy dorysował kaczce wielki niebieski przecinek. W podstawówce imienia Jana Brzechwy jakoś żal mi było poprawiać interpunkcję.
 
 ## Ile kosztuje drugie podejście
 
@@ -36,11 +38,16 @@ Pierwszy pakiet i seria ilustracji kosztują razem **12 700 zł netto**. To orie
 A tak wygląda mój rachunek:
 
 - **Planowanie i integracja:** `gpt-6.3-astra` z wysokim poziomem rozumowania w OpenCode, w ramach dwóch subskrypcji ChatGPT Plus. Według [amerykańskiego cennika](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus) każda kosztuje 20 dolarów, czyli razem **40 dolarów miesięcznie**. Przypisanie kosztu całego miesiąca do jednego popołudnia byłoby kreatywną księgowością.
-- **Wykonanie:** chciałem skorzystać z `muse-ember-1.1` z maksymalnym poziomem rozumowania w bezpłatnym wariancie OpenCode Go. Z logów projektu wynika, że przy dużej części prac korzystałem z bezpłatnego dostępu do Muse, ale przy tych zleceniach widnieje ustawienie `default`. Za poszczególne zadania nie płaciłem dodatkowo.
+- **Wykonanie:** chciałem skorzystać z `muse-ember-1.1` z maksymalnym poziomem rozumowania w bezpłatnym wariancie OpenCode Go. Logi projektu potwierdzają, że dużą część prac wykonał Muse w bezpłatnym wariancie, ale przy tych zleceniach widnieje domyślny poziom rozumowania (`default`). Za poszczególne zadania nie płaciłem dodatkowo.
 - **Ilustracje:** w przeglądarkowej wersji Gemini korzystałem z `gemini-4-neon` z najwyższym poziomem rozumowania oraz z `Nano Banana 3`. Gotowe pliki PNG przeniosłem do projektu. Mam plan Google AI Pro ze zniżką studencką, więc nie płaciłem osobno za każdy obrazek.
 - **Robocizna:** mój wolny czas. Nie włączałem stopera. Prototyp działa tylko w środowisku testowym, więc w rachunku nie ma kosztów hostingu produkcyjnego ani obsługi strony.
 
-Podliczyłem tylko prace nad SP23, a nie całe zużycie na moim koncie OmniRoute. OpenCode odnotował około **2,91 mln tokenów wejściowych, 197 tys. tokenów wyjściowych i 37,44 mln tokenów odczytanych z pamięci podręcznej**. Te trzy liczniki traktuję osobno. Wielokrotne wczytywanie tego samego kontekstu generuje spory ruch, ale z jego wielkości nie dowiem się, ile mam zapłacić ani ile przydatnego kodu dostałem.
+Przy samej SP23 OpenCode odnotował około **2,91 mln tokenów wejściowych, 197 tys. tokenów wyjściowych i 37,44 mln tokenów odczytanych z pamięci podręcznej**. Te trzy liczniki traktuję osobno. Żaden nie mówi mi, ile przydatnego kodu dostałem.
+
+<figure>
+  <a href="/sp23/omniroute-analytics.png"><img src="/sp23/omniroute-analytics.png" width="1008" height="701" loading="lazy" alt="OmniRoute, wszystkie projekty. Udział w ruchu liczonym w tokenach: OpenCode Go 53,8%, OpenAI Codex 38,6%, NVIDIA NIM 7,6%. Z 57,3 mln tokenów wejściowych 46,6 mln pochodziło z pamięci podręcznej, a 10,7 mln spoza niej. Na wyjściu: 463,6 tys. tokenów."></a>
+  <figcaption>OmniRoute, 14 grudnia, 18:00–20:15 czasu polskiego. Tu widać całe konto z podziałem na dostawców. Model potrafi po raz kolejny wczytać z pamięci podręcznej cały arkusz stylów, żeby oddać mi jedną linijkę CSS-u.</figcaption>
+</figure>
 
 Dla mnie zmienił się przede wszystkim koszt kolejnej próby. Mogłem poprosić o ponowne dopracowanie konturów piór na sześciu rysunkach, niezależny przegląd importera i test przy wyjątkowo kłopotliwej szerokości ekranu tabletu. Nie musiałem za każdym razem zamawiać kolejnej rundy prac. Zaczęło mi za to brakować czasu, żeby obejrzeć wyniki i zdecydować, co warto jeszcze raz poprawić.
 
@@ -62,7 +69,7 @@ Na telefonie rozłożyłem skróty na dwa rzędy. Wystarczy raz dotknąć kafelk
 
 ![Trzy zrzuty z wersji demonstracyjnej na telefonie o szerokości ekranu 390 pikseli: skróty na stronie głównej, zaczytany hipopotam w bibliotece i ilustrowana stołówka z przykładowym jadłospisem w formie tekstu.](/sp23/phone-sections.webp)
 
-Za drugim razem zacząłem od patrona szkoły, Jana Brzechwy. Chciałem, żeby strona wyglądała jak polska książka dla dzieci. Do dużych tytułów wybrałem Brygadę 1918, do dłuższych tekstów Source Sans 3. Do tego ciemny atrament, papier w ciepłym odcieniu i odrobina żółci oraz czerwieni. Najpierw wygenerowałem ilustrację szkoły. Gdy rysunek już mi się spodobał, dołączałem go jako wzór do **każdego** polecenia dotyczącego pozostałych ilustracji. Krój pisma, kolorystykę i styl ilustracji ustaliłem z OpenCode przed rozpoczęciem prac nad motywem. Kolory dopracowałem w przeglądarce.
+Za drugim razem zacząłem od patrona szkoły, Jana Brzechwy. Chciałem, żeby strona wyglądała jak polska książka dla dzieci. Do dużych tytułów wybrałem Brygadę 1918, do dłuższych tekstów Source Sans 3. Do tego ciemny atrament, papier w ciepłym odcieniu, odrobina żółtego i czerwieni. Najpierw wygenerowałem ilustrację szkoły. Gdy rysunek już mi się spodobał, dołączałem go jako wzór do **każdego** polecenia dotyczącego pozostałych ilustracji. Krój pisma, kolorystykę i styl ilustracji ustaliłem z OpenCode przed rozpoczęciem prac nad motywem. Kolory dopracowałem w przeglądarce.
 
 Najbardziej przydatna wskazówka, jakiej udzieliłem przy tworzeniu ilustracji, dotyczyła pustego miejsca. Z jednego arkusza musiałem wyciąć kaczkę w sześciu pozach. Wystarczy zostawić dość miejsca wokół każdej sylwetki, żeby ta sama kaczka mogła roznosić pocztę na stronie kontaktowej i z lupą w skrzydle szukać zaginionych stron.
 
@@ -70,7 +77,7 @@ Najbardziej przydatna wskazówka, jakiej udzieliłem przy tworzeniu ilustracji, 
 
 Budynek, kaczkę i niebo też zostawiłem na osobnych warstwach. Dzięki temu za pomocą CSS-u mogłem wysunąć słońce zza dachu, wpuścić w kadr papierowy samolot i narysować podkreślenie pod *nr 23*. Rysunek budynku ani drgnie.
 
-![Strona główna w wersji testowej w ruchu: nadlatuje papierowy samolot, wschodzi słońce, pojawia się czerwone podkreślenie, a na swoje miejsce drepcze kaczka z niebieskim przecinkiem.](/sp23/masthead-motion.gif)
+![Nadlatuje papierowy samolot, wschodzi słońce, pod „nr 23” pojawia się czerwona kreska. Na swoje miejsce drepcze kaczka. Niebieski przecinek też.](/sp23/masthead-motion.gif)
 
 ## Co właściwie zleciłem agentom
 

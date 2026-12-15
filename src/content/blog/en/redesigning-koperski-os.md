@@ -65,7 +65,7 @@ One question came up in planning: should a shared link make you sit through the 
 
 That window also taught me where to check the agents’ work. GPT-6.3 Astra had split the launcher and the inner pages between two Muse Ember frontend agents. Sensible file boundaries. Unfortunately, the same menu bar was about 64 pixels tall on the launcher and 46 in an app. Every time I changed pages the computer appeared to flinch. I chose to reserve the CRT effect for power on and off. Both bars now measure 46 pixels on desktop, and `scripts/check-reader.mjs` compares their bounding boxes.
 
-The bit of the monitor I *did* want to change was the light on the plastic. On desktop, scroll back past that dark screenshot and watch the rim. `src/bezel.ts` averages 27 samples along each edge, using an 8 × 8 copy for local images. It saves the four colours between pages so the light doesn’t have to start from scratch every time you open a window.
+One thing I *did* want to change was the glow from the screen on the plastic rim. On desktop, scroll back past that dark screenshot and watch the rim. `src/bezel.ts` averages 27 samples along each edge, using an 8 × 8 copy for local images. It saves the four colours between pages so the light doesn’t have to start from scratch every time you open a window.
 
 ## One more button
 

@@ -20,7 +20,9 @@ This was my own **pro bono design experiment**. I wrote the brief myself, with *
 
 By that evening I had a working prototype on local WordPress staging, with an illustrated theme, a news archive and a Polish staff panel. I tested the publishing flow with two accounts playing teacher and editor. The portfolio version uses fictional stories and illustrations instead of real pupil photos. That’s the scope I’m pricing here.
 
-![SP23’s illustrated masthead with the actual school building, a duck carrying a comma and four practical shortcuts.](/sp23/sp23-masthead.webp)
+![SP23’s illustrated masthead: the school building, four shortcuts and a duck. A blue comma nearly her own size floats beside her beak.](/sp23/sp23-masthead.webp)
+
+On the concept sheet the image model put a giant blue comma next to the duck, unasked. I couldn’t quite bring myself to correct the punctuation at a Polish primary school named after the poet Jan Brzechwa.
 
 ## The price of doing it twice
 
@@ -37,11 +39,16 @@ Pair the first web package with the illustration series and you get **12,700 zł
 Here’s my side of the ledger:
 
 - **Planning and integration:** `gpt-6.3-astra` on high reasoning in OpenCode, via two ChatGPT Plus subscriptions. At [the US list price](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus) of $20 each, that’s **$40 a month** for both. Charging the full month to one afternoon would be creative accounting.
-- **Execution:** I wanted `muse-ember-1.1` at max reasoning on the OpenCode Go free tier. The project records confirm the free Muse route for much of the work, but show `default` for those delegated calls. The free route cost me no separate per-task fee.
+- **Execution:** I wanted `muse-ember-1.1` at max reasoning on the OpenCode Go free tier. The project records confirm the free Muse route for much of the work, but show `default` reasoning effort for those delegated calls. The free route cost me no separate per-task fee.
 - **Art:** I used `gemini-4-neon` at the highest reasoning setting and `Nano Banana 3` in the Gemini web UI, then brought the PNGs back into the project. I used my Google AI Pro plan with a student discount, so I didn’t pay separately for each image.
 - **Labour:** my own spare time. I didn’t run a stopwatch. The prototype stops at staging, so these numbers exclude production hosting and support.
 
-I counted only the SP23 work rather than my whole OmniRoute account. OpenCode recorded about **2.91 million input tokens, 197,000 output tokens and 37.44 million tokens read from cache**. I keep those counters separate. Repeated context is a lot of traffic; it isn’t a bill or a measure of how much useful code I got.
+For SP23 alone, OpenCode recorded about **2.91 million input tokens, 197,000 output tokens and 37.44 million tokens read from cache**. I keep those counters separate. None of them tells me how much useful code I got.
+
+<figure>
+  <a href="/sp23/omniroute-analytics.png"><img src="/sp23/omniroute-analytics.png" width="1008" height="701" loading="lazy" alt="OmniRoute, all projects: OpenCode Go handled 53.8% of tokens, OpenAI Codex 38.6% and NVIDIA NIM 7.6%. Of 57.3 million input tokens, 46.6 million came from cache and 10.7 million didn’t. Output: 463,600 tokens."></a>
+  <figcaption>OmniRoute, 14 December, 18:00–20:15 CET. This is the whole account, split by provider. A model can reread a whole stylesheet from cache to give me one line of CSS.</figcaption>
+</figure>
 
 What changed for me was the price of another attempt. I could ask for a second pass on six feather outlines, a separate review of the importer and a test at a particularly awkward tablet width without commissioning another round of work. My scarce resource became the time to look at the result and decide what deserved another pass.
 
@@ -71,7 +78,7 @@ The most useful art direction I gave was about empty space. I needed to separate
 
 I also kept the building, the duck and the sky separate. That let me raise the sun behind the roof, fly the paper plane in and draw the underline under *nr 23* using CSS. The drawing of the building stays put.
 
-![The staging homepage in motion: a paper plane flies in, the sun rises, a red underline appears and the duck waddles into place with a blue comma.](/sp23/masthead-motion.gif)
+![A paper plane flies in, the sun rises and a red line appears under “nr 23”. The duck waddles into place. The improbable blue comma comes too.](/sp23/masthead-motion.gif)
 
 ## What I actually delegated
 

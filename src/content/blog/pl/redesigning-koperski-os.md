@@ -64,7 +64,7 @@ Podczas planowania padło pytanie: czy po wejściu z udostępnionego linku trzeb
 
 To okno nauczyło mnie też, gdzie warto sprawdzać pracę agentów. GPT-6.3 Astra podzielił prace nad menu aplikacji i podstronami między dwóch agentów frontendowych Muse Ember. Podział plików był sensowny. Niestety ten sam pasek menu miał na pulpicie około 64 pikseli wysokości, a w aplikacji 46. Przy każdej zmianie strony komputer jakby się wzdrygał. Uznałem, że efekt kineskopu zostawię na moment włączania i wyłączania. Na komputerze oba paski mają teraz po 46 pikseli wysokości, a `scripts/check-reader.mjs` porównuje ich położenie i wymiary.
 
-Była też część monitora, która *miała* się zmieniać: światło odbite od plastiku. Jeśli czytasz na komputerze, przewiń stronę w górę, mijając ciemny zrzut ekranu, i patrz na ramkę. Skrypt `src/bezel.ts` uśrednia po 27 próbek koloru wzdłuż każdej krawędzi. W przypadku lokalnych obrazów korzysta z kopii o wymiarach 8 × 8 pikseli. Zapamiętuje cztery kolory przy przechodzeniu między stronami, żeby przy każdym otwarciu okna nie trzeba było ustawiać oświetlenia od zera.
+Jedno *miało* się zmieniać: światło ekranu odbijające się na plastikowej ramce. Jeśli czytasz na komputerze, przewiń stronę w górę, mijając ciemny zrzut ekranu, i patrz na ramkę. Skrypt `src/bezel.ts` uśrednia po 27 próbek koloru wzdłuż każdej krawędzi. W przypadku lokalnych obrazów korzysta z kopii o wymiarach 8 × 8 pikseli. Zapamiętuje cztery kolory przy przechodzeniu między stronami, żeby przy każdym otwarciu okna nie trzeba było ustawiać oświetlenia od zera.
 
 ## Jeszcze jeden przycisk
 
