@@ -40,7 +40,7 @@ I asked OpenCode for more Brzechwa and easier editing instead. For the prototype
 
 ## 2. Turning a poet’s name into an illustration brief
 
-The revised plan was called *Brzechwa na Bykowinie*. I wanted the real building and a character a child could spot again on another page. The duck in one red sneaker was a nod to Brzechwa’s poem *Kaczka Dziwaczka*. The image model volunteered the enormous blue comma beside her on the concept sheet. For a primary school named after a poet, it seemed a shame to erase it.
+The revised plan was called *Brzechwa na Bykowinie*. I wanted the real building and a character a child could spot again on another page. The duck in one red trainer was a nod to Brzechwa’s poem *Kaczka Dziwaczka*. The image model volunteered the enormous blue comma beside her on the concept sheet. For a primary school named after a poet, it seemed a shame to erase it.
 
 The casting changed as the plan got more specific. The vegetables from *Na straganie* were originally arguing in the library margin. The hippo was peering into the anniversary album. Once I had the school illustration, the vegetables moved to the canteen and *Hipopotam* put on tiny glasses and took a book to the library. Much easier to remember which page you’re on. We considered a portrait of the patron, a set of school supplies and even 3D. Four source images were enough.
 
@@ -52,7 +52,7 @@ I generated the illustrations myself in the Gemini web UI with `gemini-4-neon` a
 
 **The school**
 
-> Imagine the opening spread of a Polish picture book. Draw the façade from the reference in fine pen, keeping its proportions recognisable. Wash the windows in yellow and the roof in blue. Keep the sky empty so I can add it in code. Place a small white duck with a red trainer and a blue comma well clear of the walls. Leave the lettering to me.
+> Imagine the opening spread of a Polish picture book. Draw the façade from the reference in fine pen, keeping its proportions recognisable. Wash the windows in yellow and the roof in blue. Keep the sky empty so I can add it in code. Place a small white duck with a red trainer well clear of the walls. Leave the lettering to me.
 
 **The character sheet**
 

@@ -10,7 +10,7 @@ reading_time: "7 min"
 
 The first time my beautiful white duck appeared on a navy background, most of her head disappeared.
 
-![Two versions of the same duck in one red sneaker. On the left the background shows through her head; on the right her white feathers are intact.](/sp23/duck-cutout-comparison.jpg)
+![Two versions of the same duck in one red trainer. On the left the background shows through her head; on the right her white feathers are intact.](/sp23/duck-cutout-comparison.jpg)
 
 That picture is my answer to two questions about AI-assisted web development. Can I afford custom illustrations for a whole website now? Yes. Can I go to bed as soon as the agent says it saved six transparent WebPs? Apparently not.
 
