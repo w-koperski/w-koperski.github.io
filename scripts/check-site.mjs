@@ -19,7 +19,10 @@ for (const prefix of ['', 'en/']) {
   }
   assert.ok(routes.includes(`${prefix}projects/sp23-redesign/`));
   for(const slug of ['cheap-agency-grade-web-dev','redesigning-koperski-os']) {
-    assert.ok(files.includes(`href="/en/blog/${slug}/"`),slug);
+    const path=`${prefix}blog/${slug}/`;
+    assert.ok(files.includes(`href="/${path}"`) && read(prefix).includes(`href="/${path}"`),path);
+    const alternate=prefix ? `/blog/${slug}/` : `/en/blog/${slug}/`;
+    assert.ok(read(path).includes(`href="${alternate}"`), `Missing translation link: ${path}`);
   }
   for (const folder of readdirSync(`dist/${prefix}blog`, {withFileTypes:true})) {
     if (!folder.isDirectory()) continue;

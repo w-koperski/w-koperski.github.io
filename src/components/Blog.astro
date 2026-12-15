@@ -9,7 +9,8 @@ const localPosts=allPosts.filter(item=>item.lang===lang);
 const posts=localPosts.length ? localPosts : allPosts;
 const Content=post ? (await render(post)).Content : undefined;
 const project=post?.collection==='projects'?post.data:undefined;
-const related=project ? allPosts.filter(item=>item.slug===project.post && item.lang==='en') : posts.filter(item=>item.entry.id!==post?.id).slice(0,3);
+const projectPosts=project ? allPosts.filter(item=>item.slug===project.post) : [];
+const related=project ? projectPosts.filter(item=>item.lang===lang || projectPosts.length===1) : posts.filter(item=>item.entry.id!==post?.id).slice(0,3);
 const plural=new Intl.PluralRules(lang).select(posts.length);
 const postLabel=pl ? (plural==='one'?'wpis':plural==='few'?'wpisy':'wpisów') : (plural==='one'?'post':'posts');
 ---

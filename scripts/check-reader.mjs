@@ -33,7 +33,8 @@ try {
       await page.locator('.writing img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
       await page.locator('.related a').first().click();
-      await page.waitForURL('**/en/blog/cheap-agency-grade-web-dev/');
+      await page.waitForURL(`**${prefix}blog/cheap-agency-grade-web-dev/`);
+      assert.equal(new URL(page.url()).pathname,`${prefix}blog/cheap-agency-grade-web-dev/`);
       await page.goto(prefix);
       if (width >= 1024) {
         await page.waitForSelector('.live canvas.workstation');
