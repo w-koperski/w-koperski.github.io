@@ -1,63 +1,24 @@
 ---
 import Computer from './Computer.astro';
 import '../styles/desk.css';
-import {publishedPosts,postDate} from '../blog';
+import Files from './Files.astro';
 interface Props { lang:'en'|'pl'; root:string }
 const {lang,root}=Astro.props;
 const pl=lang==='pl';
-const posts=await publishedPosts();
-const latest=posts.find(post=>post.lang===lang) ?? posts[0];
 ---
 <section class="desk">
   <div class="intro">
     <h1>Wojciech<br/>Koperski<svg viewBox="0 0 295 26" aria-hidden="true"><path d="M4 20Q112 -3 289 10Q147 6 54 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></h1>
     <p>{pl?'Jestem programistą. Buduję aplikacje webowe, projektuję API i automatyzuję codzienne zadania w Pythonie i Ruście.':'I’m a software engineer. I build web apps, design APIs and automate everyday tasks with Python and Rust.'}</p>
     <div class="actions">
-      <a class="button" href={`${root}blog/`}>Blog <span aria-hidden="true">↗</span></a>
+      <a class="button" href={`${root}projects/`}>{pl?'Projekty':'Projects'} <span aria-hidden="true">↗</span></a>
       <a class="bio" href={`${root}about/`}>{pl?'O mnie':'About me'}</a>
     </div>
   </div>
   <Computer {lang} {root}/>
 </section>
-{latest && <section class="journal" aria-labelledby="journal-heading">
-  <header>
-    <h2 id="journal-heading">{pl?'Ostatnio na blogu':'From the blog'}</h2>
-    <a href={`${root}blog/`}>{pl?'Wszystkie wpisy':'All posts'}</a>
-  </header>
-  <article>
-    <a class="latest" href={`/${latest.path}/`} hreflang={latest.lang} aria-labelledby="post-title read-post">
-      <div class="notepaper" aria-hidden="true">
-        <svg viewBox="0 0 270 190" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M52 38l18-20 116 3 13 19-4 101-144-2zM52 38l147 2M52 121l144 2M145 131l34 .5"/>
-          <path d="M70 52q51-5 112 1l-1 54q-53 4-112-1zM112 66v13m27-13v13m-29 9q13 13 30 0"/>
-          <path d="M55 150l137 1 11 22-163-2zM61 157l123 1m-118 6 115 1M192 136q45-7 37 15m-9 3q8-10 18 2l1 14h-21z"/>
-          <path d="M35 41l-15-9m18-4-7-14m5 41-18 2m191 15q43 5 38-42m-30 36-9 6 8 7"/>
-        </svg>
-      </div>
-      <div class="snippet">
-        <time datetime={latest.entry.data.date.toISOString()}>{postDate(latest.entry.data.date,lang)}</time>
-        <h3 id="post-title" lang={latest.lang}>{latest.entry.data.title}</h3>
-        <p lang={latest.lang}>{latest.entry.data.description}</p>
-        <span id="read-post">{latest.lang!==lang ? (pl?'Czytaj po angielsku':'Read in Polish') : (pl?'Czytaj wpis':'Read post')} <span aria-hidden="true">↗</span></span>
-      </div>
-    </a>
-  </article>
-</section>}
+<Files {lang} {root} />
 <style>
-  .journal{margin-top:clamp(4rem,7vw,6.5rem)}
-  .journal header{justify-content:space-between;gap:.45rem 1rem;margin-bottom:2.2rem}
-  .latest{display:grid;grid-template-columns:32% minmax(0,1fr);background:#fff;border:1.6px solid;border-radius:12px;box-shadow:0 4px var(--ink);text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
-  .notepaper{display:grid;place-items:center;position:relative;background:linear-gradient(#bacbf470 1px,transparent 1px),linear-gradient(90deg,#bacbf470 1px,transparent 1px),#f1f5ff;background-size:20px 20px;color:var(--blue);border-right:1px dashed #7383ab;border-radius:11px 0 0 11px}
-  .notepaper:before{content:'';position:absolute;top:-.85rem;left:50%;width:6.5rem;height:1.8rem;transform:translateX(-50%) rotate(-5deg);background:#ffe286dc;clip-path:polygon(0 0,100% 0,98% 20%,100% 45%,98% 75%,100% 100%,0 100%,2% 73%,0 50%,2% 21%)}
-  .notepaper svg{width:82%;max-width:275px;transform:rotate(-5deg);transition:transform .28s}
-  .snippet{padding:clamp(1.35rem,3.2vw,2.7rem)}
-  time{display:inline-block;font:.84rem/1.4 var(--mono);padding:.18rem .55rem;background:var(--butter);border:1.5px solid var(--ink);border-radius:3px}
-  .snippet h3{display:block;font-size:clamp(1.65rem,3vw,2.6rem);margin:.75rem 0;text-wrap:balance;line-height:1.12}
-  .snippet p{max-width:58ch;line-height:1.6;font-size:1.06rem;color:#41463e;text-wrap:pretty}
-  #read-post{display:inline-flex;gap:.45rem;margin-top:1.15rem;font-weight:700;color:var(--blue)}
-  .latest:is(:hover,:focus-visible) .notepaper svg{transform:rotate(0) scale(1.06)}
-  .latest:is(:hover,:focus-visible) #read-post{text-decoration:underline}
-  @media(max-width:850px){.journal{max-width:560px;margin-inline:auto}.latest{grid-template-columns:1fr}.notepaper{border-right:none;border-bottom:1px dashed #7383ab;border-radius:11px 11px 0 0;padding:1rem}.notepaper svg{height:130px}}
   .desk{display:grid;grid-template-columns: .98fr 1.02fr;gap:4%;align-items:center;padding:clamp(3rem,6vw,5.75rem) 0 clamp(4.5rem,8vw,7.5rem);position:relative;isolation:isolate}
   .desk:before{content:'';position:absolute;inset:0 -1rem;z-index:-1;background:radial-gradient(#d2d3cc .85px,transparent 1px) center/20px 20px;mask-image:radial-gradient(ellipse at 75% 48%,black 10%,transparent 73%)}
   .desk:after{content:'';position:absolute;z-index:-1;inset:3% -2% 5% 47%;pointer-events:none;background:radial-gradient(ellipse at center,#fbfaf6 20%,#f9f8f3aa 48%,transparent 73%);backdrop-filter:blur(6px);mask-image:radial-gradient(ellipse,black 22%,transparent 72%)}
@@ -65,11 +26,11 @@ const latest=posts.find(post=>post.lang===lang) ?? posts[0];
   h1{font-size:clamp(4rem,8.35vw,7.65rem);letter-spacing:-.07em;line-height:.96;position:relative;width:fit-content}
   h1 svg{color:var(--blue);position:absolute;bottom:-.19em;left:0;width:92%;z-index:-1}
   .intro p{max-width:38ch;line-height:1.55;font-size:clamp(1.12rem,1.58vw,1.32rem);margin:2.45rem 0 1.8rem;letter-spacing:-.02em;color:#41463e;text-wrap:pretty}
-  .actions,.journal header{display:flex;align-items:center;gap:1.7rem;flex-wrap:wrap}.button span{font-size:1.25rem}.bio,.journal header a{color:var(--ink);font-weight:700;text-decoration-thickness:1.5px}
-  .journal header a,.bio{display:inline-flex;min-height:44px;align-items:center}
-  .journal header a:hover,.bio:hover{color:var(--blue)}
-  .journal header a:active,.bio:active{color:var(--ink)}
+  .actions{display:flex;align-items:center;gap:1.7rem;flex-wrap:wrap}.button span{font-size:1.25rem}.bio{color:var(--ink);font-weight:700;text-decoration-thickness:1.5px}
+  .bio{display:inline-flex;min-height:44px;align-items:center}
+  .bio:hover{color:var(--blue)}
+  .bio:active{color:var(--ink)}
   @media(max-width:850px){.desk{grid-template-columns:1fr;padding-block:2rem 7rem;gap:3.75rem}.intro{text-align:center}.intro p{margin:2rem auto 1.4rem}h1{margin:auto;font-size:clamp(3.6rem,15vw,6.2rem)}.actions{justify-content:center;gap:1.2rem}.desk:before{mask-image:linear-gradient(transparent 25%,black 65%,transparent)}}
-  @media(max-width:390px){.button{padding-inline:.95rem}.intro p{font-size:1rem}.actions{gap:.9rem}.snippet{padding:1.15rem}}
+  @media(max-width:390px){.button{padding-inline:.95rem}.intro p{font-size:1rem}.actions{gap:.9rem}}
   @media(max-width:340px){h1{font-size:clamp(2.9rem,14vw,3.6rem)}}
 </style>

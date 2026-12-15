@@ -1,33 +1,35 @@
 ---
 import {render, type CollectionEntry} from 'astro:content';
 import {publishedPosts,postDate} from '../blog';
-interface Props { lang:'en'|'pl'; root:string; post?:CollectionEntry<'blog'> }
+interface Props { lang:'en'|'pl'; root:string; post?:CollectionEntry<'blog'|'projects'> }
 const {lang,root,post}=Astro.props;
 const pl=lang==='pl';
 const allPosts=await publishedPosts();
 const localPosts=allPosts.filter(item=>item.lang===lang);
 const posts=localPosts.length ? localPosts : allPosts;
 const Content=post ? (await render(post)).Content : undefined;
-const related=post ? posts.filter(item=>item.entry.id!==post.id).slice(0,3) : [];
+const project=post?.collection==='projects'?post.data:undefined;
+const related=project ? allPosts.filter(item=>item.slug===project.post && item.lang==='en') : posts.filter(item=>item.entry.id!==post?.id).slice(0,3);
 const plural=new Intl.PluralRules(lang).select(posts.length);
 const postLabel=pl ? (plural==='one'?'wpis':plural==='few'?'wpisy':'wpisów') : (plural==='one'?'post':'posts');
 ---
 {post && Content ? <article>
-  <a class="back" href={`${root}blog/`}><span aria-hidden="true">←</span> {pl?'Wszystkie wpisy':'All posts'}</a>
-  <header>
+  <a class="back" href={`${root}${project?'projects':'blog'}/`}><span aria-hidden="true">←</span> {project?(pl?'Projekty':'Projects'):(pl?'Wszystkie wpisy':'All posts')}</a>
+  <header lang={project?'en':lang}>
     <p class="meta-row">
-      <time class="date-chip" datetime={post.data.date.toISOString()}>{postDate(post.data.date,lang)}</time>
+      {post.collection==='projects' ? <span class="date-chip">{post.data.year} · Technical case study</span> : <time class="date-chip" datetime={post.data.date.toISOString()}>{postDate(post.data.date,lang)}</time>}
       <span class="meta-author">Wojciech Koperski</span>
     </p>
     <h1>{post.data.title}</h1>
     <p class="lede">{post.data.description}</p>
+    {project && <><p class="intro">{project.role}<br/>{project.status}</p><ul class="stack">{project.stack.map(tool=><li>{tool}</li>)}</ul></>}
   </header>
-  <div class="writing"><Content /></div>
+  <div class="writing" lang={project?'en':lang}><Content /></div>
   {related.length>0 && <nav class="related" aria-label={pl?'Więcej wpisów':'More posts'}>
-    <h2>{pl?'Więcej wpisów':'More posts'}</h2>
-    <ul>{related.map(({path,entry:{data}})=><li><a href={`/${path}/`}>
+    <h2>{project?'Blog':pl?'Więcej wpisów':'More posts'}</h2>
+    <ul>{related.map(({path,lang:locale,entry:{data}})=><li><a href={`/${path}/`}>
       <time datetime={data.date.toISOString()}>{postDate(data.date,lang)}</time>
-      <span class="related__title">{data.title}</span>
+      <span class="related__title" lang={locale}>{data.title}</span>
       <span class="related__arrow" aria-hidden="true">→</span>
     </a></li>)}</ul>
   </nav>}
@@ -40,7 +42,6 @@ const postLabel=pl ? (plural==='one'?'wpis':plural==='few'?'wpisy':'wpisów') : 
   </footer>
 </article> : <section>
   <h1>Blog</h1>
-  <p class="intro">{pl?'O tym, jak powstał Koperski OS.':'Notes on building Koperski OS.'}</p>
   {posts.length>1 && <p class="count">{`${posts.length} ${postLabel}`}</p>}
   {posts.length>0 && <ol>{posts.map(({path,entry:{data},lang:postLang})=><li>
     <a href={`/${path}/`} hreflang={postLang}>
@@ -72,6 +73,8 @@ const postLabel=pl ? (plural==='one'?'wpis':plural==='few'?'wpisy':'wpisów') : 
   .empty::before{content:'';position:absolute;top:-.65rem;right:9%;width:5rem;height:1.65rem;transform:rotate(-4deg);background:var(--mint)}
 
   article{max-width:720px;margin:auto;overflow-wrap:anywhere}
+  .stack{margin-top:1rem}
+  @media print{ :global(.site-header),:global(.site-footer),.back,.related,.byline{display:none} .writing :global(h2,h3){break-after:avoid} }
   .back{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;font-weight:600;text-decoration-thickness:2px}
   header{margin:1.6rem 0 2.7rem;padding-bottom:2rem;border-bottom:1px solid #b2b7ae}
   .meta-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}

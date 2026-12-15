@@ -32,7 +32,8 @@ For browser regression checks, leave the preview running. In another terminal ru
 | Change content validation | `src/content/config.ts` |
 | Change static URLs, page titles or route selection | `src/pages/[...path].astro`, `src/pages/404.astro` |
 | Metadata, canonical URLs, language links | `src/layouts/Base.astro`, `src/components/Nav.astro`, `src/i18n/` |
-| Homepage and latest post | `src/components/Home.astro` |
+| Homepage and file viewer | `src/components/Home.astro`, `src/components/Files.astro` |
+| Add a project | Copy `src/content/projects/sp23-redesign.md` to a new slug, update the frontmatter and body, and put screenshots in `public/`. `post` is the optional English blog slug. |
 | Interactive screen and fallback images | `src/components/Computer.astro`, `public/desk.webp`, `public/desk-mobile.webp` |
 | 3D scene, lighting and model | `src/desk.ts`, `src/bezel.ts`, `public/computer.glb` |
 | About, skills, email, blog and footer | `src/components/Profile.astro`, `Blog.astro`, `Footer.astro` |
@@ -42,7 +43,7 @@ For browser regression checks, leave the preview running. In another terminal ru
 
 The monitor overlays HTML on a 3D scene or a still image. The desktop fallback is 1600 × 1320, the mobile crop 1000 × 1320. If replacing either, recalibrate `.screen` inset percentages against the glass and check the 570px breakpoint. The enlarged view uses a native dialog.
 
-The desktop opens Blog, Skills, About and Contact. The smiley opens the arcade. Escape steps out of the game, then the arcade, then the desktop. With JavaScript disabled, the page links still work.
+The desktop opens Projects, Blog, Skills, About and Contact. The smiley opens the arcade. Escape steps out of the game, then the arcade, then the desktop. With JavaScript disabled, the page links still work.
 
 ## Hosting and releases
 

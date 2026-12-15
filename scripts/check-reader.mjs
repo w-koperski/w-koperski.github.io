@@ -21,6 +21,19 @@ try {
     page.on('request', request => {if (request.url().endsWith('/computer.glb')) models.push(request.url())});
     page.on('pageerror', error => errors.push(error.message));
     for (const prefix of ['/', '/en/']) {
+      await page.goto(`${prefix}projects/`);
+      await checkParity(page,prefix,'files','.file:visible');
+      if(width>=1024){
+        await page.locator('.file[href$="/redesigning-koperski-os/"]').focus();
+        assert.match(await page.locator('.viewer article:visible h3').innerText(),/Koperski OS/);
+      }
+      await page.locator('.file[href$="/sp23-redesign/"]').click();
+      await page.waitForSelector('article .writing');
+      assert.equal(new URL(page.url()).pathname,`${prefix}projects/sp23-redesign/`);
+      await page.locator('.writing img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+      await page.locator('.related a').first().click();
+      await page.waitForURL('**/en/blog/cheap-agency-grade-web-dev/');
       await page.goto(prefix);
       if (width >= 1024) {
         await page.waitForSelector('.live canvas.workstation');

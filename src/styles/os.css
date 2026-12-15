@@ -74,7 +74,7 @@
   .js .os-page .brand img{width:26px}
   .js .os-page .site-nav--desktop{flex:1}
   .js .os-page .nav-list{gap:2px;justify-content:start}
-  .js .os-page .nav-list>li:nth-child(5){margin-left:auto}
+  .js .os-page .nav-list>li:has(.lang-switch){margin-left:auto}
   .js .os-page .site-header a{min-height:36px;border:0;border-radius:0;color:var(--ink);background:none}
   .js .os-page .nav-list a{padding:0 clamp(6px,.8vw,16px);font:700 .93rem var(--mono);gap:.4rem}
   .js .os-page .nav-list a:is([aria-current],:hover,:focus-visible){background:var(--ink);color:var(--mint);text-decoration:none}
@@ -167,7 +167,6 @@
   .js .home .desk .intro p{font-size:1.04rem}
   .js .home .desk{gap:5rem;padding-block:1.5rem 3rem}
   .js .home .desk::before,.js .home .desk::after{display:none}
-  .js .home .journal .latest{border-radius:0}
   .js .home :is(h2,h3){font-family:var(--mono)}
   .js body.os-page{
     --display:var(--mono);

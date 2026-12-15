@@ -1,6 +1,7 @@
 ---
 title: "How I turned my portfolio into Koperski OS"
 slug: redesigning-koperski-os
+cover: /blog/koperski-os-home-after.webp
 date: 2026-12-15
 tags: [design, Astro, Three.js, Blender, OpenCode]
 summary: "I traded a fake terminal for a beige computer you can actually use. The hard part was deciding when to get the computer out of the way."

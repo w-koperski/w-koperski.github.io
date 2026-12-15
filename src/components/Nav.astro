@@ -11,6 +11,7 @@ const { lang, currentPath } = Astro.props;
 const translatePath = useTranslatedPath(lang);
 
 const navLinks = [
+  { key: 'nav.projects' as const, href: '/projects' },
   { key: 'nav.skills' as const, href: '/skills' },
   { key: 'nav.blog' as const, href: '/blog' },
   { key: 'nav.about' as const, href: '/about' },

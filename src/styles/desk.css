@@ -27,8 +27,6 @@
   .live .intro .button{background:#a8e5c4;box-shadow:inset 2px 2px #d9ffed,inset -2px -2px #70af93,2px 2px #14274b}
   .live .intro .bio,.home .journal header a{font:700 .96rem var(--mono);color:#14274b}
   .home .journal h2{color:#14274b;font:700 clamp(1.7rem,3vw,2.4rem) var(--mono)}
-  .home .journal .latest{border-radius:0}
-  .home .journal .snippet h3{font-family:var(--mono);color:#14274b}
   body:has(.viewing) :is(.site-header,.actions,.journal,.site-footer){opacity:var(--surroundings)}
   .live .intro {position:relative;z-index:1;pointer-events:none;padding-block:2rem}
   .live .intro a {pointer-events:auto}

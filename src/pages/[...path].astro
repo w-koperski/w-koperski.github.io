@@ -1,5 +1,6 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Files from '../components/Files.astro';
 import Base from '../layouts/Base.astro';
 import Home from '../components/Home.astro';
 import Profile from '../components/Profile.astro';
@@ -12,21 +13,24 @@ const titles = {
   about: { pl: 'O mnie', en: 'About me' },
   contact: { pl: 'Kontakt', en: 'Contact' },
   blog: { pl: 'Blog', en: 'Blog' },
+  projects: { pl: 'Projekty', en: 'Projects' },
 };
 interface Props {
   lang: 'pl' | 'en';
   page: keyof typeof titles;
-  post?: CollectionEntry<'blog'>;
+  post?: CollectionEntry<'blog'|'projects'>;
   translated?: boolean;
 }
 export async function getStaticPaths() {
   const posts = await publishedPosts();
+  const projects = await getCollection('projects', ({data})=>!data.draft);
   return (['pl', 'en'] as const).flatMap(lang => {
     const route = (slug: string) => [lang === 'en' ? 'en' : '', slug].filter(Boolean).join('/') || undefined;
     return [
-      ...['home','skills','about','contact','blog'].map(page => ({
+      ...['home','skills','about','contact','blog','projects'].map(page => ({
         params: {path: route(page === 'home' ? '' : page)}, props: {lang, page}
       })),
+      ...projects.map(post=>({params:{path:route(`projects/${post.slug}`)},props:{lang,page:'projects',post}})),
       ...posts.filter(post=>post.lang===lang).map(({path,entry,slug})=>({
         params:{path}, props:{lang, page:'blog', post:entry,
           translated:posts.some(other=>other.slug===slug && other.lang!==lang)}
@@ -35,15 +39,16 @@ export async function getStaticPaths() {
   });
 }
 const {lang, page, post, translated} = Astro.props;
-const heading = post?.data.title ?? titles[page][lang];
-const description = post?.data.description ?? (lang === 'pl'
+const polishProject = lang==='pl' && post?.collection==='projects' ? post.data : undefined;
+const heading = polishProject ? `${polishProject.label}: ${polishProject.name}` : post?.data.title ?? titles[page][lang];
+const description = polishProject?.plDescription ?? post?.data.description ?? (lang === 'pl'
   ? `${heading} | Wojciech Koperski. Tworzę narzędzia w Pythonie i Ruście, API oraz aplikacje internetowe.`
   : `${heading} | Wojciech Koperski. I build Python and Rust tools, APIs and web applications.`);
 const root = lang === 'pl' ? '/' : '/en/';
 ---
-<Base title={`${heading} | Wojciech Koperski`} lang={lang} description={description} article={!!post} {translated}>
+<Base title={`${heading} | Wojciech Koperski`} lang={lang} description={description} image={post?.data.cover} article={!!post} {translated}>
   <div class:list={['wrap','content',{home:page==='home'}]} data-app-view={post?'article':page}>
-    {page==='blog' ? <Blog {lang} {root} {post}/> : page === 'home' ? <Home {lang} {root} /> : <Profile {lang} {heading} {page} />}
+    {page==='projects' && !post ? <Files {lang} {root} standalone/> : page==='blog' || page==='projects' ? <Blog {lang} {root} {post}/> : page === 'home' ? <Home {lang} {root} /> : <Profile {lang} {heading} {page} />}
   </div>
 </Base>
 <style>.content {padding-block:clamp(2rem,5vw,4.5rem) 5rem}.home{padding-top:0}</style>

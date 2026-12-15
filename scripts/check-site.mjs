@@ -1,14 +1,26 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
-const pages = ['', 'about/', 'skills/', 'contact/', 'blog/'];
+const pages = ['', 'about/', 'skills/', 'contact/', 'blog/', 'projects/'];
 const read = path => readFileSync(`dist/${path}index.html`, 'utf8');
 const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
-assert.doesNotMatch(sitemap, /\/(?:projects|blog\/project-desk)\//);
+assert.doesNotMatch(sitemap, /\/blog\/project-desk\//);
 let articleCount = 0;
 for (const prefix of ['', 'en/']) {
   const index = read(`${prefix}blog/`);
   const routes = pages.map(page => prefix + page);
+  const files=read(`${prefix}projects/`);
+  for (const folder of readdirSync(`dist/${prefix}projects`, {withFileTypes:true})) {
+    if (!folder.isDirectory()) continue;
+    const path=`${prefix}projects/${folder.name}/`;
+    assert.ok(existsSync(`src/content/projects/${folder.name}.md`), `Unexpected project: ${path}`);
+    assert.ok(files.includes(`href="/${path}"`) && read(prefix).includes(`href="/${path}"`),path);
+    routes.push(path);
+  }
+  assert.ok(routes.includes(`${prefix}projects/sp23-redesign/`));
+  for(const slug of ['cheap-agency-grade-web-dev','redesigning-koperski-os']) {
+    assert.ok(files.includes(`href="/en/blog/${slug}/"`),slug);
+  }
   for (const folder of readdirSync(`dist/${prefix}blog`, {withFileTypes:true})) {
     if (!folder.isDirectory()) continue;
     const path = `${prefix}blog/${folder.name}/`;
@@ -19,7 +31,7 @@ for (const prefix of ['', 'en/']) {
   }
   for (const path of routes) {
     const html = read(path);
-    assert.doesNotMatch(html, /\b(?:Projects|Projekty)\b|\/blog\/project-desk\//i, path);
+    assert.doesNotMatch(html, /\/blog\/project-desk\//i, path);
     assert.ok(sitemap.includes(`<loc>https://koperski.is-a.dev/${path}</loc>`), `Missing sitemap entry: ${path}`);
     assert.equal(html.match(/<main\b/g)?.length, 1, path);
     assert.ok(html.includes(`rel="canonical" href="https://koperski.is-a.dev/${path}"`), path);
@@ -27,7 +39,6 @@ for (const prefix of ['', 'en/']) {
       assert.ok(existsSync(`dist${link}`), `Broken link on ${path}: ${link}`);
     }
   }
-  assert.ok(!existsSync(`dist/${prefix}projects`), `Retired directory published: ${prefix}projects`);
   assert.ok(!existsSync(`dist/${prefix}blog/project-desk`), 'Retired post published');
 }
 assert.ok(articleCount > 0, 'No published articles');
