@@ -52,9 +52,9 @@ Wystarczyło usunąć `overflow-wrap:anywhere` i dać odnośnikowi do kalendarza
 
 ## Dlaczego „zrób mi stronę” wychodzi drogo
 
-Mam wrażenie, że większość stron robionych metodą vibe codingu, po których widać, że powstały tanim kosztem, ma ten sam problem. Model musi w trakcie pisania CSS-u wymyślić klienta, identyfikację wizualną i powód istnienia każdej sekcji. A potem cały wieczór spędzasz na usuwaniu rzeczy ze strony.
+Mam wrażenie, że gdy strona zrobiona metodą vibe codingu wygląda tandetnie, przyczyna jest zwykle ta sama. Model musi w trakcie pisania CSS-u wymyślić klienta, identyfikację wizualną i powód istnienia każdej sekcji. A potem cały wieczór spędzasz na usuwaniu rzeczy ze strony.
 
-Mój pierwszy pomysł na SP23 nazywał się *Dziś w 23*. Był naprawdę uroczy. Otwarty na dwóch stronach szkolny terminarz, dzisiejsza data, najbliższe terminy, odręcznie narysowana liczba 23, która zmieniała się w zakładkę. Odrzuciłem go. Szkoła już korzystała do tego celu z systemu VULCAN. Każdy termin na mojej ślicznej nowej stronie głównej oznaczałby dla kogoś w szkole jeszcze jedno miejsce do aktualizowania.
+Mój pierwszy pomysł na SP23 nazywał się *Dziś w 23*. Był naprawdę uroczy. Dwie strony szkolnego terminarza, dzisiejsza data, najbliższe terminy, odręcznie narysowana liczba 23, która zmieniała się w zakładkę. Odrzuciłem go. Szkoła już korzystała do tego celu z systemu VULCAN. Każdy termin na mojej ślicznej nowej stronie głównej oznaczałby dla kogoś w szkole jeszcze jedno miejsce do aktualizowania.
 
 Znacznie taniej jest usunąć akapit niż kalendarz.
 
