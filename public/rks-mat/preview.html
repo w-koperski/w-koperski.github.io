@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; frame-src https://rksmat.pl; base-uri 'none'; form-action 'none'"
+    />
+    <title>RKS „Mat” · Bykowina</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #20231f;
+        background: #fff;
+        font:
+          600 clamp(0.81rem, 2.4vw, 1rem)/1.2 system-ui,
+          sans-serif;
+      }
+      nav {
+        display: flex;
+        min-height: 54px;
+        align-items: center;
+        gap: 4px;
+        padding: 5px 7px;
+        border-bottom: 1px solid;
+      }
+      button {
+        font: inherit;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        color: inherit;
+        padding: 0 clamp(6px, 2.5vw, 17px);
+        min-height: 42px;
+        background: transparent;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #fff1b9;
+      }
+      button:focus-visible {
+        outline: 3px solid #284be1;
+        outline-offset: 1px;
+      }
+      button[aria-pressed="true"] {
+        border-color: currentColor;
+        background: #ffe286;
+      }
+      nav button:nth-child(3) {
+        margin-left: auto;
+      }
+      @media (max-width: 420px) {
+        nav {
+          gap: 1px;
+          padding-inline: 3px;
+        }
+        nav button {
+          padding-inline: clamp(3px, 1.35vw, 6px);
+        }
+      }
+      #live {
+        border: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        position: absolute;
+        inset: 0;
+      }
+      main:has(#live:not([hidden])) {
+        height: calc(100vh - 54px);
+        aspect-ratio: auto;
+      }
+      main {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 1440/726;
+      }
+      img {
+        display: block;
+        width: 100%;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at 68% 42%,
+          #c74556,
+          #971335 44%,
+          #600821 95%
+        );
+        color: #fff9ed;
+      }
+      .choices {
+        position: absolute;
+        inset: 0 auto 0 3%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: start;
+        gap: 1vw;
+        z-index: 1;
+      }
+      .choices button {
+        border-radius: 24px;
+        padding-inline: 3vw;
+        background: #580b24cc;
+        border-color: #fff9ed88;
+        min-height: clamp(36px, 8vw, 48px);
+      }
+      .choices button[aria-pressed="true"],
+      .choices button:hover {
+        color: #640c29;
+        background: #fff9ed;
+      }
+      .choices button:focus-visible {
+        outline-color: white;
+      }
+      .scene {
+        position: absolute;
+        inset: 0 auto 0 59%;
+        aspect-ratio: 1;
+        transform: translateX(-50%);
+      }
+      svg {
+        position: absolute;
+        inset: 0 auto 0 -100%;
+        height: 100%;
+        width: 300%;
+        mask-image: linear-gradient(transparent 55%, black 79%);
+      }
+      .piece,
+      .shade {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 82%;
+      }
+      .piece img {
+        position: absolute;
+        bottom: 14%;
+        left: 50%;
+        width: 43%;
+        transform: translateX(-50%);
+        filter: drop-shadow(2px 3px 4px #48071d33);
+      }
+      [data-piece="skoczek"] img {
+        width: 47%;
+        left: 48.5%;
+      }
+      [data-piece="pion"] img {
+        width: 39%;
+      }
+      .shade {
+        background: radial-gradient(
+          ellipse 25% 5% at 51% 82%,
+          #2b0010 50%,
+          transparent 98%
+        );
+      }
+      .shade::after {
+        content: "";
+        position: absolute;
+        left: 28%;
+        top: 77%;
+        width: 80%;
+        height: 12%;
+        background: radial-gradient(
+          ellipse closest-side,
+          #38071fc9,
+          transparent
+        );
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .piece,
+        .shade {
+          animation: jump 1s cubic-bezier(0.4, 0.04, 0.27, 1) 0.1s backwards;
+        }
+        .shade {
+          animation-name: cast;
+        }
+        [data-piece="pion"] :is(.piece, .shade) {
+          animation-name: advance;
+        }
+        [data-piece="wieza"] :is(.piece, .shade) {
+          animation-name: slide;
+        }
+      }
+      @keyframes advance {
+        from {
+          transform: translateY(-15.2%) scale(0.568);
+        }
+      }
+      @keyframes slide {
+        from {
+          transform: translateX(54%);
+        }
+      }
+      @keyframes jump {
+        from {
+          transform: translate(30.7%, -15.2%) scale(0.568);
+        }
+        47% {
+          transform: translate(16%, -23%) scale(0.75) rotate(-5deg);
+        }
+        87% {
+          transform: translateY(0.5%) scale(1.005, 0.99);
+        }
+      }
+      @keyframes cast {
+        from {
+          transform: translate(30.7%, -15.2%) scale(0.568);
+        }
+        47% {
+          transform: translate(16%, -8%) scale(0.72);
+          opacity: 0.2;
+        }
+        87% {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Widok">
+      <button aria-pressed="true" aria-controls="before">Przed</button>
+      <button aria-pressed="false" aria-controls="after">Po</button>
+      <button aria-pressed="false" aria-controls="stage">Ruchy figur</button>
+      <button aria-pressed="false" aria-controls="live">Na żywo</button>
+    </nav>
+    <main>
+      <iframe
+        id="live"
+        title="rksmat.pl"
+        hidden
+        sandbox="allow-scripts allow-same-origin"
+        referrerpolicy="no-referrer"
+      ></iframe>
+      <img
+        id="before"
+        src="mat-home-before-desktop.webp"
+        alt="Stara strona: drewniane figury i zaproszenie do klubu"
+        width="1440"
+        height="726"
+        style="height: auto"
+      />
+      <img
+        id="after"
+        hidden
+        src="mat-home-after-desktop.webp"
+        alt="Nowy projekt: porcelanowy skoczek i pytanie o pierwszy trening"
+        width="1440"
+        height="726"
+        style="height: auto"
+      />
+      <div id="stage" hidden>
+        <div class="choices" role="group" aria-label="Figura">
+          <button data-name="skoczek" aria-pressed="true">Skoczek</button>
+          <button data-name="pion" aria-pressed="false">Pion</button>
+          <button data-name="wieza" aria-pressed="false">Wieża</button>
+        </div>
+        <div class="scene" data-piece="skoczek" aria-hidden="true">
+          <svg viewBox="0 0 1000 1000"></svg>
+          <div class="shade"></div>
+          <div class="piece"><img src="skoczek-small.webp" alt="" /></div>
+        </div>
+      </div>
+    </main>
+    <script>
+      const views = document.querySelectorAll("nav button");
+      const pieces = document.querySelectorAll(".choices button");
+      const scene = document.querySelector(".scene");
+      if (location.hash === "#en") {
+        document.documentElement.lang = "en";
+        document.querySelector("nav").ariaLabel = "View";
+        document.querySelector(".choices").ariaLabel = "Piece";
+        document.querySelector("#before").alt =
+          "Old site: wooden pieces and an invitation to join";
+        document.querySelector("#after").alt =
+          "New design: a porcelain knight and a first session enquiry";
+        views.forEach(
+          (b, i) =>
+            (b.textContent = ["Before", "After", "Try the moves", "Live"][i]),
+        );
+        pieces.forEach(
+          (b, i) => (b.textContent = ["Knight", "Pawn", "Rook"][i]),
+        );
+      }
+      // Same projection as the club’s Piece.svelte, with the landing square at (0,0).
+      function point(x, y) {
+        const scale = 1 / (1 + 0.38 * y);
+        return `${500 + 540 * x * scale},${820 - 134 * y * scale}`;
+      }
+      for (let i = 0; i < 64; i++) {
+        const x = (i % 8) - 4,
+          y = Math.floor(i / 8) - 1;
+        const tile = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "polygon",
+        );
+        tile.setAttribute(
+          "points",
+          [
+            point(x - 0.5, y - 0.5),
+            point(x + 0.5, y - 0.5),
+            point(x + 0.5, y + 0.5),
+            point(x - 0.5, y + 0.5),
+          ].join(" "),
+        );
+        tile.setAttribute(
+          "fill",
+          !x && !y ? "#f5cbab" : (x + y) % 2 ? "#41071b" : "#b84454",
+        );
+        scene.querySelector("svg").append(tile);
+      }
+      for (const button of views)
+        button.onclick = () => {
+          const live = document.querySelector("#live");
+          const active = button.getAttribute("aria-controls") === "live";
+          if (active && !live.hasAttribute("src"))
+            live.src = "https://rksmat.pl/";
+          if (window.frameElement) {
+            window.frameElement.parentElement.style.minHeight = active
+              ? "min(640px, 76vh)"
+              : "";
+          }
+          for (const b of views) {
+            b.setAttribute("aria-pressed", String(b === button));
+            document.getElementById(b.getAttribute("aria-controls")).hidden =
+              b !== button;
+          }
+        };
+      for (const button of pieces)
+        button.onclick = () => {
+          for (const b of pieces)
+            b.setAttribute("aria-pressed", String(b === button));
+          scene.dataset.piece = button.dataset.name;
+          scene.querySelector("img").src = button.dataset.name + "-small.webp";
+          for (const el of scene.querySelectorAll(".piece,.shade"))
+            el.replaceWith(el.cloneNode(true));
+        };
+    </script>
+  </body>
+</html>

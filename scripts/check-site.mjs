@@ -19,7 +19,8 @@ for (const prefix of ['', 'en/']) {
     routes.push(path);
   }
   assert.ok(routes.includes(`${prefix}projects/sp23-redesign/`));
-  const pairedPosts = ['a-five-node-coolify-cluster','cheap-agency-grade-web-dev','redesigning-koperski-os'];
+  assert.ok(routes.includes(`${prefix}projects/rks-mat/`));
+  const pairedPosts = ['a-five-node-coolify-cluster','cheap-agency-grade-web-dev','redesigning-koperski-os','rks-mat-bykowina'];
   for(const slug of pairedPosts) {
     const path=`${prefix}blog/${slug}/`;
     assert.ok(files.includes(`href="/${path}"`) && read(prefix).includes(`href="/${path}"`),path);
