@@ -3,7 +3,7 @@ title: "How I got Monday into the Tuesday column on a chess club website"
 slug: rks-mat-bykowina
 description: "I rebuilt the website I look after for RKS Mat in Ruda Śląska. I made it static, retired the news editor and spent rather longer than I’d expected looking at the shadow of a rook."
 date: 2026-12-16
-cover: /rks-mat/cover.webp
+cover: /mat-bykowina-media/cover.webp
 tags: [Chess, SvelteKit, OpenCode, Bykowina]
 draft: false
 ---
@@ -12,7 +12,7 @@ We train on Tuesdays and Thursdays. I opened the calendar on the club website. T
 
 Then I read the dates.
 
-![December 2026 on the old site. The 1st is under Wednesday, the 2nd under Thursday and the 7th under Tuesday.](/rks-mat/calendar-dec2026-rksmat.webp)
+![December 2026 on the old site. The 1st is under Wednesday, the 2nd under Thursday and the 7th under Tuesday.](/mat-bykowina-media/calendar-dec2026-rksmat.webp)
 
 The first of December 2026 was a Tuesday. The 7th, sitting quite happily under _Wt_ for Tuesday, was a Monday.
 
@@ -42,7 +42,7 @@ Meanwhile, I was still inviting people to play in the club’s twentieth anniver
 
 I was reluctant to delete the invitation. It contained four useful links, one for each tournament group. I put the anniversary in the club’s history and the links in the results archive. That left room on the front page for a question I’d still be happy to answer a year from now: **when can I come along for my first session?**
 
-![Two 390-pixel views. On the left, the old invitation to join over a photograph of wooden chess pieces. On the right, a first session enquiry beside a porcelain knight.](/rks-mat/mat-phones.webp)
+![Two 390-pixel views. On the left, the old invitation to join over a photograph of wooden chess pieces. On the right, a first session enquiry beside a porcelain knight.](/mat-bykowina-media/mat-phones.webp)
 
 ## The horse was there all along
 
@@ -58,7 +58,7 @@ I asked an agent in OpenCode to write a brief for the image generator. I supplie
 
 **Try it here.** Switch between the two desktop screenshots, both taken at 1,440 pixels wide. Choose _Try the moves_ and pick a piece to replay its move. _Live_ opens the club website inside the article.
 
-<div style="position:relative;width:100%;aspect-ratio:1440/726;padding-bottom:56px;box-sizing:content-box;outline:1.5px solid currentColor;border-radius:4px;overflow:hidden"><iframe src="/rks-mat/preview.html#en" title="RKS Mat: compare the homepages, try three moves and browse the live site" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+<div style="position:relative;width:100%;aspect-ratio:1440/726;padding-bottom:56px;box-sizing:content-box;outline:1.5px solid currentColor;border-radius:4px;overflow:hidden"><iframe src="/mat-bykowina-media/preview.html#en" title="RKS Mat: compare the homepages, try three moves and browse the live site" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
 
 [Open rksmat.pl at full size](https://rksmat.pl/) · [Compare the two revisions](https://github.com/w-koperski/rks-mat/compare/00260e300f74331bf9000a917b017e91e00fb029...68678ee1e93dbb7e45016206b1b2639e1f758bb4)
 
@@ -66,7 +66,7 @@ I asked an agent in OpenCode to write a brief for the image generator. I supplie
 
 In one screenshot the rook’s shadow stopped dead, as though someone had taken a ruler to it. A faint vertical line ran up the page from precisely that point. I found the same line beside the other two pieces.
 
-![Two crops of the rook’s base. The shadow stops at a vertical seam on the left. On the right it fades across the same square.](/rks-mat/mat-rook.webp)
+![Two crops of the rook’s base. The shadow stops at a vertical seam on the left. On the right it fades across the same square.](/mat-bykowina-media/mat-rook.webp)
 
 The element that drew the shadow had a perfectly sensible class name: `shadow`. In Tailwind, that’s an instruction to put a shadow round the entire rectangular box. My shadow had a shadow.
 

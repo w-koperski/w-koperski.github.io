@@ -2,7 +2,7 @@
 title: "Jak na stronie klubu szachowego wstawiłem poniedziałek pod wtorek"
 description: "Pierwszą stronę RKS „Mat” napisałem ręcznie. Przy drugiej wyrzuciłem nieużywany panel aktualności i spędziłem podejrzanie dużo czasu nad cieniem wieży."
 date: 2026-12-16
-cover: /rks-mat/cover.webp
+cover: /mat-bykowina-media/cover.webp
 tags: [Szachy, SvelteKit, OpenCode, Bykowina]
 draft: false
 ---
@@ -11,7 +11,7 @@ Treningi są we wtorki i czwartki. Otworzyłem kalendarz na stronie klubu. Czerw
 
 Potem spojrzałem na numerki.
 
-![Grudzień 2026 w starym kalendarzu. Jedynka pod środą, zajęcia drugiego pod czwartkiem i siódmego pod wtorkiem.](/rks-mat/calendar-dec2026-rksmat.webp)
+![Grudzień 2026 w starym kalendarzu. Jedynka pod środą, zajęcia drugiego pod czwartkiem i siódmego pod wtorkiem.](/mat-bykowina-media/calendar-dec2026-rksmat.webp)
 
 Pierwszy grudnia 2026 roku był we wtorek. Siódmy, ten w czerwonym polu pod „Wt”, był w poniedziałek.
 
@@ -41,7 +41,7 @@ Na stronie wciąż zapraszałem na turniej z okazji dwudziestolecia klubu. Odby�
 
 Żal mi było wyrzucać ten wpis. Były w nim cztery przydatne linki do wyników, po jednym dla każdej grupy. W nowej wersji turniej trafił do historii klubu, a linki do archiwum wyników. Miejsce na stronie głównej dostało pytanie, które można zadać również za rok: **kiedy mogę przyjść na pierwszy trening?**
 
-![Dwa zrzuty przy szerokości 390 pikseli. Po lewej „Dołącz do klubu!” na tle drewnianych figur, po prawej „Zapytaj o pierwszy trening” obok porcelanowego skoczka.](/rks-mat/mat-phones.webp)
+![Dwa zrzuty przy szerokości 390 pikseli. Po lewej „Dołącz do klubu!” na tle drewnianych figur, po prawej „Zapytaj o pierwszy trening” obok porcelanowego skoczka.](/mat-bykowina-media/mat-phones.webp)
 
 ## Został mi koń z herbu
 
@@ -57,7 +57,7 @@ Poprosiłem agenta w OpenCode o opis takiej figury dla generatora obrazów. Do r
 
 **Porównaj obie wersje.** „Przed” i „Po” pokazują zrzuty strony przy szerokości 1440 pikseli. W zakładce „Ruchy figur” możesz powtórzyć każdy ruch. „Na żywo” otwiera aktualną stronę klubu.
 
-<div style="position:relative;width:100%;aspect-ratio:1440/726;padding-bottom:56px;box-sizing:content-box;outline:1.5px solid currentColor;border-radius:4px;overflow:hidden"><iframe src="/rks-mat/preview.html#pl" title="RKS Mat: porównanie, ruchy figur i strona na żywo" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+<div style="position:relative;width:100%;aspect-ratio:1440/726;padding-bottom:56px;box-sizing:content-box;outline:1.5px solid currentColor;border-radius:4px;overflow:hidden"><iframe src="/mat-bykowina-media/preview.html#pl" title="RKS Mat: porównanie, ruchy figur i strona na żywo" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
 
 [Otwórz rksmat.pl w pełnym rozmiarze](https://rksmat.pl/) · [Porównaj kod obu wersji](https://github.com/w-koperski/rks-mat/compare/00260e300f74331bf9000a917b017e91e00fb029...68678ee1e93dbb7e45016206b1b2639e1f758bb4)
 
@@ -65,7 +65,7 @@ Poprosiłem agenta w OpenCode o opis takiej figury dla generatora obrazów. Do r
 
 Na zrzucie ekranu zauważyłem, że cień wieży kończy się jak od linijki. Dokładnie w tym miejscu biegła w górę ledwie widoczna kreska. Tę samą kreskę znalazłem przy pionie i skoczku.
 
-![Dwa zbliżenia podstawy wieży. Po lewej cień urywa się na pionowej linii. Po prawej łagodnie zanika na tym samym polu.](/rks-mat/mat-rook.webp)
+![Dwa zbliżenia podstawy wieży. Po lewej cień urywa się na pionowej linii. Po prawej łagodnie zanika na tym samym polu.](/mat-bykowina-media/mat-rook.webp)
 
 Element do rysowania cienia dostał klasę `shadow`. W Tailwindzie to gotowe polecenie: dodaj cień do całego prostokąta. Cień miał własny cień.
 

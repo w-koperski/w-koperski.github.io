@@ -2,7 +2,7 @@
 title: "RKS Mat: cancelling one Thursday on a static website"
 name: "Jak odwołać jeden trening na statycznej stronie"
 label: "RKS Mat"
-cover: /rks-mat/cover.webp
+cover: /mat-bykowina-media/cover.webp
 post: rks-mat-bykowina
 plDescription: "Przebudowałem stronę klubu szachowego w Rudzie Śląskiej. Pokazuję, jak rozdzieliłem stały plan od wyjątków i dlaczego dwa błędy kalendarza ukryły się w jednej kolumnie."
 role: "Site maintainer: architecture, art direction, integration and verification"
@@ -24,11 +24,11 @@ I wrote the original site by hand and look after it pro bono for the chess club 
 
 The old homepage invited people to join. Below it sat a news feed. On 15 December 2026 the one published article still invited visitors to the club’s twentieth anniversary tournament, held on 13 December 2025. The club was posting on Facebook and publishing tournament information through ChessArbiter and ChessManager. The unused part was the second place I’d given people to write it all up.
 
-![Original homepage: wooden pieces behind a centred invitation to join, with the calendar and news in the navigation.](/rks-mat/mat-home-before-desktop.webp)
+![Original homepage: wooden pieces behind a centred invitation to join, with the calendar and news in the navigation.](/mat-bykowina-media/mat-home-before-desktop.webp)
 
 _Before. The top 726 pixels of the public homepage at 1,440 × 900. The next step was to join the club._
 
-![Rebuilt homepage: a porcelain knight beside a first-session enquiry, with Training and Tournaments directly in the navigation.](/rks-mat/mat-home-after-desktop.webp)
+![Rebuilt homepage: a porcelain knight beside a first-session enquiry, with Training and Tournaments directly in the navigation.](/mat-bykowina-media/mat-home-after-desktop.webp)
 
 _After, at the same size and crop. The button now asks about a first session. Below the crop are the usual training days and directions._
 
@@ -51,7 +51,7 @@ I didn’t have a production database backup to migrate. I used the public pages
 
 The red blocks appeared under Tuesday and Thursday, exactly where I expected them. The useful test turned out to be checking the date in the corner of the square.
 
-![Old December 2026 grid: the 1st is under Wednesday and the 7th is under Tuesday. Red training labels appear under Tuesday and Thursday.](/rks-mat/calendar-dec2026-rksmat.webp)
+![Old December 2026 grid: the 1st is under Wednesday and the 7th is under Tuesday. Red training labels appear under Tuesday and Thursday.](/mat-bykowina-media/calendar-dec2026-rksmat.webp)
 
 _The original public calendar, captured on 15 December. The 1st was a Tuesday and the 7th was a Monday._
 
@@ -114,9 +114,9 @@ This is the cancelled row from a **fictional test**, in the format consumed by t
 
 The surrounding file carries `updatedAt`, the normal `weekdays`, `trainings` and `tournaments`. In the test I fixed the browser clock to 5 January 2027, supplied two Thursdays and changed only the first row’s `kind`. The following crops show the real training page rendered by the local Docker build.
 
-![Test timetable before the edit: both 7 and 14 January say Trening and show 17:15 to 19:00.](/rks-mat/schedule-before.webp)
+![Test timetable before the edit: both 7 and 14 January say Trening and show 17:15 to 19:00.](/mat-bykowina-media/schedule-before.webp)
 
-![Test timetable after the edit: 7 January says Odwołane in red; 14 January still says Trening.](/rks-mat/schedule-after.webp)
+![Test timetable after the edit: 7 January says Odwołane in red; 14 January still says Trening.](/mat-bykowina-media/schedule-after.webp)
 
 _The browser received two different responses for the same URL. This proves it can display one cancellation without losing the next session. It doesn’t exercise Google’s editor, the importer or a deployment._
 
@@ -159,7 +159,7 @@ In [Piece.svelte](https://github.com/w-koperski/rks-mat/blob/68678ee1e93dbb7e450
 
 I spotted a hard edge beside the rook and a faint vertical seam beside all three pieces. A movement test could pass while the shadow was visibly wrong: it checked the piece’s bounds and the alignment of the transforms, not the pixels at the edge of a gradient.
 
-![Two development screenshots of the same rook base. The left shadow stops at a vertical edge; the right one fades across the square.](/rks-mat/mat-rook.webp)
+![Two development screenshots of the same rook base. The left shadow stops at a vertical edge; the right one fades across the square.](/mat-bykowina-media/mat-rook.webp)
 
 _Two stages of the redesign, at the same scale. The seam and the cut-off had different causes._
 
